@@ -33,7 +33,9 @@ def publish(env, pkg):
         caption = " ".join(tags)
     caption = (caption or "").strip()[:2200]
 
-    video_url = host_file.host(pkg["_video_path"])
+    # If the caller already hosted the file (e.g. the scheduled-posting queue), reuse that
+    # public URL instead of uploading it again; otherwise host the local file now.
+    video_url = pkg.get("video_url") or host_file.host(pkg["_video_path"])
 
     # 2. create the media container
     c.log("Instagram: creating Reels container...")

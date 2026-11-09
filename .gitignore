@@ -9,3 +9,6 @@ __pycache__/
 *.rvf.lock
 # local tooling state
 .claude/
+
+# scheduled-posting CI work dir (holds the downloaded video)
+.postjob/

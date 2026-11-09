@@ -1,0 +1,73 @@
+name: post-scheduled-video
+
+# Posts the oldest queued video to YouTube + Instagram + Facebook.
+# Build + enqueue happens on the Mac (pipeline/enqueue.py); this only publishes,
+# so it runs at the scheduled time even when the Mac is off.
+# Cron is UTC. 03:30 UTC = 09:00 IST, 11:30 UTC = 17:00 IST.
+# NOTE: GitHub's scheduled runs are best-effort and can be delayed several minutes
+# at peak load; they are not guaranteed to the exact minute.
+on:
+  schedule:
+    - cron: '30 3 * * *'
+    - cron: '30 11 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: post-scheduled-video
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Write pipeline/.env from secrets
+        run: |
+          cat > pipeline/.env <<'EOF'
+          YT_CLIENT_ID=${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET=${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN=${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY=public
+          IG_USER_ID=${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN=${{ secrets.IG_ACCESS_TOKEN }}
+          FB_PAGE_ID=${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN=${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          PIPELINE_ARMED=yes
+          EOF
+
+      - name: Dequeue oldest video
+        id: dq
+        run: python3 pipeline/dequeue.py
+
+      - name: Post to YouTube
+        if: steps.dq.outputs.HASJOB == 'yes'
+        run: python3 pipeline/upload_youtube.py "${{ steps.dq.outputs.WORKDIR }}"
+
+      - name: Post to Instagram
+        if: steps.dq.outputs.HASJOB == 'yes'
+        run: python3 pipeline/upload_instagram.py "${{ steps.dq.outputs.WORKDIR }}"
+
+      - name: Post to Facebook
+        if: steps.dq.outputs.HASJOB == 'yes'
+        run: python3 pipeline/upload_facebook.py "${{ steps.dq.outputs.WORKDIR }}"
+
+      - name: Archive the queue entry (move queue/ -> posted/)
+        if: steps.dq.outputs.HASJOB == 'yes'
+        run: |
+          git config user.name "Ajay Singh Adhikari"
+          git config user.email "ajaysinghadhikari697@gmail.com"
+          mkdir -p posted
+          git mv "${{ steps.dq.outputs.QUEUEFILE }}" "posted/$(basename "${{ steps.dq.outputs.QUEUEFILE }}")"
+          git commit -m "Mark scheduled video as posted ($(basename "${{ steps.dq.outputs.QUEUEFILE }}"))"
+          git push origin main
+
+      - name: No job
+        if: steps.dq.outputs.HASJOB != 'yes'
+        run: echo "Queue is empty — nothing to post this run."
