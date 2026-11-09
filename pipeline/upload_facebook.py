@@ -1,26 +1,21 @@
 #!/usr/bin/env python3
-"""Publish one video to a Facebook Page via the Graph API.
+"""Publish one video to a Facebook Page via the Graph API — DIRECT file upload (no external host).
 
     python3 upload_facebook.py <queue/slug-dir>
 
-Flow:
-  1. host video.mp4 at a public URL (host_file.py)
-  2. POST /{FB_PAGE_ID}/videos  (file_url, title, description, published) -> video id
-  The Page processes the video async; a vertical short is shown as short-form video / Reel.
+Uploads the local video.mp4 straight to the Graph video endpoint (multipart `source=@file`), so it does
+NOT depend on litterbox / catbox / Cloudinary. Fine for files up to ~1 GB. (Instagram can't do this —
+Reels require a public video_url — so IG still needs a reachable host.)
 
-SAFETY: set FB_PUBLISHED=false in .env to upload as an UNPUBLISHED draft you approve in
-Meta Business Suite first (recommended for week one; parallels YouTube's `private`).
-Default (true) publishes immediately and is PUBLIC.
-
-Needs in .env:  FB_PAGE_ID, FB_PAGE_ACCESS_TOKEN
-                (a Page access token with pages_manage_posts + pages_read_engagement;
-                 same Meta app as Instagram — get it from GET /me/accounts, see SETUP.md 3).
+SAFETY: FB_PUBLISHED=false uploads an UNPUBLISHED draft (review in Meta Business Suite); default true = public.
+Needs in .env: FB_PAGE_ID, FB_PAGE_ACCESS_TOKEN (a Page token with pages_manage_posts + pages_read_engagement).
 """
+import json
+import subprocess
 import sys
 import common as c
-import host_file
 
-GRAPH = "https://graph.facebook.com/v21.0"
+GRAPH_VIDEO = "https://graph-video.facebook.com/v21.0"
 
 
 def publish(env, pkg):
@@ -32,26 +27,31 @@ def publish(env, pkg):
         desc = (desc + "\n\n" + " ".join(tags)).strip()
     desc = desc[:5000]
     title = (pkg.get("title") or "").strip()[:255]
-
     published = str(env.get("FB_PUBLISHED", "true")).strip().lower() != "false"
-    video_url = host_file.host(pkg["_video_path"])
+    video = pkg["_video_path"]
 
-    c.log(f"Facebook: posting to page {page_id} (published={published})...")
-    form = {
-        "file_url": video_url,
-        "description": desc,
-        "published": "true" if published else "false",
-        "access_token": token,
-    }
+    c.log(f"Facebook: direct-uploading {video} to page {page_id} (published={published})...")
+    cmd = [
+        "curl", "-sS", "--max-time", "900", "-X", "POST",
+        f"{GRAPH_VIDEO}/{page_id}/videos",
+        "-F", f"access_token={token}",
+        "-F", f"description={desc}",
+        "-F", f"published={'true' if published else 'false'}",
+        "-F", f"source=@{video}",
+    ]
     if title:
-        form["title"] = title
-    status, data = c.post_form(f"{GRAPH}/{page_id}/videos", form)
-    if status != 200 or "id" not in data:
-        c.die(f"Facebook upload failed ({status}): {data}")
+        cmd += ["-F", f"title={title}"]
+    out = subprocess.run(cmd, capture_output=True, text=True)
+    try:
+        data = json.loads(out.stdout or "{}")
+    except Exception:
+        data = {"_raw": (out.stdout or "")[:400]}
+    if not isinstance(data, dict) or "id" not in data:
+        c.die(f"Facebook upload failed: {data}  curl_err={out.stderr[:300]}")
 
     vid = data["id"]
     url = f"https://www.facebook.com/{vid}"
-    c.log(f"Facebook: DONE -> {url}" + ("" if published else "  (UNPUBLISHED draft — approve it in Meta Business Suite)"))
+    c.log(f"Facebook: DONE -> {url}" + ("" if published else "  (UNPUBLISHED draft — approve in Meta Business Suite)"))
     return url
 
 

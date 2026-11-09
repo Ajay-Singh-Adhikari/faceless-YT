@@ -41,7 +41,7 @@ topic (not in used-topics.log) + the best faceless-shorts style.
   "title": "<=100 chars, honest, Hinglish-friendly",
   "description": "2-4 lines, ends with #shorts",
   "tags": ["tag1","tag2","..."],
-  "category_id": "24", "privacy": "private",
+  "category_id": "24", "privacy": "public",
   "video": "video.mp4", "cover": "cover.jpg" }
 ```
 - `instagram.json`:

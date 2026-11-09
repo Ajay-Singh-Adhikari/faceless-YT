@@ -91,6 +91,7 @@ def upload(env, pkg):
         data=body,
         headers={"Authorization": f"Bearer {token}", "Content-Type": "video/*"},
         method="PUT",
+        timeout=900,  # 80 MB 4K masters on a slow/shared uplink need well over 120 s
     )
     data = c._safe_json(raw)
     if put_status not in (200, 201) or "id" not in data:

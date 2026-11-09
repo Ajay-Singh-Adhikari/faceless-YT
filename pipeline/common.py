@@ -47,7 +47,7 @@ def die(msg, code=1):
     sys.exit(code)
 
 
-def _request(url, data=None, headers=None, method=None):
+def _request(url, data=None, headers=None, method=None, timeout=120):
     """Low-level HTTP. `data` may be bytes (sent as-is) or dict (form-encoded)."""
     headers = dict(headers or {})
     body = None
@@ -58,7 +58,7 @@ def _request(url, data=None, headers=None, method=None):
         body = bytes(data)
     req = urllib.request.Request(url, data=body, headers=headers, method=method)
     try:
-        with urllib.request.urlopen(req, timeout=120) as resp:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
             return resp.status, dict(resp.headers), resp.read()
     except urllib.error.HTTPError as e:
         return e.code, dict(e.headers), e.read()

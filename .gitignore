@@ -7,3 +7,5 @@ __pycache__/
 # runtime databases / vector state (ruflo / agentdb / ruvector)
 *.rvf
 *.rvf.lock
+# local tooling state
+.claude/
