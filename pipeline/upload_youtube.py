@@ -35,7 +35,7 @@ def get_access_token(env):
 
 def upload(env, pkg):
     token = get_access_token(env)
-    privacy = env.get("YT_PRIVACY", "private").strip().lower()
+    privacy = (pkg.get("privacy") or env.get("YT_PRIVACY", "private")).strip().lower()
     if privacy not in ("private", "unlisted", "public"):
         privacy = "private"
     category = pkg.get("category_id") or env.get("YT_CATEGORY_ID", "24")
@@ -107,7 +107,7 @@ def main():
         c.die("usage: upload_youtube.py <queue/slug-dir>")
     slug_dir = sys.argv[1]
     env = c.load_env()
-    pkg = c.load_package(slug_dir)
+    pkg = c.load_package(slug_dir, "youtube.json")
     url = upload(env, pkg)
     c.write_result(slug_dir, "youtube_url", url)
     print(url)

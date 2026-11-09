@@ -89,11 +89,12 @@ def _safe_json(raw):
         return {"_raw": raw.decode("utf-8", "replace")}
 
 
-def load_package(slug_dir):
-    """Read package.json from a queue/<slug>/ folder; validate the video exists."""
-    pkg_path = os.path.join(slug_dir, "package.json")
+def load_package(slug_dir, fname="package.json"):
+    """Read a settings json (e.g. youtube.json / instagram.json) from a queue/<slug>/
+    folder; validate the video exists."""
+    pkg_path = os.path.join(slug_dir, fname)
     if not os.path.exists(pkg_path):
-        die(f"No package.json in {slug_dir}")
+        die(f"No {fname} in {slug_dir}")
     with open(pkg_path, "r", encoding="utf-8") as f:
         pkg = json.load(f)
     video = pkg.get("video", "video.mp4")

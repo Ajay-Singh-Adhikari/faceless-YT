@@ -1,22 +1,29 @@
 # yt-auto — setup & go-live guide
 
-A daily 4 PM pipeline that **makes a faceless AI short, then auto-posts it to
-YouTube and Instagram**. The AI only *builds* the video; plain Python scripts do
-the *posting*, so a bad render can't trigger a weird post.
+A **twice-daily (9am + 5pm)** pipeline that **makes a faceless AI short, then
+auto-posts it to YouTube and Instagram** — two videos a day. Each day it first
+*learns* from how past uploads performed and improves its own docs, then builds.
+The AI only *builds* the video; plain Python scripts do the *posting*, so a bad
+render can't trigger a weird post.
 
 ```
 pipeline/
-  run.sh                 ← launchd fires this at 4 PM (also run by hand to test)
-  prompt.md              ← the daily brief the AI follows to build the short
-  niche.md               ← EDIT THIS: what your channel is about
+  run.sh                 ← launchd fires this at 9am & 5pm (also run by hand to test)
+  prompt.md              ← daily brief: build the short
+  prompt-analyze.md      ← daily "learn" brief: analyze past uploads, improve the docs
+  channel-mind.md        ← the channel's memory: hard rules + lessons from your feedback
+  niche.md               ← EDIT: what your channel is about
+  script.md              ← EDIT: how scripts are written (the Hinglish pattern)
+  voice.md               ← EDIT: which voices (hf_beta / hm_omega), Hinglish
   auth_youtube.py        ← run once: gets your YouTube refresh token
-  upload_youtube.py      ← posts to YouTube (resumable, direct file upload)
-  upload_instagram.py    ← posts a Reel to Instagram (via Graph API)
+  upload_youtube.py      ← posts to YouTube (reads youtube.json)
+  upload_instagram.py    ← posts a Reel to Instagram (reads instagram.json)
   host_file.py           ← temp public host for the IG video URL
   common.py              ← shared helpers (no pip installs needed)
   .env.example           ← copy to .env and fill in your keys
-  com.ajay.yt-auto.plist ← the 4 PM schedule
-Runtime workspace:  ~/yt-auto/{queue,published,logs}
+  com.ajay.yt-auto.plist ← the 9am + 5pm schedule
+Runtime workspace:  ~/yt-auto/{queue,published,logs,analysis}
+Per video, staged in queue/<date>_<time>/: video.mp4, cover.jpg, youtube.json, instagram.json
 ```
 
 ## ⚠️ Read before you arm this
@@ -42,9 +49,13 @@ The faceless-shorts skill needs Node 22+, ffmpeg, Chrome, and its models.
 bash /Users/ajay/.claude/skills/faceless-shorts/scripts/setup.sh    # until it prints "All set"
 bash /Users/ajay/.claude/skills/faceless-shorts/scripts/selftest.sh # until "SELFTEST PASSED"
 ```
-(Note: your current `node` is v20 — faceless-shorts wants v22+. If selftest
-fails on Node, `nvm install 22 && nvm use 22`, then edit the Node path in
-`run.sh`'s PATH line.)
+(Node: v22.23.1 is already installed and `run.sh` points at it. `selftest.sh`
+also renders a tiny clip, so passing it confirms the render engine works.)
+
+**Auth for the build:** the headless build needs a logged-in Claude. Either keep
+the `claude` CLI logged into your subscription (free; run `claude` once and sign
+in — note it expires periodically), or put `ANTHROPIC_API_KEY` in `.env` (bills
+per run). `run.sh` uses the key if present, else the CLI login.
 
 ## Step 1 — make your .env
 ```bash
@@ -95,8 +106,8 @@ plus a Meta app and a long-lived token.
 cd /Users/ajay/Downloads/YT/pipeline
 ./run.sh --build-only
 ```
-This builds one short into `~/yt-auto/queue/<date>/` and stops. Open the
-`video.mp4` and check `package.json`. If it looks good:
+This builds one short into `~/yt-auto/queue/<date>_<time>/` and stops. Open the
+`video.mp4` and check `youtube.json` / `instagram.json`. If it looks good:
 
 ## Step 5 — test the uploaders (your call — this posts for real)
 With `.env` keys filled and `PIPELINE_ARMED=yes`:
@@ -105,7 +116,7 @@ With `.env` keys filled and `PIPELINE_ARMED=yes`:
 ```
 Check the YouTube (private) video and the IG Reel. Fix anything, then:
 
-## Step 6 — arm the 4 PM schedule
+## Step 6 — arm the schedule (9am & 5pm)
 ```bash
 cp /Users/ajay/Downloads/YT/pipeline/com.ajay.yt-auto.plist ~/Library/LaunchAgents/
 launchctl load ~/Library/LaunchAgents/com.ajay.yt-auto.plist
@@ -122,7 +133,8 @@ Logs for every run: `~/yt-auto/logs/`.
 ### What runs where
 | Piece | Where | Why |
 |---|---|---|
+| Learn phase (analyze past uploads, update docs) | Claude session on your Mac, once/day | needs the skills + channel data |
 | Video render + topic pick + script | Claude session on your Mac (`claude -p`) | needs the skills + local models (can't run in GitHub Actions) |
 | YouTube / Instagram posting | plain Python here | deterministic, auditable |
 | Keys | local `.env` (chmod 600) | the job runs on your Mac, not in the cloud — GitHub secrets wouldn't help |
-| Schedule | macOS `launchd` at 16:00 | runs the whole thing daily |
+| Schedule | macOS `launchd` at 09:00 & 17:00 | two videos a day |

@@ -21,6 +21,7 @@ log it in `12-evolution-version-history.md`.
 | 11 | Feedback & Mistake Database | every mistake + feedback, permanent | `11-feedback-mistakes.md` |
 | 12 | Channel Evolution & Version History | what changed, when, why | `12-evolution-version-history.md` |
 | 13 | Storage, Cost & 60-Day Archiving | where data lives, lifecycle, archiving, cost | `13-storage-archiving.md` |
+| 14 | Facebook Publishing Configuration | facebook.json, Page upload, draft/public | `14-facebook-publishing.md` |
 
 ## How they relate
 - The **daily build** (`../pipeline/prompt.md`) reads #2, #1, #3, #4 and `used-topics.log`, then uses the

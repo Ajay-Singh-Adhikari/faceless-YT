@@ -13,7 +13,7 @@ keep expensive media (videos, intermediate assets) temporary and selective. Neve
 
 ## Daily file lifecycle (per video)
 1. Build video + temp assets in `~/yt-auto/queue/<slug>/` (frames, work WAVs, contact sheets, MP4).
-2. Post to YouTube + Instagram (`upload_youtube.py` / `upload_instagram.py`).
+2. Post to YouTube, Instagram + Facebook (`upload_youtube.py` / `upload_instagram.py` / `upload_facebook.py`).
 3. **Verify** the publish succeeded on both; capture the returned video IDs / URLs.
 4. Save IDs, URLs, script, captions, settings, metadata → records (`brain/09-published-videos.md`, and Supabase when connected).
 5. Keep the final MP4 temporarily in `~/yt-auto/published/<slug>/` for recovery.

@@ -27,13 +27,11 @@ GRAPH = "https://graph.facebook.com/v21.0"
 def publish(env, pkg):
     ig_user, token = c.require(env, "IG_USER_ID", "IG_ACCESS_TOKEN")
 
-    caption = pkg.get("ig_caption")
+    caption = pkg.get("caption")
     if not caption:
-        caption = (pkg.get("title") or "").strip()
         tags = pkg.get("hashtags") or []
-        if tags:
-            caption = (caption + "\n\n" + " ".join(tags)).strip()
-    caption = caption[:2200]
+        caption = " ".join(tags)
+    caption = (caption or "").strip()[:2200]
 
     video_url = host_file.host(pkg["_video_path"])
 
@@ -85,7 +83,7 @@ def main():
         c.die("usage: upload_instagram.py <queue/slug-dir>")
     slug_dir = sys.argv[1]
     env = c.load_env()
-    pkg = c.load_package(slug_dir)
+    pkg = c.load_package(slug_dir, "instagram.json")
     url = publish(env, pkg)
     c.write_result(slug_dir, "instagram_url", url)
     print(url)

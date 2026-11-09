@@ -50,6 +50,13 @@ topic (not in used-topics.log) + the best faceless-shorts style.
   "hashtags": ["#one","#two","#three","#four","#five"],
   "video": "video.mp4", "cover": "cover.jpg" }
 ```
+- `facebook.json`:
+```json
+{ "title": "<=255 chars, honest, Hinglish-friendly",
+  "description": "2-4 Hinglish lines",
+  "hashtags": ["#one","#two","#three","#four","#five"],
+  "video": "video.mp4", "cover": "cover.jpg" }
+```
 
 ## 5. Record the topic
 Append one line to `/Users/ajay/Downloads/YT/pipeline/used-topics.log`:
