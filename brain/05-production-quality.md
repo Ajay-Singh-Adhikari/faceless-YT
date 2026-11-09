@@ -24,3 +24,14 @@ Chrome + three.js, local Kokoro voice, local Whisper word-timing, numpy sound �
 - Read the contact sheet (`node tools/capture.mjs sheet review/all.jpg 1 10`); every frame must make sense and
   match the narration at that moment; captions 1–3 words, one yellow, correct spelling, on the right word.
 - Language = Hinglish, voice = hf_beta/hm_omega, no "AI"/"faceless" wording. Reject if any check fails.
+
+## High-res upload master (fixes post-upload blur)
+Two separate things keep a short sharp after YouTube/Instagram re-compress it:
+1. **Render native, never QA-res** — `SOFTWARE_GL=1 QS='&res=1.5&aa=0&shadow=2048' FPS=24` (res ≥ 1 supersamples
+   the 3D; `res<1`/`aa=0` was the real cause of early blur). ~30–40 min on this GPU-less Mac.
+2. **Export a 4K master** — platforms give 2160p uploads a higher bitrate + better codec, so the re-compressed
+   result is crisper even on a phone. After rendering, run the export engine:
+   `bash ../pipeline/finish_hq.sh renders/<name>.mp4 renders/<name>-4k.mp4 2160`  (→ 2160×3840, lanczos + light
+   unsharp, CRF 17; use `1440` for smaller files).
+**Upload the 4K file** (stage it as the upload video). True *native* 4K isn't practical on a GPU-less Mac;
+native-1080 render + 4K export is the sharpest realistic result and should be the default for every video.
