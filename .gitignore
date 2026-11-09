@@ -4,3 +4,6 @@
 *.log
 used-topics.log
 __pycache__/
+# runtime databases / vector state (ruflo / agentdb / ruvector)
+*.rvf
+*.rvf.lock
