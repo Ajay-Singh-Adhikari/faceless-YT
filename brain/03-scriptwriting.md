@@ -1,0 +1,7 @@
+# 3 · Scriptwriting Guidelines
+
+**Canonical:** `../pipeline/script.md` — Hinglish writing voice, the 5-part structure (hook < 2 s → escalation →
+myth/surprise → twist/payoff → looping last line), ~12 cut-lines, the `say`/`text`/`caps` fields, one yellow word,
+numbers as spoken, accuracy + sources, original writing only.
+
+The learn phase updates `script.md` from evidence; changes are logged in `12-evolution-version-history.md`.

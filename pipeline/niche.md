@@ -1,33 +1,27 @@
-# Niche — what this faceless channel is about
+# Niche — addy_creates
 
-> EDIT THIS. The daily job reads this file to pick a topic. The more specific
-> you are, the better the topics. Keep it to what suits a 30-45s faceless short.
+> The daily job reads this to pick ONE fresh topic. Canonical niche doc:
+> `../brain/01-channel-identity.md`. Keep this in sync with it.
 
 ## The channel in one line
-<!-- e.g. "Weird science & 'what happens if' body facts, told in 35 seconds." -->
-A faceless shorts channel. (Replace with your actual angle.)
+Curious **Hinglish "what happens if / kya hota hai"** science & body explainers —
+one everyday action or myth, the hidden mechanism revealed, a myth-bust or twist, told in 35–45 s.
 
-## Topics it covers
-<!-- List the lanes. The job picks ONE fresh topic inside these each day. -->
-- "What happens if…" body / science questions (Deep Dive / Inside Out style)
-- Unsolved mysteries & true-crime case files (Night File style)
-- Survival "what would you do if…" steps (Stick Story style)
-- Short history explainers (Paper Atlas style)
-- Funny true stories / clever cons & loopholes (Tall Tale style)
+## Topics it covers (pick ONE fresh lane each run)
+- **Body "kya hota hai"** — what happens inside the body when you do X (Deep Dive 3D). Primary lane.
+- **Everyday science** — why a common thing happens (Deep Dive 3D / Inside Out).
+- **Health myths** — "is this actually bad for me?" myth-busts, accurate and sourced.
+- Lighter / faster explainers → Inside Out (flat 2D).
 
-## Hard rules
-- No repeats — the job checks `used-topics.log` and avoids past topics.
-- Honest titles only (no "you won't believe" clickbait).
-- Health/science facts must be accurate and sourced.
-- Family-safe: no gore, no graphic content.
+## Hard rules (see ../pipeline/channel-mind.md for the full list)
+- **No repeats** — check `used-topics.log`; never reuse a topic already there.
+- **Hinglish only** — narration + captions (see `voice.md`, `script.md`).
+- Honest titles (no "you won't believe" clickbait); facts accurate and sourced; family-safe (no gore).
+- **Never** say "AI" or "faceless" in anything a viewer sees (title, caption, tags, on screen).
 
 ## Audience / tone
-<!-- Who's watching and how it should feel. -->
-General short-form viewers; punchy, curious, friendly.
-Language: **Hinglish** narration + captions by default (Roman Hindi mixed with
-everyday English; keep names, places, and anchor nouns in English). This is the
-faceless-shorts default — only write plain English if you explicitly say so here.
+India-first Hinglish Shorts & Reels viewers. Curious → surprising → satisfying; loops back to the hook.
 
 ## Do NOT make videos about
-<!-- Anything off-limits. -->
-- (add exclusions here)
+- Anything already in `used-topics.log`.
+- Politics, religion, communal topics, medical advice, anything unsafe or not family-friendly.
