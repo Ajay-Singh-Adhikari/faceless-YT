@@ -98,10 +98,12 @@ jobs:
           git mv "${{ steps.dq.outputs.QUEUEFILE }}" "posted/$BN"
           git commit -m "Mark scheduled video posted ($BN) [yt:${{ steps.yt.outcome }} ig:${{ steps.ig.outcome }} fb:${{ steps.fb.outcome }}]"
           # Rebase in case the Mac pushed a new queue entry meanwhile, then push.
+          ok=
           for i in 1 2 3; do
-            git pull --rebase --autostash origin main && git push origin main && break
+            if git pull --rebase --autostash origin main && git push origin main; then ok=1; break; fi
             echo "push attempt $i failed; retrying..."; sleep 5
           done
+          [ -n "$ok" ] || { echo "::error title=Archive push failed::could not record the post after 3 tries"; exit 1; }
 
       - name: Report status (flag platform failures)
         if: steps.dq.outputs.HASJOB == 'yes'
