@@ -27,10 +27,16 @@ def publish(env, pkg):
         desc = (desc + "\n\n" + " ".join(tags)).strip()
     desc = desc[:5000]
     title = (pkg.get("title") or "").strip()[:255]
+    # Native scheduling: upload unpublished now with a future scheduled_publish_time (Unix,
+    # 10 min–6 months ahead) — the Page publishes it at that time on its own.
+    sched = pkg.get("scheduled_publish_time")
     published = str(env.get("FB_PUBLISHED", "true")).strip().lower() != "false"
+    if sched:
+        published = False  # a scheduled post must be uploaded unpublished
     video = pkg["_video_path"]
 
-    c.log(f"Facebook: direct-uploading {video} to page {page_id} (published={published})...")
+    c.log(f"Facebook: direct-uploading {video} to page {page_id} "
+          + (f"(scheduled for {int(sched)})" if sched else f"(published={published})") + "...")
     cmd = [
         "curl", "-sS", "--max-time", "900", "-X", "POST",
         f"{GRAPH_VIDEO}/{page_id}/videos",
@@ -39,6 +45,8 @@ def publish(env, pkg):
         "-F", f"published={'true' if published else 'false'}",
         "-F", f"source=@{video}",
     ]
+    if sched:
+        cmd += ["-F", f"scheduled_publish_time={int(sched)}"]
     if title:
         cmd += ["-F", f"title={title}"]
     out = subprocess.run(cmd, capture_output=True, text=True)
@@ -51,7 +59,7 @@ def publish(env, pkg):
 
     vid = data["id"]
     url = f"https://www.facebook.com/{vid}"
-    c.log(f"Facebook: DONE -> {url}" + ("" if published else "  (UNPUBLISHED draft — approve in Meta Business Suite)"))
+    c.log(f"Facebook: DONE -> {url}" + ("  (scheduled)" if sched else ("" if published else "  (UNPUBLISHED draft — approve in Meta Business Suite)")))
     return url
 
 

@@ -46,6 +46,13 @@ def upload(env, pkg):
         description = (description + "\n\n#shorts").strip()
     tags = pkg.get("tags") or []
 
+    # Native scheduling: upload as private now with status.publishAt — YouTube flips it
+    # public at that time on its own (publish_at must be RFC3339 UTC, e.g. 2026-11-11T03:30:00Z).
+    publish_at = (pkg.get("publish_at") or "").strip()
+    status = {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "embeddable": True}
+    if publish_at:
+        status["privacyStatus"] = "private"   # YouTube requires 'private' to schedule
+        status["publishAt"] = publish_at
     metadata = {
         "snippet": {
             "title": title,
@@ -54,11 +61,7 @@ def upload(env, pkg):
             "categoryId": str(category),
             "defaultLanguage": pkg.get("language", "en"),
         },
-        "status": {
-            "privacyStatus": privacy,
-            "selfDeclaredMadeForKids": False,
-            "embeddable": True,
-        },
+        "status": status,
     }
 
     video_path = pkg["_video_path"]
@@ -99,7 +102,7 @@ def upload(env, pkg):
 
     vid = data["id"]
     url = f"https://www.youtube.com/watch?v={vid}"
-    c.log(f"YouTube: DONE -> {url} (visibility: {privacy})")
+    c.log(f"YouTube: DONE -> {url} " + (f"(scheduled to publish {publish_at})" if publish_at else f"(visibility: {privacy})"))
     return url
 
 

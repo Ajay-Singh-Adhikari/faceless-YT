@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""Queue a built video for scheduled posting by GitHub Actions (run on your Mac).
+"""Schedule a built video for the next free 9am/5pm IST slot.
 
-    python3 enqueue.py <queue/slug-dir>
+    python3 enqueue.py <slug-dir> [--cleanup]
 
-Hosts video.mp4 on a permanent public URL (Cloudinary — set HOST_PROVIDER=cloudinary
-in .env), then writes a small queue entry (JSON: video URL + per-platform metadata)
-into the repo's `queue/` folder and commits + pushes it to main. The scheduled
-workflow (.github/workflows/post.yml) later posts the OLDEST queued entry to
-YouTube + Instagram + Facebook at 9am / 5pm IST — your Mac can be off by then.
+YouTube and Facebook are scheduled NATIVELY ON THE PLATFORM — the video is uploaded
+now with a future publish time, so the platform publishes it at the slot and nothing
+else is needed (no queue, no GitHub Action). Instagram has NO scheduling API, so it is
+the one platform queued for the tiny GitHub Action to post at the slot.
 
-Only the small JSON goes in git; the video lives on the public host, so the repo
-stays light. Requires: a built slug dir with video.mp4 and at least one of
-youtube.json / instagram.json / facebook.json.
+The Mac must be on now (to upload YT + FB); after that the platforms publish on their
+own and GitHub posts Instagram at the slot — your Mac can be off then.
+
+Needs a built slug dir with video.mp4 and any of youtube.json / instagram.json /
+facebook.json. Only Instagram's small JSON goes in git; its video lives on Cloudinary.
 """
 import json
 import os
@@ -19,9 +20,13 @@ import shutil
 import subprocess
 import sys
 import time
+from datetime import datetime, timedelta, timezone
+
 import common as c
 import host_file
 import slotplan
+import upload_youtube
+import upload_facebook
 
 REPO = os.path.abspath(os.path.join(c.PIPELINE_DIR, os.pardir))
 QUEUE = os.path.join(REPO, "queue")
@@ -33,9 +38,8 @@ def _load(slug, name):
 
 
 def _cleanup(slug):
-    """Remove the local build so nothing piles up on the Mac — the video now lives
-    on the public host and the queue entry is in git. Also removes the faceless-shorts
-    project dir if the build recorded its path in <slug>/.project."""
+    """Remove the local build so nothing piles up on the Mac. Also removes the
+    faceless-shorts project dir if the build recorded its path in <slug>/.project."""
     proj_marker = os.path.join(slug, ".project")
     targets = []
     if os.path.exists(proj_marker):
@@ -64,34 +68,60 @@ def main():
     if not (yt or ig or fb):
         c.die("no youtube.json / instagram.json / facebook.json to post in " + slug)
 
-    os.environ.setdefault("HOST_PROVIDER", "cloudinary")  # permanent public URL for the queue
-    c.log("Hosting the video for the queue (permanent public URL)...")
-    url = host_file.host(video)
-    if ig is not None:
-        ig["video_url"] = url  # Instagram posts straight from this URL (no re-upload in CI)
+    env = c.load_env()
+    # Pick a slot at least ~15 min out (Facebook needs >=10 min; gives YouTube margin too).
+    slot_iso = slotplan.next_free_slot(now=datetime.now(timezone.utc) + timedelta(minutes=15))
+    slot_dt = datetime.fromisoformat(slot_iso)
+    when = slotplan._fmt(slot_iso)
+    results = {}
 
-    os.makedirs(QUEUE, exist_ok=True)
-    scheduled_for = slotplan.next_free_slot()  # earliest free 9am/5pm IST slot
-    stamp = time.strftime("%Y%m%d-%H%M%S")
-    entry = {"created": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "scheduled_for": scheduled_for,
-             "video_url": url, "youtube": yt, "instagram": ig, "facebook": fb}
-    qf = os.path.join(QUEUE, f"{stamp}.json")
-    with open(qf, "w", encoding="utf-8") as f:
-        json.dump(entry, f, indent=2, ensure_ascii=False)
-    when = slotplan._fmt(scheduled_for)
-    c.log(f"Queued -> {qf}  (scheduled for {when})")
+    # YouTube — native scheduled: upload private now, publishAt the slot (UTC RFC3339).
+    if yt:
+        try:
+            pkg = c.load_package(slug, "youtube.json")
+            pkg["publish_at"] = slot_dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            results["youtube"] = upload_youtube.upload(env, pkg)
+            c.log(f"YouTube scheduled for {when}: {results['youtube']}")
+        except SystemExit as e:
+            results["youtube"] = f"FAILED ({e})"
+            c.log(f"YouTube scheduling FAILED: {e}")
 
-    rel = os.path.relpath(qf, REPO)
-    subprocess.run(["git", "-C", REPO, "add", rel], check=True)
-    subprocess.run(["git", "-C", REPO, "commit", "-m",
-                    f"Schedule video for {when} ({stamp})"], check=True)
-    subprocess.run(["git", "-C", REPO, "push", "origin", "main"], check=True)
-    c.log(f"Pushed. GitHub Actions will publish this at {when}.")
+    # Facebook — native scheduled: upload unpublished now, scheduled_publish_time the slot.
+    if fb:
+        try:
+            pkg = c.load_package(slug, "facebook.json")
+            pkg["scheduled_publish_time"] = int(slot_dt.timestamp())
+            results["facebook"] = upload_facebook.publish(env, pkg)
+            c.log(f"Facebook scheduled for {when}: {results['facebook']}")
+        except SystemExit as e:
+            results["facebook"] = f"FAILED ({e})"
+            c.log(f"Facebook scheduling FAILED: {e}")
+
+    # Instagram — no scheduling API: host the file + queue it for the 9/5 GitHub Action.
+    if ig:
+        os.environ.setdefault("HOST_PROVIDER", "cloudinary")  # permanent public URL
+        c.log("Hosting video for the Instagram queue (permanent public URL)...")
+        ig["video_url"] = host_file.host(video)
+        os.makedirs(QUEUE, exist_ok=True)
+        stamp = time.strftime("%Y%m%d-%H%M%S")
+        entry = {"created": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "scheduled_for": slot_iso,
+                 "video_url": ig["video_url"], "instagram": ig}
+        qf = os.path.join(QUEUE, f"{stamp}.json")
+        with open(qf, "w", encoding="utf-8") as f:
+            json.dump(entry, f, indent=2, ensure_ascii=False)
+        rel = os.path.relpath(qf, REPO)
+        subprocess.run(["git", "-C", REPO, "add", rel], check=True)
+        subprocess.run(["git", "-C", REPO, "commit", "-m", f"Queue Instagram for {when} ({stamp})"], check=True)
+        for i in range(3):
+            if subprocess.run(["git", "-C", REPO, "push", "origin", "main"]).returncode == 0:
+                break
+            subprocess.run(["git", "-C", REPO, "pull", "--rebase", "--autostash", "origin", "main"])
+        results["instagram"] = f"queued for {when} (GitHub Action posts it)"
+        c.log(f"Instagram queued for {when}.")
 
     if do_cleanup:
         _cleanup(slug)
-    print(f"scheduled_for={scheduled_for}")
-    print(qf)
+    print(json.dumps({"scheduled_for": slot_iso, "when": when, "results": results}, ensure_ascii=False))
 
 
 if __name__ == "__main__":
