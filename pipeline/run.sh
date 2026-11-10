@@ -1,13 +1,15 @@
 #!/bin/bash
 # yt-auto runner. Fired by launchd at 9am and 5pm (two videos/day), or run by hand.
 #
-#   ./run.sh                 learn (once/day) -> build today's short -> post it IF armed
-#   ./run.sh --build-only    build only, never post (safe test of the maker)
+#   ./run.sh                 learn (once/day) -> build today's short -> schedule it IF armed
+#   ./run.sh --build-only    build only, never schedule (safe test of the maker)
 #   ./run.sh --no-analyze    skip the learn phase for this run
-#   ./run.sh --post <dir>    skip building; post an existing queue/<slug> dir
+#   ./run.sh --post <dir>    skip building; schedule an existing staged <dir> for posting
 #   ./run.sh --analyze-only  run only the learn phase (update docs from past performance)
 #
-# Posting only happens when .env has  PIPELINE_ARMED=yes.
+# "Posting" now means SCHEDULING: the video is queued for the next free 9am/5pm IST
+# slot and published by the post.yml GitHub Action — nothing goes public immediately.
+# Scheduling only happens when .env has  PIPELINE_ARMED=yes.
 set -uo pipefail
 
 export PATH="/Users/ajay/.local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin:$HOME/.nvm/versions/node/v22.23.1/bin"
@@ -41,34 +43,28 @@ analyze() {
   run_claude "$PIPELINE/prompt-analyze.md"
 }
 
+# Schedule, don't post immediately: enqueue.py hosts the video, assigns it the next
+# free 9am/5pm IST slot, and pushes a small queue entry to git. The post.yml GitHub
+# Action publishes it (YouTube + Instagram + Facebook) when that slot arrives — so
+# N videos fill the next ceil(N/2) days instead of all going public right now.
+# enqueue --cleanup then deletes the local build (video lives on the host + git).
 post_dir() {
   local dir="$1"
   [ -f "$dir/video.mp4" ] || { echo "ABORT: $dir has no video.mp4"; return 1; }
-  if [ ! -f "$dir/youtube.json" ] && [ ! -f "$dir/instagram.json" ]; then
-    echo "ABORT: $dir has neither youtube.json nor instagram.json"; return 1
+  if [ ! -f "$dir/youtube.json" ] && [ ! -f "$dir/instagram.json" ] && [ ! -f "$dir/facebook.json" ]; then
+    echo "ABORT: $dir has no youtube.json / instagram.json / facebook.json"; return 1
+  fi
+  # Playback-integrity gate: never schedule a file with a frozen tail / dropped audio / truncation.
+  if ! bash "$PIPELINE/qa_integrity.sh" "$dir/video.mp4"; then
+    echo "ABORT: $dir/video.mp4 failed the integrity gate — NOT scheduling. Re-render and retry."; return 1
   fi
   if ! is_armed; then
     echo "NOT ARMED (PIPELINE_ARMED!=yes). Built video is staged at: $dir"
-    echo "Review it, then set PIPELINE_ARMED=yes in .env to enable posting."
+    echo "Review it, then set PIPELINE_ARMED=yes in .env to enable scheduling."
     return 0
   fi
-  echo "--- posting $dir ---"
-  if [ -f "$dir/youtube.json" ] && grep -qE '^YT_REFRESH_TOKEN=.+' "$PIPELINE/.env"; then
-    "$PY" "$PIPELINE/upload_youtube.py" "$dir" || echo "YouTube upload FAILED"
-  else
-    echo "Skipping YouTube (no youtube.json or no YT_REFRESH_TOKEN)"
-  fi
-  if [ -f "$dir/instagram.json" ] && grep -qE '^IG_ACCESS_TOKEN=.+' "$PIPELINE/.env"; then
-    "$PY" "$PIPELINE/upload_instagram.py" "$dir" || echo "Instagram upload FAILED"
-  else
-    echo "Skipping Instagram (no instagram.json or no IG_ACCESS_TOKEN)"
-  fi
-  if [ -f "$dir/facebook.json" ] && grep -qE '^FB_PAGE_ACCESS_TOKEN=.+' "$PIPELINE/.env"; then
-    "$PY" "$PIPELINE/upload_facebook.py" "$dir" || echo "Facebook upload FAILED"
-  else
-    echo "Skipping Facebook (no facebook.json or no FB_PAGE_ACCESS_TOKEN)"
-  fi
-  mv "$dir" "$WORK/published/" && echo "Archived to published/"
+  echo "--- scheduling $dir for the next free 9am/5pm IST slot ---"
+  "$PY" "$PIPELINE/enqueue.py" "$dir" --cleanup || { echo "Enqueue FAILED"; return 1; }
 }
 
 # ---- modes ----

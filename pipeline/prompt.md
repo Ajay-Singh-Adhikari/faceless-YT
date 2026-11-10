@@ -23,8 +23,16 @@ topic (not in used-topics.log) + the best faceless-shorts style.
   Stage `final-4k.mp4` (2160x3840) as the `video.mp4` in step 4.
 - ~30–45s vertical short, end to end: script → voice → word-synced captions → shots → mix → render.
 - **Hinglish, always** (channel-mind rule #1): `say` = Devanagari for the TTS, `text`/`caps` =
-  Roman Hinglish for captions. Use a locked Hindi voice from voice.md (`hf_beta`
-  default, `hm_omega` for variety) — never an English/English-accent voice.
+  Roman Hinglish for captions. **Pick the voice at random** each build:
+  `python3 /Users/ajay/Downloads/YT/pipeline/pick_voice.py` → `hf_beta` (female) or `hm_omega`
+  (male); use whatever it returns as the script's `voice`. Never an English/English-accent voice.
+- **Pronunciation (rule #9 + #10, Mistake #2):** spell every `say` word correctly in Devanagari — check
+  the Pronunciation Lexicon in channel-mind.md §2b (sneeze = छींक NOT चींक, mouth = मुँह). Write captions
+  with the natural Hindi word the voice says (`muh` not "mouth", `kaan` not "ears"). After voicing, run the
+  **Whisper pronunciation check** on `data/narration.wav` — if a key word is wrong, fix `say` and re-voice.
+- **Motion / cinematic (rule #11, Mistake #3):** resolution ≠ cinematic. Each shot needs a real camera move
+  + the subject acting; cut every 1.5–3.5 s; never park a prop over the face; expose so shapes read. Run the
+  **motion + exposure checks** on the contact sheet — reject any "photo" (unchanging) shot and re-render.
 - Do the skill's QA pass yourself (read the contact sheet; fix anything wrong).
 - **Quality (fixes blur after upload): render at FULL resolution with antialiasing ON — never
   downscale the final.** Downscaling + no-AA is what makes uploads look soft. For 3D on this
@@ -58,8 +66,14 @@ topic (not in used-topics.log) + the best faceless-shorts style.
   "video": "video.mp4", "cover": "cover.jpg" }
 ```
 
+Also write `__SLUG_DIR__/.project` containing the absolute path of your
+`~/faceless-shorts/<slug>` project — the scheduler deletes it during cleanup so no build
+files pile up on the Mac.
+
 ## 5. Record the topic
 Append one line to `/Users/ajay/Downloads/YT/pipeline/used-topics.log`:
 `YYYY-MM-DD  <topic>  (<style>)`
 
-Then STOP. Do not upload or post — the run script publishes.
+Then STOP. Do not upload or post. The run script **schedules** the video for the next free
+9am/5pm IST slot (`enqueue.py --cleanup`) — it is NOT posted publicly now — and then deletes
+the local build (this staged dir + the `~/faceless-shorts/<slug>` project).
