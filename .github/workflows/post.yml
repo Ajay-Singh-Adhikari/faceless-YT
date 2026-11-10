@@ -1,11 +1,17 @@
 name: post-scheduled-video
 
-# Posts the oldest queued video to YouTube + Instagram + Facebook.
+# Publishes the DUE queued video to YouTube + Instagram + Facebook.
 # Build + enqueue happens on the Mac (pipeline/enqueue.py); this only publishes,
-# so it runs at the scheduled time even when the Mac is off.
+# so it runs at the scheduled slot even when the Mac is off. dequeue.py picks the
+# oldest entry whose scheduled_for slot has arrived (slotplan.is_due).
 # Cron is UTC. 03:30 UTC = 09:00 IST, 11:30 UTC = 17:00 IST.
 # NOTE: GitHub's scheduled runs are best-effort and can be delayed several minutes
 # at peak load; they are not guaranteed to the exact minute.
+#
+# Resilience: each platform posts independently (continue-on-error) and the entry is
+# ARCHIVED after one attempt regardless of per-platform failures — so a bad/expired
+# Instagram/Facebook token can neither block YouTube nor cause YouTube to be re-posted
+# (no duplicates) on the next run. Failures are surfaced as warnings/errors instead.
 on:
   schedule:
     - cron: '30 3 * * *'
@@ -42,32 +48,76 @@ jobs:
           PIPELINE_ARMED=yes
           EOF
 
-      - name: Dequeue oldest video
+      - name: Dequeue the due video
         id: dq
         run: python3 pipeline/dequeue.py
 
       - name: Post to YouTube
+        id: yt
         if: steps.dq.outputs.HASJOB == 'yes'
-        run: python3 pipeline/upload_youtube.py "${{ steps.dq.outputs.WORKDIR }}"
+        continue-on-error: true
+        run: |
+          D="${{ steps.dq.outputs.WORKDIR }}"
+          if [ -f "$D/youtube.json" ]; then
+            python3 pipeline/upload_youtube.py "$D"
+          else
+            echo "No youtube.json in this entry — skipping YouTube."
+          fi
 
       - name: Post to Instagram
+        id: ig
         if: steps.dq.outputs.HASJOB == 'yes'
-        run: python3 pipeline/upload_instagram.py "${{ steps.dq.outputs.WORKDIR }}"
+        continue-on-error: true
+        run: |
+          D="${{ steps.dq.outputs.WORKDIR }}"
+          if [ -f "$D/instagram.json" ]; then
+            python3 pipeline/upload_instagram.py "$D"
+          else
+            echo "No instagram.json in this entry — skipping Instagram."
+          fi
 
       - name: Post to Facebook
+        id: fb
         if: steps.dq.outputs.HASJOB == 'yes'
-        run: python3 pipeline/upload_facebook.py "${{ steps.dq.outputs.WORKDIR }}"
+        continue-on-error: true
+        run: |
+          D="${{ steps.dq.outputs.WORKDIR }}"
+          if [ -f "$D/facebook.json" ]; then
+            python3 pipeline/upload_facebook.py "$D"
+          else
+            echo "No facebook.json in this entry — skipping Facebook."
+          fi
 
-      - name: Archive the queue entry (move queue/ -> posted/)
+      - name: Archive the queue entry (always — never re-post the same video)
         if: steps.dq.outputs.HASJOB == 'yes'
         run: |
           git config user.name "Ajay Singh Adhikari"
           git config user.email "ajaysinghadhikari697@gmail.com"
           mkdir -p posted
-          git mv "${{ steps.dq.outputs.QUEUEFILE }}" "posted/$(basename "${{ steps.dq.outputs.QUEUEFILE }}")"
-          git commit -m "Mark scheduled video as posted ($(basename "${{ steps.dq.outputs.QUEUEFILE }}"))"
-          git push origin main
+          BN="$(basename "${{ steps.dq.outputs.QUEUEFILE }}")"
+          git mv "${{ steps.dq.outputs.QUEUEFILE }}" "posted/$BN"
+          git commit -m "Mark scheduled video posted ($BN) [yt:${{ steps.yt.outcome }} ig:${{ steps.ig.outcome }} fb:${{ steps.fb.outcome }}]"
+          # Rebase in case the Mac pushed a new queue entry meanwhile, then push.
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin main && break
+            echo "push attempt $i failed; retrying..."; sleep 5
+          done
+
+      - name: Report status (flag platform failures)
+        if: steps.dq.outputs.HASJOB == 'yes'
+        run: |
+          echo "Result -> yt=${{ steps.yt.outcome }} ig=${{ steps.ig.outcome }} fb=${{ steps.fb.outcome }}"
+          if [ "${{ steps.ig.outcome }}" = "failure" ]; then
+            echo "::warning title=Instagram failed::Refresh the Meta token (IG_ACCESS_TOKEN secret) — run /update-token."
+          fi
+          if [ "${{ steps.fb.outcome }}" = "failure" ]; then
+            echo "::warning title=Facebook failed::Refresh the Meta token (FB_PAGE_ACCESS_TOKEN secret) — run /update-token."
+          fi
+          if [ "${{ steps.yt.outcome }}" = "failure" ]; then
+            echo "::error title=YouTube failed::Entry was archived (no auto-retry, so no duplicate). Re-post manually if needed."
+            exit 1
+          fi
 
       - name: No job
         if: steps.dq.outputs.HASJOB != 'yes'
-        run: echo "Queue is empty — nothing to post this run."
+        run: echo "Queue is empty or nothing is due this run."
