@@ -20,10 +20,21 @@ Chrome + three.js, local Kokoro voice, local Whisper word-timing, numpy sound �
   GPU-less Mac (software 3D render would take hours); 1080p at full quality is the right target. A
   higher-res 2D output (e.g. 1440×2560 for Inside Out) is a possible later tweak via capture.mjs window-size.
 
+## Cinematic = MOTION (mandatory — see Mistake #3). Resolution ≠ cinematic.
+Full-res + AA only fix *sharpness*. A sharp but still video looks like a photo ("garbage", user 0/10). Every shot must MOVE:
+- **Camera moves in every shot** — a real push-in, orbit, tilt or dolly, big enough to see across the shot (not a 2–3 cm micro-move). Parallax sells depth.
+- **The subject acts** — the character does something each beat (bites, winces, grabs forehead, reacts, looks around), not a fixed pose with ±4° head nods. Structures animate clearly (constrict/dilate, signal travels, glow pulses).
+- **Cut every 1.5–3.5 s** — never hold one framing for 4–5 s. The picture should change constantly.
+- **Never park a prop over the character's face** (the ice-cream scoop covering the mouth read as a smeared photo). Keep the face visible and expressive; show the prop beside/below.
+- **Expose for the structure** — x-ray/abstract shapes must read as *shapes*, never blown to white or crushed to black. QA the exposure on the contact sheet.
+
 ## QA (mandatory, before staging) — see validation in `../pipeline/channel-mind.md` §2
 - Read the contact sheet (`node tools/capture.mjs sheet review/all.jpg 1 10`); every frame must make sense and
   match the narration at that moment; captions 1–3 words, one yellow, correct spelling, on the right word.
-- Language = Hinglish, voice = hf_beta/hm_omega, no "AI"/"faceless" wording. Reject if any check fails.
+- **Motion check** — consecutive frames of the SAME shot must visibly differ (camera and/or subject moved). Any "photo" shot → add motion and re-render.
+- **Exposure check** — no blown-white or crushed-black frames.
+- **Pronunciation check** — transcribe `data/narration.wav` with Whisper; key terms must be the intended words (no चींक→"cheenk"); fix `say` spelling + re-voice if wrong.
+- Language = Hinglish, voice = hf_beta/hm_omega, captions = natural Hinglish (muh not "mouth"), no "AI"/"faceless" wording. Reject if any check fails.
 
 ## High-res upload master (fixes post-upload blur)
 Two separate things keep a short sharp after YouTube/Instagram re-compress it:

@@ -12,3 +12,6 @@ __pycache__/
 
 # scheduled-posting CI work dir (holds the downloaded video)
 .postjob/
+
+# macOS junk
+.DS_Store

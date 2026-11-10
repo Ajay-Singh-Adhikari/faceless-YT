@@ -20,3 +20,10 @@ words (crack, bubble, pressure, gas, doctor stay English). Not a list of stiff c
 - Every fact checked against a reliable source; list them in the script's `sources`.
 - Original writing only — never copy another creator's script or shots.
 - Keep the anchor word a shot lands on as a Roman word present in `text` so `Wd(word, line)` resolves.
+- **Spell `say` correctly in Devanagari** — the voice speaks it literally. Check every word against the
+  Pronunciation Lexicon in `channel-mind.md` §2b (sneeze = छींक NOT चींक, mouth = मुँह, etc.). See Mistake #2.
+- **Captions use the natural Hindi word the voice speaks** — `text`/`caps` say `muh` (not "mouth"), `kaan`
+  (not "ears"), `aankh` (not "eyes"), `gala` (not "throat"). English only for words Indians really say in
+  English (pressure, signal, nerve, blood vessels, brain freeze). Caption word ≈ spoken word.
+- **One line = one new SHOT with motion** — write so each cut can hold a *moving* beat (something physically
+  changes: camera pushes/orbits, or the subject acts). Don't write lines that can only be shown as a still. See rule #11 + Mistake #3.
