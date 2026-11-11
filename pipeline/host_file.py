@@ -35,13 +35,14 @@ def _cfg(key, default=""):
     return _ENV.get(key, default)
 
 
-def _cloudinary(path):
-    """Unsigned upload to Cloudinary; returns the public secure_url."""
+def _cloudinary(path, resource_type="video"):
+    """Unsigned upload to Cloudinary; returns the public secure_url.
+    resource_type: 'video' for the clip, 'image' for a cover/thumbnail."""
     cloud = _cfg("CLOUDINARY_CLOUD_NAME").strip()
     preset = _cfg("CLOUDINARY_UPLOAD_PRESET").strip()
     if not cloud or not preset:
         c.die("cloudinary host needs CLOUDINARY_CLOUD_NAME and CLOUDINARY_UPLOAD_PRESET in .env")
-    endpoint = f"https://api.cloudinary.com/v1_1/{cloud}/video/upload"
+    endpoint = f"https://api.cloudinary.com/v1_1/{cloud}/{resource_type}/upload"
     c.log(f"Hosting {os.path.basename(path)} via cloudinary ({cloud})...")
     out = subprocess.run(
         ["curl", "-sS", "--max-time", "900", "-X", "POST", endpoint,
@@ -58,13 +59,13 @@ def _cloudinary(path):
     return url
 
 
-def host(path):
+def host(path, resource_type="video"):
     if not os.path.exists(path):
         c.die(f"File not found: {path}")
     provider = _cfg("HOST_PROVIDER", "cloudinary").lower()
 
     if provider == "cloudinary":
-        url = _cloudinary(path)
+        url = _cloudinary(path, resource_type)
         head = subprocess.run(["curl", "-sSI", url], capture_output=True, text=True)
         first = head.stdout.splitlines()[0] if head.stdout else ""
         if "200" not in first and "206" not in first:

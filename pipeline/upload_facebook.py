@@ -49,6 +49,9 @@ def publish(env, pkg):
         cmd += ["-F", f"scheduled_publish_time={int(sched)}"]
     if title:
         cmd += ["-F", f"title={title}"]
+    cover = pkg.get("_cover_path")  # custom video thumbnail (avoids FB's default black first frame)
+    if cover:
+        cmd += ["-F", f"thumb=@{cover}"]
     out = subprocess.run(cmd, capture_output=True, text=True)
     try:
         data = json.loads(out.stdout or "{}")

@@ -56,6 +56,19 @@ Permanent. Every mistake and every piece of feedback is recorded here and turned
 | Implementation status | Gate built, tested (good PASS / synthetic bad FAIL), wired |
 | Verification status | Shipped public video still broken; re-upload clean master / re-render pending |
 
+### Mistake #5 — Cover photo not sent → black Instagram cover (2026-11-11)
+| Field | Value |
+|---|---|
+| Original feedback | "when you upload the videos their cover photo is not used correctly and in instagram specially i see all videos show black screen in cover photo — please upload correctly with all details" |
+| Related video | All posts so far (YT/IG/FB) — no custom cover was ever sent; IG Reels showed a black cover |
+| Problem | `cover.jpg` was generated but never attached to any upload; Instagram Reels (and FB/YT auto-thumb) fell back to the first frame, which is **black** because the video fades in from black |
+| Root cause | (a) None of the uploaders sent the cover: `upload_instagram.py` posted only `media_type/video_url/caption`; `upload_facebook.py` had no `thumb`; `upload_youtube.py` never called `thumbnails.set`. (b) Instagram defaults `thumb_offset=0` → frame 0 = the black fade-in frame. |
+| Correction | IG now sends `cover_url` (hosted image) + `thumb_offset`; FB sends `thumb=@cover.jpg`; YT calls `thumbnails.set` (non-fatal if the channel isn't thumbnail-eligible); `enqueue.py` hosts the cover image on Cloudinary and stores `cover_url` + `thumb_offset` in the IG queue entry; `common.load_package` resolves `_cover_path`; `host_file.host(path, resource_type)` supports image uploads. Verified field names against Meta's official IG Reels + Page Videos docs (cover_url beats thumb_offset; `thumb` on `/{page}/videos`). |
+| Preventive rule | **Every upload must attach the cover.** Pick the cover frame from a **non-black** moment (never `t=0`, the fade-in); set IG `cover_url` and/or `thumb_offset` (≥ ~1500 ms). Added to `channel-mind.md` §2 (Cover check) + the `/post` skill. |
+| Document updated | `upload_instagram.py`, `upload_facebook.py`, `upload_youtube.py`, `enqueue.py`, `host_file.py`, `common.py`, `channel-mind.md` (§2, Mistake #5), `brain/11`, `/post` SKILL.md, memory |
+| Implementation status | Code fixed + syntax-checked. YT+FB covers sent from the local scheduled upload; IG cover needs the uploader code pushed to `main` so the GitHub Action uses it at the slot |
+| Verification status | Pending — confirm covers on the live scheduled posts (YT/FB at upload; IG at the slot once the code is on `main`) |
+
 ## Feedback log
 | Date | Feedback | Problem | Root cause | Correction | Preventive rule | Doc updated | Impl | Verified |
 |---|---|---|---|---|---|---|---|---|
@@ -63,3 +76,4 @@ Permanent. Every mistake and every piece of feedback is recorded here and turned
 | 2026-11-10 | "cheenk" + "mouth" pronunciation poor, not proper Hinglish (audio 0/10) | Wrong `say` spelling चींक; English caption words | No spelling/audio QA; caption≠spoken | Lexicon + spelling/caption rules + Whisper QA | §2b lexicon, rules #9/#10, pronunciation check | channel-mind, voice, brain/04, script, brain/03, prompt, memory | Rules added | Pending re-render |
 | 2026-11-10 | Ice-cream visuals look like a static photo / garbage (visuals 0/10) | Near-static shots, face-covering prop | Quality = resolution only, no motion | Motion rule + motion/exposure QA | Rule #11, §2 motion/exposure checks | channel-mind, brain/05, prompt, memory | Rules added; engine WIP | Pending re-render |
 | 2026-11-10 | Audio drops + video frozen from half-way, timeline runs on | Back half frozen + silent | Uploaded before 2nd render half (pB) existed; no integrity check | Integrity gate (silence/freeze/duration), wired into poster + CI | qa_integrity.sh gate must PASS before posting | channel-mind, qa_integrity.sh, run.sh, dequeue.py, brain/11, memory | Built+tested+wired | Pending re-upload |
+| 2026-11-11 | Cover photo not used; Instagram shows a black-screen cover | cover.jpg never sent; IG defaults to black frame 0 (fade-in) | Uploaders didn't attach the cover; no non-black cover rule | IG cover_url+thumb_offset, FB thumb, YT thumbnails.set, enqueue hosts cover | Every upload attaches the cover; cover frame is never t=0 | upload_instagram/facebook/youtube.py, enqueue.py, host_file.py, common.py, channel-mind, brain/11, /post skill, memory | Code fixed | Pending live confirm (IG needs code pushed) |

@@ -103,6 +103,27 @@ def upload(env, pkg):
     vid = data["id"]
     url = f"https://www.youtube.com/watch?v={vid}"
     c.log(f"YouTube: DONE -> {url} " + (f"(scheduled to publish {publish_at})" if publish_at else f"(visibility: {privacy})"))
+
+    # Custom thumbnail (the cover frame). Needs a thumbnail-eligible (verified) channel;
+    # never fail the whole upload if it's rejected — just warn.
+    cover = pkg.get("_cover_path")
+    if cover and os.path.exists(cover):
+        try:
+            with open(cover, "rb") as f:
+                img = f.read()
+            ct = "image/png" if cover.lower().endswith(".png") else "image/jpeg"
+            tstatus, _, traw = c._request(
+                f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}",
+                data=img,
+                headers={"Authorization": f"Bearer {token}", "Content-Type": ct},
+                method="POST", timeout=180)
+            if tstatus in (200, 201):
+                c.log("YouTube: custom thumbnail set")
+            else:
+                c.log(f"YouTube: thumbnail NOT set ({tstatus}): {c._safe_json(traw)} "
+                      "— channel may need verification to use custom thumbnails")
+        except Exception as e:
+            c.log(f"YouTube: thumbnail upload error (ignored): {e}")
     return url
 
 

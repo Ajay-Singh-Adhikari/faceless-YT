@@ -102,6 +102,16 @@ def main():
         os.environ.setdefault("HOST_PROVIDER", "cloudinary")  # permanent public URL
         c.log("Hosting video for the Instagram queue (permanent public URL)...")
         ig["video_url"] = host_file.host(video)
+        # Cover: host the picked frame so the Reel shows it, not Instagram's default
+        # frame-0 (our black fade-in frame). thumb_offset is a fallback if hosting fails.
+        cover_path = os.path.join(slug, ig.get("cover", "cover.jpg"))
+        if os.path.exists(cover_path):
+            try:
+                c.log("Hosting Instagram cover image...")
+                ig["cover_url"] = host_file.host(cover_path, "image")
+            except SystemExit as e:
+                c.log(f"Instagram cover hosting failed ({e}); falling back to thumb_offset")
+        ig.setdefault("thumb_offset", 2000)  # ms into the clip; never frame 0 (black)
         os.makedirs(QUEUE, exist_ok=True)
         stamp = time.strftime("%Y%m%d-%H%M%S")
         entry = {"created": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "scheduled_for": slot_iso,

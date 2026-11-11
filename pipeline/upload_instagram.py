@@ -38,13 +38,23 @@ def publish(env, pkg):
     video_url = pkg.get("video_url") or host_file.host(pkg["_video_path"])
 
     # 2. create the media container
+    # Cover/thumbnail: use cover_url (a hosted image) if present, else thumb_offset (ms into
+    # the clip). Without either, Instagram defaults to frame 0 — our black fade-in frame,
+    # which is why Reels covers were showing a black screen. (Meta: cover_url wins over thumb_offset.)
     c.log("Instagram: creating Reels container...")
-    status, data = c.post_form(f"{GRAPH}/{ig_user}/media", {
+    params = {
         "media_type": "REELS",
         "video_url": video_url,
         "caption": caption,
         "access_token": token,
-    })
+    }
+    cover_url = pkg.get("cover_url")
+    if cover_url:
+        params["cover_url"] = cover_url
+    thumb_offset = pkg.get("thumb_offset")
+    if thumb_offset is not None:
+        params["thumb_offset"] = int(thumb_offset)
+    status, data = c.post_form(f"{GRAPH}/{ig_user}/media", params)
     if status != 200 or "id" not in data:
         c.die(f"IG container creation failed ({status}): {data}")
     container = data["id"]

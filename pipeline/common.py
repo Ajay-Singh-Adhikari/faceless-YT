@@ -103,6 +103,11 @@ def load_package(slug_dir, fname="package.json"):
         die(f"Video file not found: {video_path}")
     pkg["_video_path"] = video_path
     pkg["_slug_dir"] = slug_dir
+    cover = pkg.get("cover")
+    if cover:
+        cover_path = os.path.join(slug_dir, cover)
+        if os.path.exists(cover_path):
+            pkg["_cover_path"] = cover_path
     return pkg
 
 
