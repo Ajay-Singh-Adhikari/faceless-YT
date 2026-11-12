@@ -4,7 +4,7 @@ name: post-scheduled-video
 # Build + enqueue happens on the Mac (pipeline/enqueue.py); this only publishes,
 # so it runs at the scheduled slot even when the Mac is off. dequeue.py picks the
 # oldest entry whose scheduled_for slot has arrived (slotplan.is_due).
-# Cron is UTC. 03:30 UTC = 09:00 IST, 11:30 UTC = 17:00 IST.
+# Cron is UTC. 4 slots/day: 02:30=08:00, 06:30=12:00, 11:30=17:00, 16:30=22:00 IST.
 # NOTE: GitHub's scheduled runs are best-effort and can be delayed several minutes
 # at peak load; they are not guaranteed to the exact minute.
 #
@@ -14,8 +14,10 @@ name: post-scheduled-video
 # (no duplicates) on the next run. Failures are surfaced as warnings/errors instead.
 on:
   schedule:
-    - cron: '30 3 * * *'
+    - cron: '30 2 * * *'
+    - cron: '30 6 * * *'
     - cron: '30 11 * * *'
+    - cron: '30 16 * * *'
   workflow_dispatch: {}
 
 permissions:
