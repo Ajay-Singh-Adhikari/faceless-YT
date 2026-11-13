@@ -54,6 +54,10 @@ post_dir() {
   if [ ! -f "$dir/youtube.json" ] && [ ! -f "$dir/instagram.json" ] && [ ! -f "$dir/facebook.json" ]; then
     echo "ABORT: $dir has no youtube.json / instagram.json / facebook.json"; return 1
   fi
+  # Composed text-forward cover (packaging.md §3). Best-effort: never aborts posting — it keeps an
+  # existing cover.jpg or falls back to a frame if it can't compose. Uses a clean plate if present.
+  echo "--- composing cover (make_cover engine) ---"
+  "$PY" "$PIPELINE/compose_cover.py" "$dir" || echo "compose_cover non-fatal error (continuing)"
   # Playback-integrity gate: never schedule a file with a frozen tail / dropped audio / truncation.
   if ! bash "$PIPELINE/qa_integrity.sh" "$dir/video.mp4"; then
     echo "ABORT: $dir/video.mp4 failed the integrity gate — NOT scheduling. Re-render and retry."; return 1
