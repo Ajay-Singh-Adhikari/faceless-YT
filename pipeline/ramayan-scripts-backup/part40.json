@@ -1,0 +1,50 @@
+{
+  "title": "Ramayan Part 40",
+  "voice": "hm_omega",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "tension",
+  "sources": [
+    "Valmiki Ramayana / Ramcharitmanas — Ramayan (sequential segment)"
+  ],
+  "lines": [
+    {
+      "text": "Ram ne pran liya — main is vishaal samundar ko paar karunga, Ravan ka ghamand choor karunga, aur apni Sita ko wapas ghar laaunga.",
+      "say": "राम ने प्रण लिया — मैं इस विशाल समुंदर को पार करूँगा, रावण का घमंड चूर करूँगा, और अपनी सीता को वापस घर लाऊँगा।",
+      "caps": "Ram ka *pran | samundar *paar | Sita *wapas"
+    },
+    {
+      "text": "Aur us din, vaanar sena ka rukh samundar ki or mud gaya. Lanka ke liye woh mahaan yudh, jisne itihaas badal diya, ab shuru hone hi waala tha.",
+      "say": "और उस दिन, वानर सेना का रुख़ समुंदर की ओर मुड़ गया। लंका के लिए वह महान युद्ध, जिसने इतिहास बदल दिया, अब शुरू होने ही वाला था।",
+      "caps": "vaanar *sena | samundar ki *or | mahaan *yudh"
+    },
+    {
+      "text": "Vanar sena samundar ke kinare aa pahunchi, par saamne tha ek vishaal garajta hua sagar. Lanka ab bhi door thi.",
+      "say": "वानर सेना समुंदर के किनारे आ पहुँची, पर सामने था एक विशाल गरजता हुआ सागर। लंका अब भी दूर थी।",
+      "caps": "vanar *sena | garajta hua *sagar | Lanka abhi *door"
+    },
+    {
+      "text": "Udhar Lanka mein, Ravan ke dharmik bhai Vibhishan ne use samjhaya — Maa Sita ko laut do, warna vinaash nishchit hai.",
+      "say": "उधर लंका में, रावण के धार्मिक भाई विभीषण ने उसे समझाया — माँ सीता को लौटा दो, वरना विनाश निश्चित है।",
+      "caps": "dharmik *Vibhishan | Sita *lauta do | warna *vinaash"
+    },
+    {
+      "text": "Lekin ghamand mein chur Ravan ne bhari sabha mein use apmanit karke thukra diya.",
+      "say": "लेकिन घमंड में चूर रावण ने भरी सभा में उसे अपमानित करके ठुकरा दिया।",
+      "caps": "ghamandi *Ravan | bhari *sabha | apmanit *thukraya"
+    },
+    {
+      "text": "Tab Vibhishan ne apne chaar saathiyon ke saath Lanka chhod di, aur aakash maarg se seedha Ram ke shivir ki ore ud chala.",
+      "say": "तब विभीषण ने अपने चार साथियों के साथ लंका छोड़ दी, और आकाश मार्ग से सीधा राम के शिविर की ओर उड़ चला।",
+      "caps": "chaar *saathi | Lanka *chhodi | Ram ki *ore"
+    },
+    {
+      "text": "Vanar chaunk gaye — kya yeh Ravan ka koi jaasoos hai? Sugriv ne shak jataya ki ise rokna chahiye.",
+      "say": "वानर चौंक गए — क्या यह रावण का कोई जासूस है? सुग्रीव ने शक जताया कि इसे रोकना चाहिए।",
+      "caps": "vanar *chaunke | Ravan ka *jaasoos | Sugriv ka *shak",
+      "gap": 0.2
+    }
+  ]
+}

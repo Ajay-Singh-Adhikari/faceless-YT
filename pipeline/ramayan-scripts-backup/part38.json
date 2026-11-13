@@ -1,0 +1,35 @@
+{
+  "title": "Ramayan Part 38",
+  "voice": "hm_omega",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "tension",
+  "sources": [
+    "Valmiki Ramayana / Ramcharitmanas — Ramayan (sequential segment)"
+  ],
+  "lines": [
+    {
+      "text": "Ravan ke darbaar mein Hanuman garje — Sita ko lauta de, warna teri Lanka ka vinaash nishchit hai. Yeh sunkar Ravan aag-babula ho gaya, aur hukum diya — iski poonch mein aag laga do.",
+      "say": "रावण के दरबार में हनुमान गरजे — सीता को लौटा दे, वरना तेरी लंका का विनाश निश्चित है। यह सुनकर रावण आग-बबूला हो गया, और हुकुम दिया — इसकी पूँछ में आग लगा दो।",
+      "caps": "darbaar mein *garje | Sita *lauta | poonch mein *aag"
+    },
+    {
+      "text": "Rakshason ne unki poonch par kapde lapet kar, tel daal kar aag laga di. Par ajab baat hui — woh aag Hanuman ko jala hi nahi paa rahi thi.",
+      "say": "राक्षसों ने उनकी पूँछ पर कपड़े लपेट कर, तेल डाल कर आग लगा दी। पर अजब बात हुई — वह आग हनुमान को जला ही नहीं पा रही थी।",
+      "caps": "poonch par *tel | lagi *aag | na *jali"
+    },
+    {
+      "text": "Mauka dekhte hi Hanuman chhote ho kar bandhan se nikal bhaage. Apni jalti poonch se unhone ek chhat se doosri chhat, poori sone ki Lanka ko bhasm kar diya — sirf Sita ka baag bacha raha.",
+      "say": "मौक़ा देखते ही हनुमान छोटे हो कर बंधन से निकल भागे। अपनी जलती पूँछ से उन्होंने एक छत से दूसरी छत, पूरी सोने की लंका को भस्म कर दिया — सिर्फ़ सीता का बाग़ बचा रहा।",
+      "caps": "bandhan se *nikle | jalti *poonch | Lanka *dahan"
+    },
+    {
+      "text": "Daud kar dekha to maata Sita bilkul surakshit theen. Unse vidaa lekar, Hanuman ek vishaal parvat par chadh gaye — ab unhe wahi khushkhabri le kar samundar paar lautna tha, jiska Ram ko barso se intezaar tha.",
+      "say": "दौड़ कर देखा तो माता सीता बिल्कुल सुरक्षित थीं। उनसे विदा लेकर, हनुमान एक विशाल पर्वत पर चढ़ गए — अब उन्हें वही ख़ुशख़बरी ले कर समुंदर पार लौटना था, जिसका राम को बरसों से इंतज़ार था।",
+      "caps": "Sita *surakshit | li *vidaa | samundar paar *lautna",
+      "gap": 0.2
+    }
+  ]
+}

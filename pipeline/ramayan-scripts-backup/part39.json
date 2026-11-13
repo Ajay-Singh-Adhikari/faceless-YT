@@ -1,0 +1,40 @@
+{
+  "title": "Ramayan Part 39",
+  "voice": "hm_omega",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "tension",
+  "sources": [
+    "Valmiki Ramayana / Ramcharitmanas — Ramayan (sequential segment)"
+  ],
+  "lines": [
+    {
+      "text": "Sita ki chudamani ko seene se lagaye, Hanuman ne phir ek garjna ki aur samundar paar wapas chhalaang laga di. Doosri or intezaar kar rahe vanar, unhe dekhte hi khushi se jhoom uthe.",
+      "say": "सीता की चूड़ामणि को सीने से लगाए, हनुमान ने फिर एक गर्जना की और समुंदर पार वापस छलांग लगा दी। दूसरी ओर इंतज़ार कर रहे वानर, उन्हें देखते ही खुशी से झूम उठे।",
+      "caps": "seene se *chudamani | samundar *paar | jhoome *vanar"
+    },
+    {
+      "text": "Saare vanar daudte hue Ram ke paas pahunche. Hanuman ne sar jhukaya, aur woh shabd kahe jinke liye Ram barso se taras rahe the — maine Sita maata ko dekh liya hai.",
+      "say": "सारे वानर दौड़ते हुए राम के पास पहुँचे। हनुमान ने सर झुकाया, और वह शब्द कहे जिनके लिए राम बरसों से तरस रहे थे — मैंने सीता माता को देख लिया है।",
+      "caps": "Ram ke *paas | jhukaya *sar | dekhi *Sita"
+    },
+    {
+      "text": "Phir unhone woh chudamani Ram ke haathon mein rakh di. Ram ne use apne dil se lagaya, aur unki aankhon se aansoo beh nikle.",
+      "say": "फिर उन्होंने वह चूड़ामणि राम के हाथों में रख दी। राम ने उसे अपने दिल से लगाया, और उनकी आँखों से आँसू बह निकले।",
+      "caps": "haathon mein *chudamani | dil se *lagayi | behe *aansoo"
+    },
+    {
+      "text": "Ram ne vyaakul ho kar poochha — meri Sita kaisi hai? Hanuman bole — woh ek ped ke neeche, dubli aur udaas, din-raat sirf aapka naam leti hain, par unki himmat aaj bhi atoot hai.",
+      "say": "राम ने व्याकुल हो कर पूछा — मेरी सीता कैसी है? हनुमान बोले — वह एक पेड़ के नीचे, दुबली और उदास, दिन-रात सिर्फ़ आपका नाम लेती हैं, पर उनकी हिम्मत आज भी अटूट है।",
+      "caps": "vyaakul *Ram | aapka *naam | atoot *himmat"
+    },
+    {
+      "text": "Hanuman ne maata ka sandesh sunaya — jaldi aao, mere paas ab zyaada samay nahi bacha. Yeh sunte hi Ram ka dukh ek drid pratigya mein badal gaya.",
+      "say": "हनुमान ने माता का संदेश सुनाया — जल्दी आओ, मेरे पास अब ज़्यादा समय नहीं बचा। यह सुनते ही राम का दुख एक दृढ़ प्रतिज्ञा में बदल गया।",
+      "caps": "maata ka *sandesh | kam *samay | drid *pratigya",
+      "gap": 0.2
+    }
+  ]
+}

@@ -16,7 +16,7 @@ views → retention → subscribers → revenue sprint.
 | `channels.json` | competitor channels per lane (edit freely). `clean:true` = on-niche proxy used for conclusions |
 | `collect.py` | pulls recent Shorts (title + views) via `yt-dlp` public listings → `collected.json` |
 | `rank.py` | ranks by multiple-over-own-median → prints outliers + per-lane winners → `ranked.json` |
-| `ideas.json` | the candidate idea bank with per-idea 1-10 scores (Claude fills these from the winners) |
+| `ideas.json` | the candidate idea bank with per-idea 1-10 scores (auto-filled from the winners) |
 | `score.py` | weighted scoring of `ideas.json` → ranked table → `ranked-ideas.json` |
 | `board.html` | the latest scored-idea dashboard snapshot (regenerated each run) |
 | `run.sh` | one command for the deterministic half: collect → rank → score |

@@ -1,0 +1,40 @@
+{
+  "title": "Ramayan Part 37",
+  "voice": "hm_omega",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "tension",
+  "sources": [
+    "Valmiki Ramayana / Ramcharitmanas — Ramayan (sequential segment)"
+  ],
+  "lines": [
+    {
+      "text": "Chudamani ko sambhaal kar, Hanuman ne socha — jaane se pehle Ravan ko apni shakti dikhani chahiye. Aur unhone poori Ashok Vatika ko ukhaadna shuru kar diya.",
+      "say": "चूड़ामणि को सँभाल कर, हनुमान ने सोचा — जाने से पहले रावण को अपनी शक्ति दिखानी चाहिए। और उन्होंने पूरी अशोक वाटिका को उखाड़ना शुरू कर दिया।",
+      "caps": "sambhaali *chudamani | apni *shakti | Vatika *ukhaadi"
+    },
+    {
+      "text": "Ped jad se ukhadne lage, chaaron taraf shor mach gaya. Yeh halla sunkar Ravan aag-babula ho utha, aur hazaaron rakshason ko Hanuman ko pakadne bhej diya.",
+      "say": "पेड़ जड़ से उखड़ने लगे, चारों तरफ़ शोर मच गया। यह हल्ला सुनकर रावण आग-बबूला हो उठा, और हज़ारों राक्षसों को हनुमान को पकड़ने भेज दिया।",
+      "caps": "ped *ukhde | Ravan *bhadka | hazaaron *rakshas"
+    },
+    {
+      "text": "Rakshason ki poori fauj toot padi, par Hanuman chattan ki tarah ade rahe. Ek-ek karke unhone Ravan ke veer sainikon ko dhool chataa di, yahaan tak ki uske bete Aksha ko bhi.",
+      "say": "राक्षसों की पूरी फ़ौज टूट पड़ी, पर हनुमान चट्टान की तरह अड़े रहे। एक-एक करके उन्होंने रावण के वीर सैनिकों को धूल चटा दी, यहाँ तक कि उसके बेटे अक्ष को भी।",
+      "caps": "rakshas *fauj | chattan jaise *ade | dhool *chataai"
+    },
+    {
+      "text": "Haar kar Ravan ne apne sabse bade bete Indrajit ko bheja. Indrajit ne apna sabse bhayankar astra chalaya — Brahmastra, aur Hanuman us divya baandhan mein bandh gaye.",
+      "say": "हार कर रावण ने अपने सबसे बड़े बेटे इंद्रजीत को भेजा। इंद्रजीत ने अपना सबसे भयंकर अस्त्र चलाया — ब्रह्मास्त्र, और हनुमान उस दिव्य बंधन में बँध गए।",
+      "caps": "Ravan ne *Indrajit | chala *Brahmastra | divya *baandhan"
+    },
+    {
+      "text": "Sach to yeh tha ki Hanuman chaahte to pal bhar mein woh baandhan tod dete. Par Brahmastra ka maan rakhne ke liye, woh jaan-boojh kar bandi ban gaye — taaki Ravan se aamne-saamne baat kar sakein.",
+      "say": "सच तो यह था कि हनुमान चाहते तो पल भर में वह बंधन तोड़ देते। पर ब्रह्मास्त्र का मान रखने के लिए, वह जान-बूझ कर बंदी बन गए — ताकि रावण से आमने-सामने बात कर सकें।",
+      "caps": "baandhan *tod | Brahmastra ka *maan | bane *bandi",
+      "gap": 0.2
+    }
+  ]
+}

@@ -55,6 +55,40 @@ def _cleanup(slug):
             c.log(f"Could not remove {t}: {e}")
 
 
+def _vid_width(path):
+    try:
+        out = subprocess.run(
+            ["ffprobe", "-v", "error", "-select_streams", "v:0",
+             "-show_entries", "stream=width", "-of", "csv=p=0", path],
+            capture_output=True, text=True).stdout.strip()
+        return int((out or "0").split(",")[0] or 0)
+    except Exception:
+        return 0
+
+
+def _ensure_sd(slug, src):
+    """Return a <=1080-wide copy of src for Facebook + Instagram hosting.
+    Native-4K masters (2160 wide) 413 on Cloudinary and break FB's single-shot
+    upload (see the 4k-breaks-fb-ig-hosting lesson) — only YouTube's resumable
+    upload handles them, so YT keeps the 4K master and FB/IG get this 1080p copy.
+    Reuses an existing valid video-1080.mp4; falls back to src if downscaling fails."""
+    if _vid_width(src) <= 1080:
+        return src
+    sd = os.path.join(slug, "video-1080.mp4")
+    if os.path.exists(sd) and 0 < _vid_width(sd) <= 1080:
+        return sd
+    c.log(f"Downscaling to 1080p for FB/IG (4K master stays on YouTube): {sd}")
+    r = subprocess.run(
+        ["ffmpeg", "-y", "-i", src, "-vf", "scale=1080:1920",
+         "-c:v", "libx264", "-crf", "20", "-preset", "fast",
+         "-c:a", "aac", "-b:a", "128k", sd],
+        capture_output=True, text=True)
+    if r.returncode != 0 or not os.path.exists(sd):
+        c.log(f"1080p downscale failed (rc={r.returncode}); using original for FB/IG")
+        return src
+    return sd
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("-")]
     do_cleanup = "--cleanup" in sys.argv[1:]
@@ -86,10 +120,15 @@ def main():
             results["youtube"] = f"FAILED ({e})"
             c.log(f"YouTube scheduling FAILED: {e}")
 
+    # Facebook + Instagram can't take the 4K master — host/upload a 1080p copy (YT kept the 4K).
+    sd_media = _ensure_sd(slug, video) if (fb or ig) else None
+
     # Facebook — native scheduled: upload unpublished now, scheduled_publish_time the slot.
     if fb:
         try:
             pkg = c.load_package(slug, "facebook.json")
+            if sd_media:
+                pkg["_video_path"] = sd_media
             pkg["scheduled_publish_time"] = int(slot_dt.timestamp())
             results["facebook"] = upload_facebook.publish(env, pkg)
             c.log(f"Facebook scheduled for {when}: {results['facebook']}")
@@ -101,7 +140,7 @@ def main():
     if ig:
         os.environ.setdefault("HOST_PROVIDER", "cloudinary")  # permanent public URL
         c.log("Hosting video for the Instagram queue (permanent public URL)...")
-        ig["video_url"] = host_file.host(video)
+        ig["video_url"] = host_file.host(sd_media or video)
         # Cover: host the picked frame so the Reel shows it, not Instagram's default
         # frame-0 (our black fade-in frame). thumb_offset is a fallback if hosting fails.
         cover_path = os.path.join(slug, ig.get("cover", "cover.jpg"))

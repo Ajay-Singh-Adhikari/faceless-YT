@@ -6,7 +6,7 @@
 ideas.json is a list of candidate ideas, each with 1-10 scores on five axes (higher = better on
 ALL of them, competition is stored as OPPORTUNITY = 10 - saturation):
   { "id","arche","title", "search","velocity","opportunity","feasibility","monet" }
-Claude fills these from the rank.py winners + the channel's reality. Weights are tuned for a
+Filled from the rank.py winners + the channel's reality. Weights are tuned for a
 views -> retention -> subscribers -> revenue sprint and can be edited in WEIGHTS below.
 """
 import json, os, sys

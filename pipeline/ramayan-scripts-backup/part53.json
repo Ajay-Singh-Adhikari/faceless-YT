@@ -1,0 +1,40 @@
+{
+  "title": "Ramayan Part 53",
+  "voice": "hm_omega",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "tension",
+  "sources": [
+    "Valmiki Ramayana / Ramcharitmanas — Ramayan (sequential segment)"
+  ],
+  "lines": [
+    {
+      "text": "Lakshman, Bharat aur Shatrughn — ek-ek karke sab haar gaye. Aakhir mein khud Ram dhanush uthaye un dono balakon ke saamne aa khade hue.",
+      "say": "लक्ष्मण, भरत और शत्रुघ्न — एक-एक करके सब हार गए। आख़िर में ख़ुद राम धनुष उठाए उन दोनों बालकों के सामने आ खड़े हुए।",
+      "caps": "sab *haare | khud *Ram | saamne *khade"
+    },
+    {
+      "text": "Un bahadur bachchon ka chehra dekhte hi Ram thithak gaye — unme unhe apna hi aks dikhai diya. Kya yeh wahi do bete the, jinse woh kabhi mile hi nahi?",
+      "say": "उन बहादुर बच्चों का चेहरा देखते ही राम ठिठक गए — उनमें उन्हें अपना ही अक्स दिखाई दिया। क्या यह वही दो बेटे थे, जिनसे वह कभी मिले ही नहीं?",
+      "caps": "bachchon ka *chehra | apna *aks | do *bete"
+    },
+    {
+      "text": "Valmiki Sita ko le aaye, aur sach saamne aaya — Luv aur Kush koi aur nahi, balki khud Ram ke bete the. Barson baad pita aur beton ka milan ho gaya.",
+      "say": "वाल्मीकि सीता को ले आए, और सच सामने आया — लव और कुश कोई और नहीं, बल्कि ख़ुद राम के बेटे थे। बरसों बाद पिता और बेटों का मिलन हो गया।",
+      "caps": "sach *saamne | Ram ke *bete | pita ka *milan"
+    },
+    {
+      "text": "Itne saalon baad Sita ko saamne dekh kar Ram ka dil pighal gaya. Woh use dil se wapas apnaana chahte the.",
+      "say": "इतने सालों बाद सीता को सामने देख कर राम का दिल पिघल गया। वह उसे दिल से वापस अपनाना चाहते थे।",
+      "caps": "Sita *saamne | dil *pighla | wapas *apnaana"
+    },
+    {
+      "text": "Par prajaa ke saamne, Ram ne ek baar phir Sita se apni pavitrata ka pramaan dene ko kaha. Yahi woh pal tha jisne sab kuch badal diya.",
+      "say": "पर प्रजा के सामने, राम ने एक बार फिर सीता से अपनी पवित्रता का प्रमाण देने को कहा। यही वह पल था जिसने सब कुछ बदल दिया।",
+      "caps": "ek baar *phir | pavitrata ka *pramaan | woh *pal",
+      "gap": 0.2
+    }
+  ]
+}

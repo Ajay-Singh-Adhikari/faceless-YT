@@ -1,0 +1,40 @@
+{
+  "title": "Ramayan Part 49",
+  "voice": "hm_omega",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "tension",
+  "sources": [
+    "Valmiki Ramayana / Ramcharitmanas — Ramayan (sequential segment)"
+  ],
+  "lines": [
+    {
+      "text": "Par ek raat, Ayodhya ke ek dhobi ne gusse mein apni patni ko ghar se nikaal diya. Jab logon ne rokna chaaha, to usne ek kathor baat kah di.",
+      "say": "पर एक रात, अयोध्या के एक धोबी ने गुस्से में अपनी पत्नी को घर से निकाल दिया। जब लोगों ने रोकना चाहा, तो उसने एक कठोर बात कह दी।",
+      "caps": "ek *raat | dhobi ka *gussa | kathor *baat"
+    },
+    {
+      "text": "Usne kaha — main Ram nahi hun jo doosre ke ghar reh kar aayi stree ko apna lun. Yeh baat ek teer ki tarah chubh gayi.",
+      "say": "उसने कहा — मैं राम नहीं हूँ जो दूसरे के घर रह कर आई स्त्री को अपना लूँ। यह बात एक तीर की तरह चुभ गई।",
+      "caps": "main Ram *nahi | aayi *stree | teer si *chubhi"
+    },
+    {
+      "text": "Dheere-dheere yeh lok-apvaad gali-gali mein phail gaya. Logon ki yeh kaana-phoosi aakhir khud Ram ke kaano tak ja pahunchi.",
+      "say": "धीरे-धीरे यह लोक-अपवाद गली-गली में फैल गया। लोगों की यह काना-फूसी आख़िर ख़ुद राम के कानों तक जा पहुँची।",
+      "caps": "lok *apvaad | gali-gali *mein | Ram ke *kaan"
+    },
+    {
+      "text": "Yeh sunkar Ram andar tak toot gaye. Ek taraf Sita se unka atoot prem tha, aur doosri taraf ek raja ka apni prajaa ke prati kartavya.",
+      "say": "यह सुनकर राम अंदर तक टूट गए। एक तरफ़ सीता से उनका अटूट प्रेम था, और दूसरी तरफ़ एक राजा का अपनी प्रजा के प्रति कर्तव्य।",
+      "caps": "andar tak *toote | atoot *prem | raja ka *kartavya"
+    },
+    {
+      "text": "Puri raat Ram so nahi paaye. Ek raja ke liye uski prajaa ka vishwas sabse ooncha hota hai, chaahe iske liye uska apna dil hi kyun na toot jaaye.",
+      "say": "पूरी रात राम सो नहीं पाए। एक राजा के लिए उसकी प्रजा का विश्वास सबसे ऊँचा होता है, चाहे इसके लिए उसका अपना दिल ही क्यों न टूट जाए।",
+      "caps": "puri *raat | prajaa ka *vishwas | apna *dil",
+      "gap": 0.2
+    }
+  ]
+}
