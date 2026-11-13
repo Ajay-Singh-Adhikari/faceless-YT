@@ -22,6 +22,7 @@ log it in `12-evolution-version-history.md`.
 | 12 | Channel Evolution & Version History | what changed, when, why | `12-evolution-version-history.md` |
 | 13 | Storage, Cost & 60-Day Archiving | where data lives, lifecycle, archiving, cost | `13-storage-archiving.md` |
 | 14 | Facebook Publishing Configuration | facebook.json, Page upload, draft/public | `14-facebook-publishing.md` |
+| 17 | Packaging & CTR Engine | titles · covers · hook-frames; turn every upload into a click→watch→follow; `make_cover.py` + scored backlog | `17-packaging-ctr.md` |
 
 ## How they relate
 - The **daily build** (`../pipeline/prompt.md`) reads #2, #1, #3, #4 and `used-topics.log`, then uses the

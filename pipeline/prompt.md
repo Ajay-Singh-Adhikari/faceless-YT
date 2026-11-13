@@ -9,6 +9,8 @@ and stop.
 - `/Users/ajay/Downloads/YT/pipeline/channel-mind.md` — HARD RULES + past lessons. Follow every rule.
 - `/Users/ajay/Downloads/YT/pipeline/niche.md` — what the channel is about.
 - `/Users/ajay/Downloads/YT/pipeline/script.md` — how to write the script.
+- `/Users/ajay/Downloads/YT/pipeline/packaging.md` — how to title, cover + hook-frame every video for CTR
+  (and `ramayan-packaging.md` for ready, scored packaging when building a Ramayan part).
 - `/Users/ajay/Downloads/YT/pipeline/voice.md` — which voice + settings.
 - `/Users/ajay/Downloads/YT/pipeline/used-topics.log` — do NOT repeat any topic in it.
 
@@ -33,6 +35,9 @@ topic (not in used-topics.log) + the best faceless-shorts style.
 - **Motion / cinematic (rule #11, Mistake #3):** resolution ≠ cinematic. Each shot needs a real camera move
   + the subject acting; cut every 1.5–3.5 s; never park a prop over the face; expose so shapes read. Run the
   **motion + exposure checks** on the contact sheet — reject any "photo" (unchanging) shot and re-render.
+- **Hook-frame (packaging.md §2 — the real "thumbnail" in the feed):** frame 0 must be visible, NOT a
+  black fade-in (the feed shows black and scrolls past); burn the spoken hook as 2–4 bold words on
+  screen in the first ~1 s (same promise as the title, different words); open with motion + an open loop.
 - Do the skill's QA pass yourself (read the contact sheet; fix anything wrong).
 - **Quality (fixes blur after upload): render at FULL resolution with antialiasing ON — never
   downscale the final.** Downscaling + no-AA is what makes uploads look soft. For 3D on this
@@ -42,12 +47,17 @@ topic (not in used-topics.log) + the best faceless-shorts style.
 
 ## 4. Stage it for posting — write these into `__SLUG_DIR__/`
 - `video.mp4` — the final render (copy it here)
-- `cover.jpg` — the best cover frame
+- `cover.json` — the cover brief (per `packaging.md` §3). The scheduler composes `cover.jpg` from this
+  via `compose_cover.py` (headless-Chrome text-forward cover), so you just choose the editorial text:
+  `{ "headline": "<=3 words, *accent* one word", "accent": "gold|rose", "badge": "भाग N", "kicker": "रामायण", "t": <clean sec, never 0> }`
+  (gold for mythology/Ramayan, rose for science; headline must differ from the title). Preview with
+  `python3 pipeline/make_cover.py --video renders/final.mp4 --t <sec> --headline "..." --accent gold --out cover.jpg`.
+- `cover.jpg` — the composed cover (compose_cover.py writes it from cover.json at schedule time).
 - `youtube.json`:
 ```json
 { "topic": "...", "style": "deep-dive",
-  "title": "<=100 chars, honest, Hinglish-friendly",
-  "description": "2-4 lines, ends with #shorts",
+  "title": "write 10, lint with title.py, keep a 90+ winner — honest, Hinglish, front-loaded, a number, != cover text",
+  "description": "2 honest Hinglish lines (restate the curiosity, soft CTA), ends with #shorts",
   "tags": ["tag1","tag2","..."],
   "category_id": "24", "privacy": "public",
   "video": "video.mp4", "cover": "cover.jpg" }
