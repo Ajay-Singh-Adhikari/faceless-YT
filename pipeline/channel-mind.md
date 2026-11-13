@@ -96,6 +96,79 @@ Full log: `../brain/11-feedback-mistakes.md`. Every mistake here is permanent �
 - **Prevention (permanent):** write narration as COMPLETE, FLOWING sentences with connecting words (jab, phir, tab, isliye, kyunki, lekin, par, aur, taaki) so each line leads into the next and the viewer never has to guess. Length is secondary to clarity — a few extra seconds, and more/shorter parts, is fine; never sacrifice coherence to hit 30s. A line is still one cut, but a cut is a flowing clause, not a stub. Read it aloud: if it sounds like captions, rewrite. **Grammar must be correct, natural Hindi** — right tense/agreement (e.g. "teeno lok kaanpte the", NOT "kaanp gaye") and finish every sentence (e.g. "yahi uski sabse badi bhool thi", not "...bhool"). **Punctuate for natural speech:** a full stop between complete sentences, and a comma ONLY where a real pause belongs — never a comma after every word (NOT "dukhi, devta, bhagwan, Vishnu ke paas gaye"; YES "Saare dukhi devta Bhagwan Vishnu ke paas gaye."). The `say` field's punctuation sets where the voice pauses and stresses, so punctuate it the way a fluent native storyteller would actually speak it. It must never read as AI-generated. **Narrate, don't recite** — it should feel like a gripping Hindi storyteller telling a tale (drama, suspense, emotion, a hook that pulls you in, a storyteller's rhythm — mix short punchy lines with flowing ones; use connectors like "lekin tabhi...", "par kismat ko kuch aur manzoor tha..."), NOT like reading a textbook or a flat list of "X hua, phir Y hua". Build the moment; make the listener feel the awe, tension and triumph. Applies to ALL scripts (science shorts + the Ramayan series).
 - **Status:** logged; applied to the Ramayan Parts 2+ scripts.
 
+### Mistake #8 — transient YouTube upload failure + YT-failed video deleted by cleanup (2026-11-11)
+- **What happened:** during a batch of Ramayan uploads, Part 5's YouTube upload returned `FAILED (1)` while Facebook + Instagram scheduled fine. `enqueue.py --cleanup` then deleted the local build anyway. Part 5 was recovered from the Cloudinary (IG host) URL in the git queue entry, and **the YouTube upload succeeded on a simple manual retry** (same file, same credentials, same publish_at) → https://www.youtube.com/watch?v=7HMwMxy6dOg.
+- **Root cause:** NOT a quota problem (the retry proved quota was available; YT Data API would 403 `quotaExceeded` instantly without consuming units). It was a **transient failure** on the resumable PUT — a one-off network blip / 5xx, more likely on the larger (~63 MB) files. The uploader does `c.die()` on the first non-2xx with no retry, so one hiccup kills the whole upload. Separately, `--cleanup` deletes the local build without checking whether YouTube actually succeeded.
+- **Prevention (permanent):**
+  1. **Retry a failed YT upload before giving up** — re-run `upload_youtube.py <dir>` once or twice; transient failures usually clear immediately. (TODO: bake a 2-3× retry with backoff into `upload_youtube.py`'s resumable PUT.)
+  2. **Safety net — preserve any still-failing video in `~/Downloads/`.** Before staging/enqueue, `cp renders/final.mp4 ~/Downloads/ramayan-part<N>.mp4`. If YT still fails after retries, that Downloads copy is the backup to upload later. **User's rule:** the final video of any YT-failed part must remain locally in the Downloads folder (don't let cleanup delete it). Once YT succeeds, clean that Downloads copy.
+  3. To recover an already-deleted part: its Cloudinary `video_url` is in the matching `queue/*.json` entry (`curl -fsSL "<video_url>" -o <dir>/video.mp4`); re-upload with `upload_youtube.py <dir>` using a `youtube.json` carrying the original `publish_at` so it stays in sync with FB/IG.
+- **Status:** logged; Part 5 re-uploaded to YouTube (scheduled Sat 14 Nov 5PM) and local copy cleaned. YT is healthy — schedule Parts 6+ normally (not pre-parked); only park on a genuine repeated failure.
+
+### Mistake #9 — silent render: rendered video with no audio (2026-11-11)
+- **What happened:** Part 8 rendered fine visually but its whole 57.9s was silent (−91 dB); the `qa_integrity` gate caught it at enqueue and refused to schedule (good). Parts 9, 10 were about to render silent for the same reason.
+- **Root cause:** the audio track `data/mix.wav` was never built. The build order is voice.py → words.py → shots.js → `capture.mjs check` → **`capture.mjs cues` → `mix.py .`** → `capture.mjs video`. For parts whose shots.js was written in a later session, the `cues`+`mix.py` step was skipped, so `capture.mjs video` muxed silence. (Parts 6,7 passed only because their mix.wav existed from the original build.)
+- **Prevention (permanent):** NEVER run `capture.mjs video` without first ensuring `data/mix.wav` exists and is ≈ as long as `data/narration.wav`. The render script now (a) builds the mix if missing (`cues` + `mix.py`) before rendering, and (b) QAs each finished render for silence (`ffmpeg volumedetect` mean_volume must be > −60 dB) in addition to duration, retrying if it fails. Keep the `qa_integrity` gate in run.sh as the final backstop.
+- **Status:** logged; mix built for 8,9,10; re-rendering with the fixed script (render_v2 = cues+mix+render+silence-QA).
+
+### Mistake #10 — Shorts over 60 seconds (2026-11-11, user feedback)
+- **Feedback:** user saw Parts 10–12 scheduled at 1:04–1:06 on YouTube and said keep Shorts UNDER 60s. "Already posted keep as is; now onwards keep length <60s."
+- **Rule (permanent):** every NEW part must be **< 60 seconds** (target ~52–57s for margin). The agent-drafted scripts ran 64–90s. Before animating any part, trim its `script.json` to ≤ ~150 `text` words and/or set `"speed"` ~1.05–1.1, then **re-voice and VERIFY `data/narration.wav` duration < 60s** (voice.py prints it) — re-trim if not. When trimming, keep all 7 cut-lines and the key story beats, preserve the gripping storyteller quality (don't flatten the drama/connectors), and keep `say` (Devanagari) exactly matching the trimmed `text` and `caps` aligned. Parts 1–12 stay as-is (already scheduled).
+- **Status:** logged; applying to Parts 13+ (13–16 re-voiced shorter; 17–47 trimmed as produced).
+
+### Mistake #11 — redone video left the OLD version scheduled in the same slot (2026-11-11, near-miss)
+- **What happened:** Ramayan Part 1 was redone (refined script) and the new version scheduled into the Thu 12 Nov 5PM slot. The ORIGINAL choppy upload was still scheduled for the same time on YouTube (`4gDYu8vRihs`) and Facebook — only its Instagram queue entry had been replaced. Caught during a status check; the FB copy turned out to be already deleted, the YT copy needed manual removal.
+- **Root cause:** when replacing an already-scheduled video we only cleared the IG git-queue entry; YouTube and Facebook schedule natively at upload time, so their old uploads stay scheduled. Also, the pipeline's YouTube token has only `youtube.upload` scope — it cannot list or delete videos, so a stale YT upload can't be cleaned up automatically.
+- **Prevention (permanent):** before scheduling a REPLACEMENT for any already-scheduled video, remove the old version on ALL THREE platforms first: YouTube (delete in Studio — needs a human, or re-auth the token with the `youtube` scope), Facebook (`DELETE /{video_id}` with the Page token), Instagram (remove its `queue/*.json` entry). Keep each upload's YT/FB IDs from the enqueue output so the old ones can be found. Never let two versions share a slot (CLAUDE.md: never post a duplicate).
+- **Status:** RESOLVED 2026-11-11 — FB clean (only `2599724943873722` scheduled for that slot); user deleted YT `4gDYu8vRihs` in Studio. Part 1 now posts once (YT `jexWoUNzOh8`).
+
+### #12 — Everything must be 4K (2160×3840) (2026-11-11, user rule)
+- **Feedback:** "from now onwards whatever we build should be in 4K quality."
+- **What went wrong:** `prompt.md` already required a 4K master (via `finish_hq.sh` upscale), but the session's
+  ad-hoc render scripts (`render_gpu.sh`, the batch) rendered 1080×1920 and skipped that step — so Parts 11–27
+  came out 1080p. A rule that lives only in one doc gets bypassed by side scripts.
+- **Fix / prevention (permanent):** render NATIVE 4K, not upscaled: `QS='&res=2&aa=1&shadow=2048&out=2'` on the
+  M4 GPU (~3–4 min per part). The deep-dive / night-file / tall-tale templates in the faceless-shorts skill now
+  support `?out=N` (2D canvas + captions at N×); older projects get it via `pipeline/patch4k.py <project>`. Every
+  render script must CHECK `ffprobe` width = 2160 and treat anything else as a failed render. Read the width
+  with `ffprobe -v error -select_streams v:0 -show_entries stream=width -of default=nw=1:nk=1 F | head -1` —
+  NOT `-of csv=p=0`, which prints `2160,` (trailing comma) for these files and makes a correct 4K render fail
+  the check (caught 2026-11-11 before any part was lost). Upscale
+  (`finish_hq.sh … 2160`) only when native is impossible (2D style, or the project is already deleted). Covers are
+  scaled to 1080×1920 (2 MB thumbnail limit). Rule recorded in CLAUDE.md, prompt.md, /post and faceless-shorts skills.
+- **Status:** applied — Ramayan 28–54 rendering native 4K; 20–27 upscaled to 4K; 1–19 already scheduled, left as-is.
+
+### Mistake #13 — parts skipped voicing (template's example timing), music-only video passed QA, script auto-deleted (2026-11-11)
+- **What happened:** a new parallel pipeline treated a part as "already voiced" when `data/words.json` existed. The
+  faceless-shorts template ships the EXAMPLE video's `lines.json`/`words.json` (but no narration), so Parts 35–50 were
+  never voiced: they got a music-only mix on the example's 37 s timing. Part 35 rendered at 37 s with no narration, PASSED
+  the QA (silence check — music isn't silent), was saved, and its project (incl. `script.json`) was auto-deleted.
+- **Recovery:** rebuilt all original scripts from the scripting agents' transcripts, re-ran the deterministic reflow,
+  verified it reproduces all 20 surviving scripts word-for-word, and restored Part 35 exactly.
+- **Prevention (permanent):** (1) a part counts as voiced ONLY if its own `data/narration.wav` exists — otherwise wipe the
+  template's `lines.json/words.json/words.txt/cues.json/mix.wav` and voice; check the timed line count == script line count.
+  (2) Render QA must check video length vs ITS narration (`narration ≤ video ≤ narration+4s`) — width/silence checks alone
+  pass a wrong-audio video. (3) Never auto-delete a project without its `script.json` backed up first —
+  `pipeline/ramayan-scripts-backup/` now holds every remaining part's script.
+  (4) Compare durations with a 0.25 s tolerance: the mp4 container rounds duration to the millisecond, so a
+  correct video can read 0.0005 s shorter than its narration (Part 36 was wrongly rejected this way in v2).
+  (5) A restarted pipeline resumes: it keeps finished parts and reuses an existing render that passes QA.
+- **Status:** fixed in pipeline4k v3; Parts 34–54 rendering with real voice.
+
+### Mistake #14 — flat, robotic narration: no emotion, wrong pacing, "reads like a book" (2026-11-12, user feedback)
+- **What happened:** the two-voice roleplay (and prior videos) sound flat — Kokoro TTS delivers one fixed, un-emotional
+  tone with unexpected pauses and no sense of where to stretch, pause or punch a word. Fine-ish for a calm explainer,
+  BAD for an emotional roleplay/story (the exact content the user wants). User: "felt like reading a book... no
+  expressions... unexpected pauses... wtf is this." Flagged before (see the `narration-style` memory).
+- **Root cause:** Kokoro is a basic TTS — a single fixed emotion, no SSML emphasis/prosody control. Pacing is only
+  loosely controllable via punctuation + per-line speed/gap. It fundamentally cannot *act* a line.
+- **Prevention (permanent):** emotional/story/roleplay content MUST NOT use raw Kokoro. Use either (a) a premium
+  expressive TTS (e.g. ElevenLabs — breaks the $0 rule, needs a key) or (b) the user's own voice cloned (XTTS/Coqui —
+  free, needs a clean ~1–2 min sample). Within Kokoro, at minimum: vary `speed` per line (slower for grief, quicker for
+  anger), place pauses with "…" only where intended, avoid comma-pile pauses, and tune per-line `gap`. Decide the voice
+  engine BEFORE building emotional content.
+- **Status:** OPEN — awaiting the user's choice of voice engine (premium TTS vs own-voice clone vs tuned Kokoro).
+
 ## 4. Feedback → permanent learning (protocol)
 When the user gives feedback, do BOTH: (A) fix the current video, and (B) update this brain so it never recurs.
 Record every feedback item in `../brain/11-feedback-mistakes.md` with: original feedback · related video ·
@@ -105,3 +178,46 @@ Then update the actual rule/doc so future builds follow it automatically. Fix th
 ## 5. Autonomy (for the headless daily build)
 Operate independently: don't ask questions, don't re-confirm each stage, treat these rules as permanent.
 Make sensible calls from what's here. Record real blockers in `ERROR.txt` — never pretend a capability exists.
+
+## 6. VIRAL ENGINE — retention + growth rules (apply to EVERY video)
+Researched 2026-11-13 from current Shorts-algorithm + creator sources (directional, not official YouTube docs,
+except the YPP thresholds). The algorithm shows each short to a small seed audience (~200–500) first, then
+expands ONLY if signals are strong. **The first 2–3 seconds decide everything.**
+
+**What the algorithm rewards, in order — optimise for THESE, not raw view count:**
+1. **Low swipe-away in first 3 s** — strongest *negative* signal. Land a visual + spoken payoff on frame 1.
+2. **Completion %** — target >85% for a sub-30 s short, >50% for 30–60 s. A 90%-completion short at 1k views
+   beats a 50%-completion short at 10k.
+3. **Rewatches / loops** — very strong positive; build the short to loop (below).
+4. **Shares** — the most powerful *reach* signal (pushes beyond recommendations). Put ONE genuinely
+   share-worthy "did you know" fact in every short.
+5. **Early engagement** (first hour) — reply to every early comment while the channel is small.
+
+**Hook (first 2 s) — non-negotiable:** finish the spoken hook in ~2–2.5 s; open ON the visual payoff (the organ
+already reacting), never a greeting/intro. First frame must read with sound OFF — big high-contrast on-screen
+text (60%+ watch muted). Use a hook template from `script.md`.
+
+**Loop discipline:** last frame ≈ first frame visually, and narration/music must loop clean (no dangling tail)
+so the join is invisible — this manufactures rewatches.
+
+**CTA → subscribers:** deliver full value (no "trailer" bait); CTA only near the ~80% mark — a genuine question
+in caption + a **pinned comment** with the question and the next topic/part (Shorts have no clickable in-frame
+link). **Numbered open-loop series ("Part 1/2/3") are the #1 view→subscribe converter** — lean into them (the
+Ramayan series is exactly this).
+
+**Length:** 30–45 s; if a topic is thin, cut to 25–30 s rather than pad — protect completion %.
+
+**Cadence & timing (India):** volume helps ONLY if per-short quality holds. Keep high volume while finding the
+winning format, but every short must pass this checklist — never trade hook/loop quality for an extra post.
+Weight slots to evening IST (prime ~6–9 PM), morning 7–9 AM secondary. If quality slips under the volume, drop
+to 1–2/day.
+
+**Honest growth model (so the job optimises the RIGHT metric):** this is a <1-month-old channel — monetisation
+is months away, not days. YPP ad revenue needs **1,000 subs + 10M Shorts views / 90 days**; the lower
+tip/membership tier needs **500 subs + 3M Shorts views / 90 days** (Shorts path). India Shorts RPM is low
+(~₹5–8 per 1,000 views → ~₹6,000 per 1M). So the daily goal is **retention + a repeatable breakout format +
+subscribers**, NOT short-term revenue. Chase completion %, rewatches and shares; the money follows the subs.
+
+**Packaging layer (titles · covers · hook-frames):** §6 is retention; the click + binge side is in
+`../brain/17-packaging-ctr.md` (canonical) and `packaging.md` (daily mirror), with scored, ready packaging in
+`ramayan-packaging.md` and a composed-cover tool `make_cover.py`. The §2 **Packaging check** enforces it.

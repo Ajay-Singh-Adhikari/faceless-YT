@@ -1,0 +1,55 @@
+{
+  "title": "Ramayan Part 43",
+  "voice": "hm_omega",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "tension",
+  "sources": [
+    "Valmiki Ramayana / Ramcharitmanas — Ramayan (sequential segment)"
+  ],
+  "lines": [
+    {
+      "text": "Kumbhakaran gir chuka tha, par Ravan ka sabse khatarnaak yoddha abhi baaki tha — uska beta, maayavi Indrajit.",
+      "say": "कुंभकर्ण गिर चुका था, पर रावण का सबसे ख़तरनाक योद्धा अभी बाकी था — उसका बेटा, मायावी इंद्रजीत।",
+      "caps": "Kumbhakaran *gira | khatarnaak *yoddha | maayavi *Indrajit"
+    },
+    {
+      "text": "Ghor yudh mein, maayavi Indrajit ne ek bhayankar astra chala diya, jo seedha Lakshman ke seene mein ja laga.",
+      "say": "घोर युद्ध में, मायावी इंद्रजीत ने एक भयंकर अस्त्र चला दिया, जो सीधा लक्ष्मण के सीने में जा लगा।",
+      "caps": "maayavi *Indrajit | bhayankar *astra | Lakshman ka *seena"
+    },
+    {
+      "text": "Dekhte hi dekhte Lakshman murchhit hokar dharti par gir pade. Unki saansein dheemi hone lagi.",
+      "say": "देखते ही देखते लक्ष्मण मूर्छित होकर धरती पर गिर पड़े। उनकी साँसें धीमी होने लगीं।",
+      "caps": "Lakshman *murchhit | dharti par *gire | dheemi *saansein"
+    },
+    {
+      "text": "Ram apne bhai ko god mein lekar bilakh uthe. Vaid Sushen bole — Himalaya se Sanjeevani booti laao, warna suraj nikalte hi Lakshman chale jaayenge.",
+      "say": "राम अपने भाई को गोद में लेकर बिलख उठे। वैद्य सुषेण बोले — हिमालय से संजीवनी बूटी लाओ, वरना सूरज निकलते ही लक्ष्मण चले जाएँगे।",
+      "caps": "Ram ka *vilaap | Sanjeevani *booti | suraj se *pehle"
+    },
+    {
+      "text": "Pal bhar mein Hanuman aakash mein ud chale aur door Himalaya ke parvaton tak ja pahunche.",
+      "say": "पल भर में हनुमान आकाश में उड़ चले और दूर हिमालय के पर्वतों तक जा पहुँचे।",
+      "caps": "pal *bhar | Hanuman *ude | Himalaya ke *parvat"
+    },
+    {
+      "text": "Par booti pehchaan na paaye, to Hanuman ne pura ka pura parvat hi apne haathon par utha liya.",
+      "say": "पर बूटी पहचान ना पाए, तो हनुमान ने पूरा का पूरा पर्वत ही अपने हाथों पर उठा लिया।",
+      "caps": "booti na *pehchaani | pura *parvat | haath par *uthaya"
+    },
+    {
+      "text": "Suraj nikalne se theek pehle Hanuman laut aaye. Sanjeevani ki mahak se Lakshman ki saansein phir laut aayi.",
+      "say": "सूरज निकलने से ठीक पहले हनुमान लौट आए। संजीवनी की महक से लक्ष्मण की साँसें फिर लौट आईं।",
+      "caps": "suraj se *pehle | Sanjeevani ki *mahak | saansein *lauti"
+    },
+    {
+      "text": "Lakshman to bach gaye, par Indrajit ab bhi ajey tha. Woh ek aisa raaz chhupaaye baitha tha, jo use amar bana sakta tha.",
+      "say": "लक्ष्मण तो बच गए, पर इंद्रजीत अब भी अजेय था। वह एक ऐसा राज़ छुपाए बैठा था, जो उसे अमर बना सकता था।",
+      "caps": "Lakshman *bache | Indrajit *ajey | chhupa *raaz",
+      "gap": 0.2
+    }
+  ]
+}

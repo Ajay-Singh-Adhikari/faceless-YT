@@ -1,0 +1,45 @@
+{
+  "title": "Ramayan Part 45",
+  "voice": "hm_omega",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "tension",
+  "sources": [
+    "Valmiki Ramayana / Ramcharitmanas — Ramayan (sequential segment)"
+  ],
+  "lines": [
+    {
+      "text": "Aakhri din aa chuka tha. Dharti kaanp rahi thi, aakash garaj raha tha, jab Ram aur Ravan aamne-saamne aa khade hue.",
+      "say": "आख़िरी दिन आ चुका था। धरती काँप रही थी, आकाश गरज रहा था, जब राम और रावण आमने-सामने आ खड़े हुए।",
+      "caps": "aakhri *din | dharti *kaanp | aamne *saamne"
+    },
+    {
+      "text": "Ram ke baan bijli ki tarah chale aur Ravan ke sar kaat gire. Par tabhi ek anokhi baat hui — har kata hua sar phir se ug aaya.",
+      "say": "राम के बाण बिजली की तरह चले और रावण के सर काट गिरे। पर तभी एक अनोखी बात हुई — हर कटा हुआ सर फिर से उग आया।",
+      "caps": "baan jaise *bijli | sar *kaata | phir *uga"
+    },
+    {
+      "text": "Ram baar baar uske sar kaatte rahe, lekin Ravan har baar pehle jaisa khada ho jaata. Aisa lagta tha jaise maut use chhoo hi nahi sakti.",
+      "say": "राम बार बार उसके सर काटते रहे, लेकिन रावण हर बार पहले जैसा खड़ा हो जाता। ऐसा लगता था जैसे मौत उसे छू ही नहीं सकती।",
+      "caps": "baar *baar | pehle *jaisa | maut na *chhooye"
+    },
+    {
+      "text": "Tabhi Vibhishan ne Ram ke kaan mein ek raaz khola — Ravan ki naabhi mein amrit basta hai, aur jab tak woh hai, Ravan nahi marega.",
+      "say": "तभी विभीषण ने राम के कान में एक राज़ खोला — रावण की नाभि में अमृत बसता है, और जब तक वह है, रावण नहीं मरेगा।",
+      "caps": "Vibhishan ka *raaz | naabhi mein *amrit | nahi *marega"
+    },
+    {
+      "text": "Yeh sunkar Ram ne apne tarkash se woh divya Brahmastra nikala. Puri shraddha se unhone dhanush par baan chadhaya aur Ravan ki naabhi ko nishaana banaya.",
+      "say": "यह सुनकर राम ने अपने तरकश से वह दिव्य ब्रह्मास्त्र निकाला। पूरी श्रद्धा से उन्होंने धनुष पर बाण चढ़ाया और रावण की नाभि को निशाना बनाया।",
+      "caps": "divya *Brahmastra | dhanush par *baan | naabhi ka *nishaana"
+    },
+    {
+      "text": "Baan seedha naabhi mein ja laga, amrit sookh gaya, aur adharm ka woh vishaal parvat dharti par aa gira. Us din dharm ki jeet ho gayi.",
+      "say": "बाण सीधा नाभि में जा लगा, अमृत सूख गया, और अधर्म का वह विशाल पर्वत धरती पर आ गिरा। उस दिन धर्म की जीत हो गई।",
+      "caps": "naabhi mein *baan | amrit *sookha | dharm ki *jeet",
+      "gap": 0.2
+    }
+  ]
+}

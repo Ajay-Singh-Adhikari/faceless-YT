@@ -1,0 +1,27 @@
+{
+  "_comment": "Competitor channels sampled by the growth engine, grouped by lane. Edit freely. 'clean' = on-niche proxy used for conclusions; 'noisy' = kept for reference but drifted off-niche (excluded from lane conclusions). per_channel = how many recent Shorts to pull.",
+  "per_channel": 30,
+  "lanes": {
+    "mystery-science": [
+      { "name": "DiscoverFact (HI)", "url": "https://www.youtube.com/@discoverfact/shorts", "clean": true },
+      { "name": "FACTIVE HINDI", "url": "https://www.youtube.com/channel/UCz995Yu3H4D4NepAG_1Z3GA/shorts", "clean": true },
+      { "name": "Facti Earth (HI)", "url": "https://www.youtube.com/channel/UCWtEdyuN-OeLh4KiIoKBojg/shorts", "clean": true },
+      { "name": "Amazing_facts_1234 (HI)", "url": "https://www.youtube.com/channel/UCH0ucFgg7xU-tOIviMOeGNg/shorts", "clean": true },
+      { "name": "Curious Shorts", "url": "https://www.youtube.com/channel/UC2YOYJRD8wm6Eg6BtgqHtgw/shorts", "clean": false }
+    ],
+    "mythology": [
+      { "name": "HINDU STORIES", "url": "https://www.youtube.com/channel/UCuAgBwAkG76PwFX8Ii6dtYQ/shorts", "clean": true },
+      { "name": "Mythology Minute", "url": "https://www.youtube.com/channel/UCEABWBce8IC2zn8xw6D2JSg/shorts", "clean": true },
+      { "name": "Mythika Yatra", "url": "https://www.youtube.com/channel/UCO-wUjG7N4kqn3cjdO9lo6Q/shorts", "clean": false }
+    ],
+    "story-comedy": [
+      { "name": "SupercoolFact (Alex)", "url": "https://www.youtube.com/@SupercoolFact/shorts", "clean": true }
+    ],
+    "benchmark": [
+      { "name": "Zack D. Films (EN)", "url": "https://www.youtube.com/@zackdfilms/shorts", "clean": true }
+    ],
+    "own": [
+      { "name": "addy_creates (us)", "url": "https://www.youtube.com/@Addy_Creates_83", "clean": true }
+    ]
+  }
+}

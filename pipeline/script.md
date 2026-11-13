@@ -23,10 +23,22 @@ don't apply; shots, captions and hashtags are produced downstream. Work through 
    create curiosity, build connection, or deliver value.
 6. **CTA — one primary action.** Default: put it in the PLATFORM CAPTION (e.g. "Comment _____", "Follow for
    more aise facts"), NOT the narration — keep the spoken last line as the loop-back (Structure #5). Only add a
-   spoken CTA (which shortens the loop line) if the user asks.
+   spoken CTA (which shortens the loop line) if the user asks. After posting, **pin a comment** with the question
+   + the next topic/part (Shorts have no clickable in-frame link). Prefer open-loop **numbered series**
+   ("Part 1/2/3") — the single best view→subscribe converter.
 
 After writing, gut-check: does the hook earn the next 3 s, does every cut pull the viewer forward, and does the
 last line make them re-watch? If not, rewrite before voicing.
+
+## Hook templates (adapt ONE; the spoken hook must land in < 2 s, ON the visual payoff)
+1. **What-happens-if:** "Agar aap [action] karo, to [body part] ka kya hota hai?" — show the part already reacting on frame 1.
+2. **Counter-claim + proof promise:** "[Common belief] galat hai — 30 second mein proof."
+3. **Myth-bust:** "Sab kehte hain [myth]. Sach ye hai…"
+4. **Relatable pain question:** "Kya aapko pata hai [body part] mein [problem] kyun hota hai?"
+5. **Shock number:** "Aapka [organ] din mein [N] baar [action] karta hai."
+6. **Forbidden knowledge:** "Jo [log/doctor] aapko kabhi nahi batate…"
+7. **Micro-countdown stakes:** "[N] second mein [body part] ko ye hota hai —" then immediately show it.
+8. **Hypothetical reveal:** "What if main bataun ki [belief] actually [problem] karta hai?"
 
 ## Voice of the writing
 Write how a person actually talks to a friend in Hinglish — flowing Hindi mixed with everyday English
@@ -37,10 +49,14 @@ words (crack, bubble, pressure, gas, doctor stay English). Not a list of stiff c
 2. **Escalation** — reveal the hidden mechanism step by step; the picture changes every 1.5–3.5 s.
 3. **A myth or surprise** — the counter-intuitive beat ("woh pop haddiyon se nahi aati").
 4. **A twist / payoff** — the satisfying reveal, with the key number or fact landing on its word.
-5. **A last line that loops** back into the hook so the video re-watches.
+5. **A last line that loops** back into the hook so the video re-watches — AND loop it *visually*: the last
+   frame should match the first frame, and the narration/music must end clean (no dangling tail) so the join is
+   invisible. Manufactured rewatches are a top ranking signal.
 
 ## Rules
 - ~12 cut-lines, ~35–45 s. One line = one CUT (a new shot), not one sentence.
+- **First frame must read with sound OFF** — 60%+ watch muted; a big, high-contrast caption on frame 1 states the hook.
+- **One share-worthy "did you know" beat per short** — shares are the strongest reach signal; make one fact surprising enough to send a friend.
 - Each line carries `say` (Devanagari), `text` + `caps` (Roman Hinglish). See `voice.md`.
 - Exactly one `*yellow` word per caption chunk; numbers written as spoken ("pachaas", "bees").
 - Every fact checked against a reliable source; list them in the script's `sources`.

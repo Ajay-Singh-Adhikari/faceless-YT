@@ -1,0 +1,341 @@
+{
+ "weights": {
+  "search": 0.25,
+  "velocity": 0.2,
+  "opportunity": 0.15,
+  "feasibility": 0.2,
+  "monet": 0.2
+ },
+ "ideas": [
+  {
+   "id": "B2",
+   "arche": "B",
+   "title": "8 Chiranjeevi — jo aaj bhi zinda hain (immortals list)",
+   "search": 9,
+   "velocity": 9,
+   "opportunity": 7,
+   "feasibility": 7,
+   "monet": 9,
+   "wtd": 8.3
+  },
+  {
+   "id": "B1",
+   "arche": "B",
+   "title": "Ravan ne marne se pehle Lakshman ko kya sikhaya? (3 lessons)",
+   "search": 9,
+   "velocity": 8,
+   "opportunity": 7,
+   "feasibility": 8,
+   "monet": 9,
+   "wtd": 8.3
+  },
+  {
+   "id": "B3",
+   "arche": "B",
+   "title": "Ram Setu ka sach — kahani + science",
+   "search": 9,
+   "velocity": 8,
+   "opportunity": 6,
+   "feasibility": 8,
+   "monet": 9,
+   "wtd": 8.15
+  },
+  {
+   "id": "B7",
+   "arche": "B",
+   "title": "Barbarik — sabse bada yodhha jo lada hi nahi (Khatu Shyam)",
+   "search": 8,
+   "velocity": 9,
+   "opportunity": 7,
+   "feasibility": 7,
+   "monet": 9,
+   "wtd": 8.05
+  },
+  {
+   "id": "B5",
+   "arche": "B",
+   "title": "Karna ke 3 shraap — Mahabharat",
+   "search": 8,
+   "velocity": 8,
+   "opportunity": 7,
+   "feasibility": 8,
+   "monet": 9,
+   "wtd": 8.05
+  },
+  {
+   "id": "B8",
+   "arche": "B",
+   "title": "Ashwatthama aaj bhi bhatak raha hai? (cursed immortal)",
+   "search": 8,
+   "velocity": 9,
+   "opportunity": 7,
+   "feasibility": 7,
+   "monet": 8,
+   "wtd": 7.85
+  },
+  {
+   "id": "B6",
+   "arche": "B",
+   "title": "Krishna ki mrityu kaise hui? (the hunter's arrow)",
+   "search": 8,
+   "velocity": 8,
+   "opportunity": 7,
+   "feasibility": 8,
+   "monet": 8,
+   "wtd": 7.85
+  },
+  {
+   "id": "B4",
+   "arche": "B",
+   "title": "Kumbhkaran 6 mahine kyun sota tha? (the boon mistake)",
+   "search": 8,
+   "velocity": 8,
+   "opportunity": 7,
+   "feasibility": 8,
+   "monet": 8,
+   "wtd": 7.85
+  },
+  {
+   "id": "A7",
+   "arche": "A",
+   "title": "Agar tum black hole mein gir jaao toh? (spaghettification)",
+   "search": 9,
+   "velocity": 9,
+   "opportunity": 5,
+   "feasibility": 8,
+   "monet": 7,
+   "wtd": 7.8
+  },
+  {
+   "id": "A2",
+   "arche": "A",
+   "title": "Insaan bina soye kitne din zinda? (BUILT 2026-11-13)",
+   "search": 9,
+   "velocity": 8,
+   "opportunity": 5,
+   "feasibility": 9,
+   "monet": 7,
+   "wtd": 7.8
+  },
+  {
+   "id": "A10",
+   "arche": "A",
+   "title": "Space mein helmet utaar do toh body ke saath kya hoga?",
+   "search": 9,
+   "velocity": 9,
+   "opportunity": 5,
+   "feasibility": 8,
+   "monet": 7,
+   "wtd": 7.8
+  },
+  {
+   "id": "A1",
+   "arche": "A",
+   "title": "Agar Sun 5 minute gayab ho jaaye toh?",
+   "search": 9,
+   "velocity": 9,
+   "opportunity": 5,
+   "feasibility": 8,
+   "monet": 7,
+   "wtd": 7.8
+  },
+  {
+   "id": "A4",
+   "arche": "A",
+   "title": "Samundar ki sabse gehri jagah mein kya hai? (Mariana Trench)",
+   "search": 8,
+   "velocity": 8,
+   "opportunity": 6,
+   "feasibility": 8,
+   "monet": 8,
+   "wtd": 7.7
+  },
+  {
+   "id": "A9",
+   "arche": "A",
+   "title": "Dinosaur aaj bhi zinda hain? (honest answer: birds)",
+   "search": 9,
+   "velocity": 8,
+   "opportunity": 4,
+   "feasibility": 9,
+   "monet": 7,
+   "wtd": 7.65
+  },
+  {
+   "id": "HEART",
+   "arche": "D",
+   "title": "Dil ek din mein kitna khoon pump karta hai? (BUILT 2026-11-13)",
+   "search": 8,
+   "velocity": 7,
+   "opportunity": 7,
+   "feasibility": 9,
+   "monet": 7,
+   "wtd": 7.65
+  },
+  {
+   "id": "ACID",
+   "arche": "D",
+   "title": "Pet ka tezaab metal gala de — pet khud kyun nahi? (BUILT 2026-11-13)",
+   "search": 8,
+   "velocity": 7,
+   "opportunity": 7,
+   "feasibility": 9,
+   "monet": 7,
+   "wtd": 7.65
+  },
+  {
+   "id": "A5",
+   "arche": "A",
+   "title": "Roz tumhara body kitni baar cancer rok deta hai? (true)",
+   "search": 7,
+   "velocity": 8,
+   "opportunity": 7,
+   "feasibility": 9,
+   "monet": 7,
+   "wtd": 7.6
+  },
+  {
+   "id": "B9",
+   "arche": "B",
+   "title": "Ravan ke 10 sir ka asli matlab (not 10 people)",
+   "search": 7,
+   "velocity": 7,
+   "opportunity": 7,
+   "feasibility": 8,
+   "monet": 8,
+   "wtd": 7.4
+  },
+  {
+   "id": "B10",
+   "arche": "B",
+   "title": "Shiv ne Ganga ko jata mein kyun baandha?",
+   "search": 7,
+   "velocity": 7,
+   "opportunity": 7,
+   "feasibility": 8,
+   "monet": 8,
+   "wtd": 7.4
+  },
+  {
+   "id": "A6",
+   "arche": "A",
+   "title": "Bermuda Triangle ka sach — science kya kehti hai",
+   "search": 9,
+   "velocity": 7,
+   "opportunity": 5,
+   "feasibility": 8,
+   "monet": 7,
+   "wtd": 7.4
+  },
+  {
+   "id": "A3",
+   "arche": "A",
+   "title": "Earth ghoomna band kar de toh?",
+   "search": 8,
+   "velocity": 8,
+   "opportunity": 5,
+   "feasibility": 8,
+   "monet": 7,
+   "wtd": 7.35
+  },
+  {
+   "id": "A8",
+   "arche": "A",
+   "title": "Marne ke baad dimaag kitni der kaam karta hai?",
+   "search": 8,
+   "velocity": 8,
+   "opportunity": 6,
+   "feasibility": 8,
+   "monet": 6,
+   "wtd": 7.3
+  },
+  {
+   "id": "D2",
+   "arche": "D",
+   "title": "Neutron star ka ek chammach = ek pahaad ka weight",
+   "search": 8,
+   "velocity": 7,
+   "opportunity": 6,
+   "feasibility": 8,
+   "monet": 6,
+   "wtd": 7.1
+  },
+  {
+   "id": "D1",
+   "arche": "D",
+   "title": "Tumhare body mein itna loha ki ek keel ban jaaye",
+   "search": 7,
+   "velocity": 6,
+   "opportunity": 7,
+   "feasibility": 9,
+   "monet": 6,
+   "wtd": 7.0
+  },
+  {
+   "id": "D4",
+   "arche": "D",
+   "title": "Tumhari eye 1 crore colour dekhti hai par dimaag...?",
+   "search": 6,
+   "velocity": 6,
+   "opportunity": 7,
+   "feasibility": 9,
+   "monet": 6,
+   "wtd": 6.75
+  },
+  {
+   "id": "D3",
+   "arche": "D",
+   "title": "Banana radioactive hai? (true + harmless)",
+   "search": 6,
+   "velocity": 6,
+   "opportunity": 7,
+   "feasibility": 9,
+   "monet": 6,
+   "wtd": 6.75
+  },
+  {
+   "id": "C3",
+   "arche": "C",
+   "title": "Jab biwi maayke gayi — pati ki 'azadi' backfire",
+   "search": 8,
+   "velocity": 9,
+   "opportunity": 4,
+   "feasibility": 5,
+   "monet": 6,
+   "wtd": 6.6
+  },
+  {
+   "id": "C2",
+   "arche": "C",
+   "title": "Salary aane ke din: pati vs biwi",
+   "search": 8,
+   "velocity": 9,
+   "opportunity": 4,
+   "feasibility": 5,
+   "monet": 6,
+   "wtd": 6.6
+  },
+  {
+   "id": "C1",
+   "arche": "C",
+   "title": "Couple: 'Main moti lag rahi hoon kya?' — pati ka dilemma",
+   "search": 8,
+   "velocity": 9,
+   "opportunity": 4,
+   "feasibility": 5,
+   "monet": 6,
+   "wtd": 6.6
+  },
+  {
+   "id": "C4",
+   "arche": "C",
+   "title": "Online order vs reality — couple reaction",
+   "search": 7,
+   "velocity": 8,
+   "opportunity": 4,
+   "feasibility": 5,
+   "monet": 5,
+   "wtd": 5.95
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Ramayan Part 46",
+  "voice": "hm_omega",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "tension",
+  "sources": [
+    "Valmiki Ramayana / Ramcharitmanas — Ramayan (sequential segment)"
+  ],
+  "lines": [
+    {
+      "text": "Ravan to mit gaya, par ab Lanka mein maatam chha gaya tha. Kya hoga us sunahri nagri ka, aur kaise hogi Ram aur Sita ki pehli mulaqaat?",
+      "say": "रावण तो मिट गया, पर अब लंका में मातम छा गया था। क्या होगा उस सुनहरी नगरी का, और कैसे होगी राम और सीता की पहली मुलाक़ात?",
+      "caps": "Ravan *mita | Lanka mein *maatam | pehli *mulaqaat"
+    },
+    {
+      "text": "Lanka mein ab chaaron taraf maatam tha. Mandodari apne pati ke liye phoot-phoot kar ro rahi thi, aur puri nagri shok mein doob gayi.",
+      "say": "लंका में अब चारों तरफ़ मातम था। मंदोदरी अपने पति के लिए फूट-फूट कर रो रही थी, और पूरी नगरी शोक में डूब गई।",
+      "caps": "chaaron taraf *maatam | Mandodari *royi | shok mein *doobi"
+    },
+    {
+      "text": "Ram ke mann mein ab kisi ke liye koi bair nahi tha. Unke aadesh par Lakshman ne dharmaatma Vibhishan ko Lanka ka naya raja banaya.",
+      "say": "राम के मन में अब किसी के लिए कोई बैर नहीं था। उनके आदेश पर लक्ष्मण ने धर्मात्मा विभीषण को लंका का नया राजा बनाया।",
+      "caps": "koi nahi *bair | dharmaatma *Vibhishan | naya *raja"
+    },
+    {
+      "text": "Phir woh ghadi aayi jiska Sita ne mahino intezaar kiya tha. Ashok vatika se unhe poore aadar ke saath Ram ke saamne laaya gaya.",
+      "say": "फिर वह घड़ी आई जिसका सीता ने महीनों इंतज़ार किया था। अशोक वाटिका से उन्हें पूरे आदर के साथ राम के सामने लाया गया।",
+      "caps": "woh *ghadi | mahino ka *intezaar | Ram ke *saamne"
+    },
+    {
+      "text": "Par ek raja ke naate, logon ke mann ka sandeh mitaana bhi zaroori tha. Isliye bhaari mann se Ram ne Sita se unki pavitrata ka pramaan maanga.",
+      "say": "पर एक राजा के नाते, लोगों के मन का संदेह मिटाना भी ज़रूरी था। इसलिए भारी मन से राम ने सीता से उनकी पवित्रता का प्रमाण माँगा।",
+      "caps": "logon ka *sandeh | bhaari *mann | pavitrata ka *pramaan"
+    },
+    {
+      "text": "Sita ne bina dare, poore aatma-vishwas se agni-pariksha dene ka nirnay liya. Shaant mann se woh dhadakti aag mein samaa gayi.",
+      "say": "सीता ने बिना डरे, पूरे आत्म-विश्वास से अग्नि-परीक्षा देने का निर्णय लिया। शांत मन से वह धधकती आग में समा गई।",
+      "caps": "bina *dare | agni *pariksha | aag mein *samaayi",
+      "gap": 0.2
+    }
+  ]
+}

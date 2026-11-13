@@ -1,0 +1,35 @@
+{
+  "title": "Ramayan Part 54",
+  "voice": "hm_omega",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "tension",
+  "sources": [
+    "Valmiki Ramayana / Ramcharitmanas — Ramayan (sequential segment)"
+  ],
+  "lines": [
+    {
+      "text": "Sita ab bilkul shaant thi. Haath jod kar usne apni maa — dharti ko pukaara aur kaha — he maa, agar main sacchi hun to mujhe apni godd mein samaa lo.",
+      "say": "सीता अब बिलकुल शांत थी। हाथ जोड़ कर उसने अपनी माँ — धरती को पुकारा और कहा — हे माँ, अगर मैं सच्ची हूँ तो मुझे अपनी गोद में समा लो।",
+      "caps": "Sita *shaant | dharti ko *pukaara | godd mein *samaa"
+    },
+    {
+      "text": "Tabhi dharti do bhaagon mein khul gayi. Ek sunahre singhaasan par Bhumi Devi prakat huin aur apni beti Sita ko prem se apni godd mein bitha liya.",
+      "say": "तभी धरती दो भागों में खुल गई। एक सुनहरे सिंहासन पर भूमि देवी प्रकट हुईं और अपनी बेटी सीता को प्रेम से अपनी गोद में बिठा लिया।",
+      "caps": "dharti *khuli | Bhumi *Devi | godd mein *bithaaya"
+    },
+    {
+      "text": "Dekhte hi dekhte Sita dharti mein samaa gayi, hamesha ke liye. Ram bas dekhte reh gaye, unke haath mein ab sirf unki yaadein thi.",
+      "say": "देखते ही देखते सीता धरती में समा गई, हमेशा के लिए। राम बस देखते रह गए, उनके हाथ में अब सिर्फ़ उनकी यादें थीं।",
+      "caps": "Sita *samaayi | hamesha ke *liye | sirf *yaadein"
+    },
+    {
+      "text": "Ram aur Sita bhale hi alag ho gaye, par unka prem aaj bhi amar hai. Jab tak yeh dharti rahegi, unki yeh kahani har dil mein jeevit rahegi.",
+      "say": "राम और सीता भले ही अलग हो गए, पर उनका प्रेम आज भी अमर है। जब तक यह धरती रहेगी, उनकी यह कहानी हर दिल में जीवित रहेगी।",
+      "caps": "prem *amar | yeh *dharti | har *dil",
+      "gap": 0.2
+    }
+  ]
+}

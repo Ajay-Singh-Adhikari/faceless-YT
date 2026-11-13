@@ -1,0 +1,50 @@
+{
+  "title": "Ramayan Part 44",
+  "voice": "hm_omega",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "tension",
+  "sources": [
+    "Valmiki Ramayana / Ramcharitmanas — Ramayan (sequential segment)"
+  ],
+  "lines": [
+    {
+      "text": "Haar se bachne ke liye Indrajit ek gupt sthaan par yagya karne laga, jo use ajey bana deta.",
+      "say": "हार से बचने के लिए इंद्रजीत एक गुप्त स्थान पर यज्ञ करने लगा, जो उसे अजेय बना देता।",
+      "caps": "gupt *yagya | haar se *bachne | ajey *bane"
+    },
+    {
+      "text": "Par Lanka ka bhedi Vibhishan yeh raaz jaanta tha. Usne Ram ko bataya — yagya pura hone se pehle ise rokna hoga.",
+      "say": "पर लंका का भेदी विभीषण यह राज़ जानता था। उसने राम को बताया — यज्ञ पूरा होने से पहले इसे रोकना होगा।",
+      "caps": "bhedi *Vibhishan | gupt *raaz | yagya *roko"
+    },
+    {
+      "text": "Ram ne Lakshman ko Vibhishan aur Hanuman ke saath bheja. Unhone yagya mein vighn daala aur Indrajit ko lalkaara.",
+      "say": "राम ने लक्ष्मण को विभीषण और हनुमान के साथ भेजा। उन्होंने यज्ञ में विघ्न डाला और इंद्रजीत को ललकारा।",
+      "caps": "Lakshman *bheja | yagya mein *vighn | Indrajit ko *lalkaara"
+    },
+    {
+      "text": "Phir Lakshman aur Indrajit ke beech ek ghamaasaan yudh chhid gaya — baan baanon se takraate rahe, dharti kaanp uthi.",
+      "say": "फिर लक्ष्मण और इंद्रजीत के बीच एक घमासान युद्ध छिड़ गया — बाण बाणों से टकराते रहे, धरती काँप उठी।",
+      "caps": "ghamaasaan *yudh | baan *takraaye | dharti *kaanpi"
+    },
+    {
+      "text": "Aakhir mein Lakshman ne ek divya baan chalaya, jisne us ajey yoddha ka ant kar diya.",
+      "say": "आख़िर में लक्ष्मण ने एक दिव्य बाण चलाया, जिसने उस अजेय योद्धा का अंत कर दिया।",
+      "caps": "divya *baan | ajey *yoddha | uska *ant"
+    },
+    {
+      "text": "Jab yeh khabar Ravan tak pahunchi ki uska sabse veer putra maara gaya, to woh shok mein doob gaya.",
+      "say": "जब यह खबर रावण तक पहुँची कि उसका सबसे वीर पुत्र मारा गया, तो वह शोक में डूब गया।",
+      "caps": "dukhad *khabar | veer *putra | shok mein *dooba"
+    },
+    {
+      "text": "Shok ab krodh ki aag ban gaya. Ravan ne faisla kiya — ab woh khud ran-bhoomi mein utrega, aur yahi tha antim mahasangram ka aagaaz.",
+      "say": "शोक अब क्रोध की आग बन गया। रावण ने फैसला किया — अब वह खुद रण-भूमि में उतरेगा, और यही था अंतिम महासंग्राम का आगाज़।",
+      "caps": "shok bana *krodh | Ravan *khud | antim *mahasangram",
+      "gap": 0.2
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Ramayan Part 52",
+  "voice": "hm_omega",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "tension",
+  "sources": [
+    "Valmiki Ramayana / Ramcharitmanas — Ramayan (sequential segment)"
+  ],
+  "lines": [
+    {
+      "text": "Dono bhai yeh poori Ramayan gaa kar sunaane lage. Par kisi ne socha bhi nahi tha ki yahi gaana unhe ek din khud Ram ke saamne la khada karega.",
+      "say": "दोनों भाई यह पूरी रामायण गा कर सुनाने लगे। पर किसी ने सोचा भी नहीं था कि यही गाना उन्हें एक दिन ख़ुद राम के सामने ला खड़ा करेगा।",
+      "caps": "dono *bhai | Ramayan *gaaye | Ram ke *saamne"
+    },
+    {
+      "text": "Barson baad Ram ne Ashwamedh yagya ka aayojan kiya. Iske liye ek divya ghoda poore raajya mein khula chhod diya gaya.",
+      "say": "बरसों बाद राम ने अश्वमेध यज्ञ का आयोजन किया। इसके लिए एक दिव्य घोड़ा पूरे राज्य में खुला छोड़ दिया गया।",
+      "caps": "Ashwamedh *yagya | divya *ghoda | khula *chhoda"
+    },
+    {
+      "text": "Niyam yeh tha — jo bhi is ghode ko rokega, use Ram ki vishaal sena se yudh karna hoga. Isliye koi bhi veer iski himmat nahi karta tha.",
+      "say": "नियम यह था — जो भी इस घोड़े को रोकेगा, उसे राम की विशाल सेना से युद्ध करना होगा। इसलिए कोई भी वीर इसकी हिम्मत नहीं करता था।",
+      "caps": "ghode ko *rokega | Ram ki *sena | koi *himmat"
+    },
+    {
+      "text": "Ghoomta-ghoomta woh ghoda Valmiki ke ashram ke paas ja pahuncha, jahan Luv aur Kush nirbhay ho kar khel rahe the.",
+      "say": "घूमता-घूमता वह घोड़ा वाल्मीकि के आश्रम के पास जा पहुँचा, जहाँ लव और कुश निर्भय हो कर खेल रहे थे।",
+      "caps": "ghoomta *ghoda | ashram ke *paas | Luv aur *Kush"
+    },
+    {
+      "text": "Bina dare, dono balakon ne us ghode ko pakad kar ek ped se baandh diya. Unhe to pata hi nahi tha ki yeh kiska ghoda hai.",
+      "say": "बिना डरे, दोनों बालकों ने उस घोड़े को पकड़ कर एक पेड़ से बाँध दिया। उन्हें तो पता ही नहीं था कि यह किसका घोड़ा है।",
+      "caps": "bina *dare | ghoda *baandha | kiska *ghoda"
+    },
+    {
+      "text": "Ghode ko chhudaane Ram ki sena aa dhamki. Par un do nanhe yoddhaon ne akele hi puri sena ko dhool chata di.",
+      "say": "घोड़े को छुड़ाने राम की सेना आ धमकी। पर उन दो नन्हे योद्धाओं ने अकेले ही पूरी सेना को धूल चटा दी।",
+      "caps": "sena *dhamki | do *yoddha | dhool *chataayi",
+      "gap": 0.2
+    }
+  ]
+}
