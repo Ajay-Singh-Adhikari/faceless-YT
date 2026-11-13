@@ -1,0 +1,237 @@
+<title>addy_creates Viral Board</title>
+<style>
+/* Layout: dark Rose-Neon control board — verdict strip, archetype cards, 5-day timeline, filterable scored table */
+:root{
+  --bg:#fbf5f7; --panel:#ffffff; --panel2:#fdeef3; --fg:#1d1016; --muted:#7a5c68; --line:#f0d7e0;
+  --rose:#e11d6b; --rose2:#ff5c9c; --cyan:#0e7490; --gold:#b45309; --green:#15803d; --purple:#7c3aed;
+  --good:#15803d; --warn:#b45309; --bad:#be123c;
+  --shadow:0 1px 3px rgba(130,20,70,.08),0 8px 28px rgba(130,20,70,.07);
+  --fdisp:'Space Grotesk',ui-sans-serif,system-ui,sans-serif; --fbody:'Inter',ui-sans-serif,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#140810; --panel:#20101b; --panel2:#2a1522; --fg:#fbeef4; --muted:#c69fb2; --line:#3a2030;
+  --rose:#ff2e7e; --rose2:#ff7eb0; --cyan:#22d3ee; --gold:#fbbf24; --green:#4ade80; --purple:#c4b5fd;
+  --good:#4ade80; --warn:#fbbf24; --bad:#fb7185;
+  --shadow:0 1px 0 rgba(255,255,255,.03),0 16px 40px rgba(0,0,0,.5); color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#140810; --panel:#20101b; --panel2:#2a1522; --fg:#fbeef4; --muted:#c69fb2; --line:#3a2030;
+  --rose:#ff2e7e; --rose2:#ff7eb0; --cyan:#22d3ee; --gold:#fbbf24; --green:#4ade80; --purple:#c4b5fd;
+  --good:#4ade80; --warn:#fbbf24; --bad:#fb7185;
+  --shadow:0 1px 0 rgba(255,255,255,.03),0 16px 40px rgba(0,0,0,.5); color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--fbody);line-height:1.5;
+  -webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 0}
+.wrap{max-width:1080px;margin:0 auto;padding-block:28px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--fdisp);text-wrap:balance;margin:0}
+.eyebrow{font-family:var(--fdisp);text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--rose);font-weight:600}
+h1{font-size:clamp(28px,6vw,44px);font-weight:700;letter-spacing:-.02em;margin-top:6px;line-height:1.02}
+.sub{color:var(--muted);margin-top:10px;max-width:70ch;font-size:15px}
+.prov{color:var(--muted);font-size:12.5px;margin-top:14px;border-left:2px solid var(--line);padding-left:12px}
+section{margin-top:40px}
+.sechead{display:flex;align-items:baseline;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.sechead h2{font-size:21px;font-weight:600;letter-spacing:-.01em}
+.sechead .note{color:var(--muted);font-size:13px}
+
+/* verdict */
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.vc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 18px;box-shadow:var(--shadow);min-width:0}
+.vc .n{font-family:var(--fdisp);font-size:12px;font-weight:700;color:var(--rose);letter-spacing:.04em}
+.vc h3{font-size:16px;margin:8px 0 6px;font-weight:600}
+.vc p{margin:0;color:var(--muted);font-size:13.5px}
+.vc .pr{margin-top:10px;font-size:12.5px;color:var(--fg)}
+.vc .pr b{color:var(--rose2)}
+
+/* archetypes */
+.arch{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.ac{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--ac);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
+.ac .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ac h3{font-size:15.5px;font-weight:600}
+.ac .mult{font-family:var(--fdisp);font-weight:700;font-size:13px;color:var(--ac);white-space:nowrap}
+.ac .tmpl{margin-top:8px;font-size:13px;color:var(--fg);background:var(--panel2);border-radius:8px;padding:8px 10px;border:1px solid var(--line)}
+.ac .ret{margin-top:8px;font-size:12.5px;color:var(--muted)}
+
+/* timeline */
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:var(--shadow);min-width:0}
+.day .d{font-family:var(--fdisp);font-weight:700;font-size:12px;color:var(--rose);text-transform:uppercase;letter-spacing:.06em}
+.slot{margin-top:10px;font-size:12.5px}
+.slot .tag{display:inline-block;font-family:var(--fdisp);font-weight:700;font-size:10px;padding:1px 6px;border-radius:5px;margin-right:6px;color:#fff}
+.slot .t{color:var(--fg)}
+.tag.A{background:var(--cyan)}.tag.B{background:var(--gold)}.tag.C{background:var(--rose)}.tag.D{background:var(--green)}
+:root:not([data-theme="light"]) .tag.A,:root[data-theme="dark"] .tag.A{color:#042f3a}
+:root:not([data-theme="light"]) .tag.B,:root[data-theme="dark"] .tag.B{color:#3a2600}
+:root:not([data-theme="light"]) .tag.D,:root[data-theme="dark"] .tag.D{color:#04240f}
+
+/* table */
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{font-family:var(--fdisp);font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);
+  background:var(--panel);color:var(--muted);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--rose);color:#fff;border-color:var(--rose)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line)}
+thead th{font-family:var(--fdisp);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
+  font-weight:600;cursor:pointer;white-space:nowrap;position:sticky;top:env(safe-area-inset-top,0px);background:var(--panel2)}
+tbody tr:hover{background:var(--panel2)}
+td.num,th.num{text-align:center;font-variant-numeric:tabular-nums}
+td.idea{min-width:260px}
+.rk{font-family:var(--fdisp);font-weight:700;color:var(--muted)}
+.wtd{font-family:var(--fdisp);font-weight:700;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;width:20px;text-align:center;font-family:var(--fdisp);font-weight:700;font-size:11px;border-radius:5px;color:#fff}
+.badge.A{background:var(--cyan)}.badge.B{background:var(--gold)}.badge.C{background:var(--rose)}.badge.D{background:var(--green)}
+:root:not([data-theme="light"]) .badge.A,:root[data-theme="dark"] .badge.A{color:#042f3a}
+:root:not([data-theme="light"]) .badge.B,:root[data-theme="dark"] .badge.B{color:#3a2600}
+:root:not([data-theme="light"]) .badge.D,:root[data-theme="dark"] .badge.D{color:#04240f}
+.sc{display:inline-flex;align-items:center;justify-content:center;width:26px;height:22px;border-radius:5px;
+  font-variant-numeric:tabular-nums;font-weight:600;font-size:12px}
+footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:16px}
+.legend{margin-top:8px;display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend b{color:var(--fg);font-weight:600}
+@media (max-width:760px){.verdict{grid-template-columns:1fr}.arch{grid-template-columns:1fr}.days{grid-template-columns:1fr}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">addy_creates · data-ranked 2026-11-13</div>
+    <h1>The Viral Board</h1>
+    <p class="sub">What the Hindi-shorts market actually rewards right now, and the next ideas ranked for it. Every idea is scored 1&ndash;10 on five axes and weighted for a views&rarr;retention&rarr;subscribers&rarr;revenue sprint.</p>
+    <p class="prov">~380 recent Shorts across 14 channels, ranked by <b>multiple over each channel&rsquo;s own median</b> (isolates the idea from channel size). Clean proxies: DiscoverFact (mystery/science), HINDU STORIES (mythology), SupercoolFact (comedy), Zack D. Films (benchmark).</p>
+  </header>
+
+  <section>
+    <div class="sechead"><h2>The verdict</h2><span class="note">We&rsquo;re making the low-ceiling version of each lane. Three fixes:</span></div>
+    <div class="verdict">
+      <div class="vc"><div class="n">FIX 01 · SCIENCE</div><h3>Pivot to mystery &amp; what-if</h3><p>Body-mechanics clips <i>lose</i> even on a mystery channel. Rahasya / &ldquo;agar X ho toh&rdquo; / true-but-shocking win.</p><p class="pr">&ldquo;Dinosaurs still alive?&rdquo; <b>13M (1083&times;)</b> · same pipeline, 100&times; ceiling</p></div>
+      <div class="vc"><div class="n">FIX 02 · MYTHOLOGY</div><h3>De-serialize it</h3><p>Every &ldquo;Part/Trailer&rdquo; clip underperformed (0.6&ndash;0.9&times;). Standalone curiosity hooks win. Keep the Ramayan knowledge, ship single hooks.</p><p class="pr">&ldquo;Ravan&rsquo;s 8 last wishes&rdquo; <b>4.6&times;</b> · best for subs + revenue</p></div>
+      <div class="vc"><div class="n">FIX 03 · COMEDY</div><h3>Pilot the biggest ceiling</h3><p>One recurring character + one everyday mishap + a one-line caption = the highest ceiling of all. Test it; don&rsquo;t bet the sprint on it.</p><p class="pr">SupercoolFact &ldquo;Alex&rdquo; <b>11&ndash;44M</b> · your couple lane</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sechead"><h2>The 6 archetypes &amp; hook templates</h2><span class="note">The hook formula to pick before the topic</span></div>
+    <div class="arch" id="arch"></div>
+  </section>
+
+  <section>
+    <div class="sechead"><h2>The 5-day sprint slate</h2><span class="note">Science-mystery for view velocity · one mythology series for subs · one comedy pilot</span></div>
+    <div class="days" id="days"></div>
+  </section>
+
+  <section>
+    <div class="sechead"><h2>Scored idea bank</h2><span class="note">Tap a header to sort · tap a chip to filter · all non-duplicates vs used-topics.log</span></div>
+    <div class="controls" id="chips"></div>
+    <div class="tablewrap">
+      <table id="tbl"><thead><tr>
+        <th class="num" data-k="rank">#</th>
+        <th data-k="arche">Lane</th>
+        <th data-k="title">Idea</th>
+        <th class="num" data-k="wtd">Wtd</th>
+        <th class="num" data-k="s">S.dem</th>
+        <th class="num" data-k="v">Veloc</th>
+        <th class="num" data-k="o">Opp</th>
+        <th class="num" data-k="f">Feas</th>
+        <th class="num" data-k="m">Monet</th>
+      </tr></thead><tbody id="tb"></tbody></table>
+    </div>
+    <div class="legend">
+      <span><b>S.dem</b> search/audience demand</span><span><b>Veloc</b> trend velocity now</span>
+      <span><b>Opp</b> opportunity (10&minus;saturation)</span><span><b>Feas</b> makeable in our 4K pipeline</span>
+      <span><b>Monet</b> evergreen · subs · revenue</span>
+    </div>
+  </section>
+
+  <footer>
+    Weights: S.dem .25 · Veloc .20 · Opp .15 · Feas .20 · Monet .20. Honest-title + family-safe rules (channel-mind.md &sect;1) override everything here &mdash; use &ldquo;rahasya/sach&rdquo; only when the payoff is genuinely surprising and true. Full strategy: <b>pipeline/viral-playbook.md</b>.
+  </footer>
+</div>
+
+<script>
+const AN={A:"Mystery / what-if science",B:"Mythology curiosity",C:"Relatable comedy",D:"Counterintuitive fact"};
+const ARCH=[
+ {a:"A",t:"Rahasya reveal",tmpl:"“[Big subject] ka *rahasya* — jo science ab bata rahi hai”",proof:"Kailash 532k · Black Hole 256k",ret:"one secret, one payoff, loop",c:"var(--cyan)"},
+ {a:"A",t:"What-if",tmpl:"“Agar [cosmic/everyday event] ho jaaye *toh*?”",proof:"Aliens 646k · Zack 23M",ret:"consequence chain to a twist",c:"var(--cyan)"},
+ {a:"D",t:"Impossible-but-true",tmpl:"“[Shocking TRUE claim] — aur ye *sach* hai”",proof:"Dinosaurs 13M · hens 249k",ret:"disbelief → proof",c:"var(--green)"},
+ {a:"B",t:"Curiosity list / count",tmpl:"“[N] [cheezein] jo [surprising] — aakhri tak *ruko*”",proof:"8 Chiranjeevi · Ravan 8 wishes 14k",ret:"“stay for the last one”",c:"var(--gold)"},
+ {a:"B",t:"Why did X do Y",tmpl:"“[Deity] ne [surprising act] *kyun* kiya?”",proof:"Krishna 100 insults 4.5k",ret:"question held to the end",c:"var(--gold)"},
+ {a:"C",t:"Relatable one-liner comedy",tmpl:"recurring character + one mishap + one-word caption + emoji",proof:"Alex 44M / 35M / 22M",ret:"instant relatability + loop",c:"var(--rose)"},
+];
+const DAYS=[
+ {d:"Day 1",s:[["A","Black hole mein gir jaao toh?"],["B","8 Chiranjeevi (series launch)"]]},
+ {d:"Day 2",s:[["A","Sun 5 min gayab ho jaaye"],["B","Kumbhkaran 6 mahine kyun soya"]]},
+ {d:"Day 3",s:[["A","Space mein helmet utaar do"],["B","Ravan ki aakhri seekh"]]},
+ {d:"Day 4",s:[["A","Body roz cancer rok deta hai"],["C","PILOT: Jab biwi maayke gayi"]]},
+ {d:"Day 5",s:[["A","Mariana Trench ki gehraai"],["B","Barbarik (series beat 2)"]]},
+];
+const D=[
+ [1,8.30,"B","8 Chiranjeevi — jo aaj bhi zinda hain (immortals list)",9,9,7,7,9],
+ [2,8.30,"B","Ravan ne marne se pehle Lakshman ko kya sikhaya? (3 lessons)",9,8,7,8,9],
+ [3,8.15,"B","Ram Setu ka sach — kahani + science",9,8,6,8,9],
+ [4,8.05,"B","Barbarik — sabse bada yodhha jo lada hi nahi (Khatu Shyam)",8,9,7,7,9],
+ [5,8.05,"B","Karna ke 3 shraap — Mahabharat",8,8,7,8,9],
+ [6,7.85,"B","Ashwatthama aaj bhi bhatak raha hai? (cursed immortal)",8,9,7,7,8],
+ [7,7.85,"B","Krishna ki mrityu kaise hui? (the hunter's arrow)",8,8,7,8,8],
+ [8,7.85,"B","Kumbhkaran 6 mahine kyun sota tha? (boon mistake)",8,8,7,8,8],
+ [9,7.80,"A","Agar tum black hole mein gir jaao toh? (spaghettification)",9,9,5,8,7],
+ [10,7.80,"A","Insaan bina soye kitne din zinda? (max days + effects)",9,8,5,9,7],
+ [11,7.80,"A","Space mein helmet utaar do toh body ke saath kya hoga?",9,9,5,8,7],
+ [12,7.80,"A","Agar Sun 5 minute gayab ho jaaye toh?",9,9,5,8,7],
+ [13,7.70,"A","Samundar ki sabse gehri jagah mein kya hai? (Mariana Trench)",8,8,6,8,8],
+ [14,7.65,"A","Dinosaur aaj bhi zinda hain? (honest answer: birds)",9,8,4,9,7],
+ [15,7.60,"A","Roz tumhara body kitni baar cancer rok deta hai? (true)",7,8,7,9,7],
+ [16,7.40,"B","Ravan ke 10 sir ka asli matlab (not 10 people)",7,7,7,8,8],
+ [17,7.40,"B","Shiv ne Ganga ko jata mein kyun baandha?",7,7,7,8,8],
+ [18,7.40,"A","Bermuda Triangle ka sach — science kya kehti hai",9,7,5,8,7],
+ [19,7.35,"A","Earth ghoomna band kar de toh?",8,8,5,8,7],
+ [20,7.30,"A","Marne ke baad dimaag kitni der kaam karta hai?",8,8,6,8,6],
+ [21,7.10,"D","Neutron star ka ek chammach = ek pahaad ka weight",8,7,6,8,6],
+ [22,7.00,"D","Tumhare body mein itna loha ki ek keel ban jaaye",7,6,7,9,6],
+ [23,6.75,"D","Tumhari eye 1 crore colour dekhti hai par dimaag...?",6,6,7,9,6],
+ [24,6.75,"D","Banana radioactive hai? (true + harmless)",6,6,7,9,6],
+ [25,6.60,"C","Jab biwi maayke gayi — pati ki 'azadi' backfire",8,9,4,5,6],
+ [26,6.60,"C","Salary aane ke din: pati vs biwi",8,9,4,5,6],
+ [27,6.60,"C","Couple: 'Main moti lag rahi hoon kya?' — pati ka dilemma",8,9,4,5,6],
+ [28,5.95,"C","Online order vs reality — couple reaction",7,8,4,5,5],
+].map(r=>({rank:r[0],wtd:r[1],arche:r[2],title:r[3],s:r[4],v:r[5],o:r[6],f:r[7],m:r[8]}));
+
+function scColor(n){ // 1-10 -> red..amber..green
+  const t=Math.max(0,Math.min(1,(n-4)/5));
+  const h=Math.round(0+t*130), bg=`hsl(${h} 70% 46% / .18)`, fg=`hsl(${h} 72% 38%)`;
+  return `background:${bg};color:${fg}`;
+}
+// archetypes
+document.getElementById('arch').innerHTML=ARCH.map(x=>`
+ <div class="ac" style="--ac:${x.c}">
+  <div class="top"><h3>${x.t}</h3><span class="mult">${x.proof}</span></div>
+  <div class="tmpl">${x.tmpl.replace(/\*(.+?)\*/g,'<b style="color:var(--ac)">$1</b>')}</div>
+  <div class="ret">Retention: ${x.ret}</div>
+ </div>`).join('');
+// days
+document.getElementById('days').innerHTML=DAYS.map(d=>`
+ <div class="day"><div class="d">${d.d}</div>
+ ${d.s.map(s=>`<div class="slot"><span class="tag ${s[0]}">${s[0]}</span><span class="t">${s[1]}</span></div>`).join('')}
+ </div>`).join('');
+// chips
+let filter="ALL",sortK="rank",sortDir=1;
+const chips=[["ALL","All 28"],["A","Science"],["B","Mythology"],["C","Comedy"],["D","Fact"]];
+document.getElementById('chips').innerHTML=chips.map(c=>`<button class="chip" data-f="${c[0]}" aria-pressed="${c[0]==='ALL'}">${c[1]}</button>`).join('');
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+  filter=b.dataset.f;[...document.querySelectorAll('.chip')].forEach(c=>c.setAttribute('aria-pressed',c===b));render();});
+document.querySelectorAll('#tbl thead th').forEach(th=>th.addEventListener('click',()=>{
+  const k=th.dataset.k;if(sortK===k)sortDir*=-1;else{sortK=k;sortDir=(k==='title'||k==='arche')?1:-1;}
+  if(k==='rank')sortDir=1;render();}));
+function render(){
+  let rows=D.filter(r=>filter==="ALL"||r.arche===filter);
+  rows.sort((a,b)=>{let x=a[sortK],y=b[sortK];if(typeof x==='string')return x.localeCompare(y)*sortDir;return (x-y)*sortDir;});
+  document.getElementById('tb').innerHTML=rows.map(r=>`<tr>
+   <td class="num rk">${r.rank}</td>
+   <td><span class="badge ${r.arche}" title="${AN[r.arche]}">${r.arche}</span></td>
+   <td class="idea">${r.title}</td>
+   <td class="num wtd">${r.wtd.toFixed(2)}</td>
+   ${['s','v','o','f','m'].map(k=>`<td class="num"><span class="sc" style="${scColor(r[k])}">${r[k]}</span></td>`).join('')}
+  </tr>`).join('');
+}
+render();
+</script>
