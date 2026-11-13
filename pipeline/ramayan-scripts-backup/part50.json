@@ -1,0 +1,45 @@
+{
+  "title": "Ramayan Part 50",
+  "voice": "hm_omega",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "tension",
+  "sources": [
+    "Valmiki Ramayana / Ramcharitmanas — Ramayan (sequential segment)"
+  ],
+  "lines": [
+    {
+      "text": "Bhaari mann aur aankhon mein aansu liye, Ram ne apne jeevan ka sabse mushkil faisla liya. Unhone dukhi ho kar Lakshman ko apne paas bulaya.",
+      "say": "भारी मन और आँखों में आँसू लिए, राम ने अपने जीवन का सबसे मुश्किल फ़ैसला लिया। उन्होंने दुखी हो कर लक्ष्मण को अपने पास बुलाया।",
+      "caps": "bhaari *mann | mushkil *faisla | Lakshman ko *bulaya"
+    },
+    {
+      "text": "Kaanpti aawaaz mein Ram ne kaha — Sita ko van mein, Valmiki rishi ke ashram ke paas chhod aao. Itna kehte hue unka gala rundh gaya.",
+      "say": "काँपती आवाज़ में राम ने कहा — सीता को वन में, वाल्मीकि ऋषि के आश्रम के पास छोड़ आओ। इतना कहते हुए उनका गला रुँध गया।",
+      "caps": "kaanpti *aawaaz | van mein *chhodo | gala *rundha"
+    },
+    {
+      "text": "Sita khush thi, kyunki use laga woh rishiyon ke ashram dekhne ja rahi hai. Raaste bhar woh apne aane waale bacche ke sapne dekhti rahi.",
+      "say": "सीता खुश थी, क्योंकि उसे लगा वह ऋषियों के आश्रम देखने जा रही है। रास्ते भर वह अपने आने वाले बच्चे के सपने देखती रही।",
+      "caps": "Sita *khush | rishiyon ke *ashram | bacche ke *sapne"
+    },
+    {
+      "text": "Par van mein pahunchte hi Lakshman ki aankhein bhar aayi. Rote hue unhone Sita ko Ram ka woh kathor sandesh suna diya.",
+      "say": "पर वन में पहुँचते ही लक्ष्मण की आँखें भर आईं। रोते हुए उन्होंने सीता को राम का वह कठोर संदेश सुना दिया।",
+      "caps": "van *pahunche | aankhein *bhari | kathor *sandesh"
+    },
+    {
+      "text": "Yeh sunkar Sita toot gayi, par usne Ram ko dosh nahi diya. Ek raani ki tarah usne apne pati ke raajdharm ko samajh liya.",
+      "say": "यह सुनकर सीता टूट गई, पर उसने राम को दोष नहीं दिया। एक रानी की तरह उसने अपने पति के राजधर्म को समझ लिया।",
+      "caps": "Sita *tooti | dosh *nahi | raajdharm *samjha"
+    },
+    {
+      "text": "Akeli aur garbhvati Sita wahin ghane van mein ruk gayi. Par us ujad jungle mein ab uski raksha bhala kaun karega?",
+      "say": "अकेली और गर्भवती सीता वहीं घने वन में रुक गई। पर उस उजड़ जंगल में अब उसकी रक्षा भला कौन करेगा?",
+      "caps": "akeli *Sita | van mein *ruki | raksha *kaun",
+      "gap": 0.2
+    }
+  ]
+}

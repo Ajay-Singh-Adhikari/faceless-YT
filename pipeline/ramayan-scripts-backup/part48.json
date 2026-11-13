@@ -1,0 +1,45 @@
+{
+  "title": "Ramayan Part 48",
+  "voice": "hm_omega",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "tension",
+  "sources": [
+    "Valmiki Ramayana / Ramcharitmanas — Ramayan (sequential segment)"
+  ],
+  "lines": [
+    {
+      "text": "Teeno bhai aur Sita barson baad gale mile. Bharat ne bhaari mann se sambhaala hua rajya poore aadar ke saath Ram ko lauta diya.",
+      "say": "तीनों भाई और सीता बरसों बाद गले मिले। भरत ने भारी मन से सँभाला हुआ राज्य पूरे आदर के साथ राम को लौटा दिया।",
+      "caps": "teeno *bhai | gale *mile | rajya *lautaaya"
+    },
+    {
+      "text": "Phir woh shubh din aaya jiska sabko intezaar tha. Guru Vashishth ne vidhi-vidhaan se Ram ka rajya-abhishek kiya, aur woh Ayodhya ke raja bane.",
+      "say": "फिर वह शुभ दिन आया जिसका सबको इंतज़ार था। गुरु वशिष्ठ ने विधि-विधान से राम का राज्य-अभिषेक किया, और वह अयोध्या के राजा बने।",
+      "caps": "shubh *din | rajya *abhishek | Ayodhya ke *raja"
+    },
+    {
+      "text": "Is tarah shuru hua Ram Rajya — jahan sab sukhi the, koi dukhi nahi tha. Par kya yeh sunahra samay hamesha aise hi rehne waala tha?",
+      "say": "इस तरह शुरू हुआ राम राज्य — जहाँ सब सुखी थे, कोई दुखी नहीं था। पर क्या यह सुनहरा समय हमेशा ऐसे ही रहने वाला था?",
+      "caps": "Ram *Rajya | sab *sukhi | hamesha *nahi"
+    },
+    {
+      "text": "Ram Rajya mein chaaron or sukh aur shaanti thi. Na koi bhookha tha, na koi dukhi — har koi dharm ke raaste par chalta tha.",
+      "say": "राम राज्य में चारों ओर सुख और शांति थी। न कोई भूखा था, न कोई दुखी — हर कोई धर्म के रास्ते पर चलता था।",
+      "caps": "sukh aur *shaanti | na koi *dukhi | dharm ka *raasta"
+    },
+    {
+      "text": "Prajaa apne raja Ram se behad prem karti thi. Ayodhya sone-chandi se nahi, balki apne logon ki khushi se dhanvaan thi.",
+      "say": "प्रजा अपने राजा राम से बेहद प्रेम करती थी। अयोध्या सोने-चाँदी से नहीं, बल्कि अपने लोगों की खुशी से धनवान थी।",
+      "caps": "prajaa ka *prem | Ayodhya *dhanvaan | logon ki *khushi"
+    },
+    {
+      "text": "Inhi khushiyon ke beech, Sita maa banne waali thi. Mahal mein ek nayi umang thi, aur sab kuch sundar lag raha tha.",
+      "say": "इन्हीं खुशियों के बीच, सीता माँ बनने वाली थी। महल में एक नई उमंग थी, और सब कुछ सुंदर लग रहा था।",
+      "caps": "Sita *maa | nayi *umang | sab *sundar",
+      "gap": 0.2
+    }
+  ]
+}

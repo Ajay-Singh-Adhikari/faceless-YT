@@ -1,0 +1,40 @@
+{
+  "title": "Ramayan Part 36",
+  "voice": "hm_omega",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "tension",
+  "sources": [
+    "Valmiki Ramayana / Ramcharitmanas — Ramayan (sequential segment)"
+  ],
+  "lines": [
+    {
+      "text": "Hanuman ne socha, agar achaanak saamne aaya to maata dar jaayengi. Isliye ped par chhup kar, woh dheere-dheere Ram ki katha sunane lage, bade meethe swar mein.",
+      "say": "हनुमान ने सोचा, अगर अचानक सामने आया तो माता डर जाएँगी। इसलिए पेड़ पर छुप कर, वह धीरे-धीरे राम की कथा सुनाने लगे, बड़े मीठे स्वर में।",
+      "caps": "chhup *kar | Ram ki *katha | meethe *swar"
+    },
+    {
+      "text": "Sita chaunk uthi — kahin yeh Ravan ki koi nayi chaal to nahi? Tabhi Hanuman ne Ram ki di hui angoothi dheere se neeche gira di.",
+      "say": "सीता चौंक उठी — कहीं यह रावण की कोई नई चाल तो नहीं? तभी हनुमान ने राम की दी हुई अंगूठी धीरे से नीचे गिरा दी।",
+      "caps": "Sita *chaunki | Ravan ki *chaal | gira di *angoothi"
+    },
+    {
+      "text": "Us angoothi par Ram ka naam khuda dekh kar, Sita ki aankhein chhalak uthin. Mahino baad, pehli baar uske chehre par aasha ki chamak aayi.",
+      "say": "उस अंगूठी पर राम का नाम खुदा देख कर, सीता की आँखें छलक उठीं। महीनों बाद, पहली बार उसके चेहरे पर आशा की चमक आई।",
+      "caps": "Ram ka *naam | aankhein *chhalkeen | aasha ki *chamak"
+    },
+    {
+      "text": "Tab Hanuman vinamrata se saamne aaye, aur bole — maata, mujhe Ram ne bheja hai. Woh bhi aapke viyog mein tadap rahe hain. Yeh sunkar Sita ko dheeraj mila.",
+      "say": "तब हनुमान विनम्रता से सामने आए, और बोले — माता, मुझे राम ने भेजा है। वह भी आपके वियोग में तड़प रहे हैं। यह सुनकर सीता को धीरज मिला।",
+      "caps": "vinamra *Hanuman | Ram ne *bheja | mila *dheeraj"
+    },
+    {
+      "text": "Hanuman ne kaha — main aapko abhi apne kandhe par le chaloon. Par Sita ne mana kar diya — nahi, mere Ram khud aakar mujhe le jaayenge. Aur nishaani ke taur par, usne apni chudamani utaar kar de di.",
+      "say": "हनुमान ने कहा — मैं आपको अभी अपने कंधे पर ले चलूँ। पर सीता ने मना कर दिया — नहीं, मेरे राम खुद आकर मुझे ले जाएँगे। और निशानी के तौर पर, उसने अपनी चूड़ामणि उतार कर दे दी।",
+      "caps": "kandhe par *chaloon | Sita ne *mana | di *chudamani",
+      "gap": 0.2
+    }
+  ]
+}

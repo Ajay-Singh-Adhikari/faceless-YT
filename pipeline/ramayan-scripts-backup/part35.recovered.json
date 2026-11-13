@@ -1,0 +1,40 @@
+{
+  "title": "Ramayan Part 35",
+  "voice": "hm_omega",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "tension",
+  "sources": [
+    "Valmiki Ramayana / Ramcharitmanas — Ramayan (sequential segment)"
+  ],
+  "lines": [
+    {
+      "text": "Tabhi unki nazar padi ek sundar baag par — Ashok Vatika. Ek ped par chadhkar unhone neeche dekha, to ek shimshapa ped ke neeche, rakshasiyon se ghiri, ek dubli-patli stri baithi thi.",
+      "say": "तभी उनकी नज़र पड़ी एक सुंदर बाग़ पर — अशोक वाटिका। एक पेड़ पर चढ़कर उन्होंने नीचे देखा, तो एक शिंशपा पेड़ के नीचे, राक्षसियों से घिरी, एक दुबली-पतली स्त्री बैठी थी।",
+      "caps": "Ashok *Vatika | ped par *chadhe | dubli *stri"
+    },
+    {
+      "text": "Peela pada chehra, aankhon mein aansoo, badan par bas ek hi vastra. Woh baar-baar Ram ka naam le rahi thi. Hanuman ka mann bol utha — yahi hain maata Sita.",
+      "say": "पीला पड़ा चेहरा, आँखों में आँसू, बदन पर बस एक ही वस्त्र। वह बार-बार राम का नाम ले रही थी। हनुमान का मन बोल उठा — यही हैं माता सीता।",
+      "caps": "peela *chehra | Ram ka *naam | maata *Sita"
+    },
+    {
+      "text": "Tabhi ghamand mein choor Ravan wahaan aaya, aur Sita ko dhamkane laga — mujhe apna lo, warna anjaam bahut bura hoga.",
+      "say": "तभी घमंड में चूर रावण वहाँ आया, और सीता को धमकाने लगा — मुझे अपना लो, वरना अंजाम बहुत बुरा होगा।",
+      "caps": "ghamandi *Ravan | Sita ko *dhamki | anjaam *bura"
+    },
+    {
+      "text": "Par Sita ki himmat zara bhi nahi dagmagayi. Beech mein ek tinka rakh kar woh boli — mera Ram zaroor aayega, aur tere is ghamand ko mitaa dega.",
+      "say": "पर सीता की हिम्मत ज़रा भी नहीं डगमगाई। बीच में एक तिनका रख कर वह बोली — मेरा राम ज़रूर आएगा, और तेरे इस घमंड को मिटा देगा।",
+      "caps": "atoot *himmat | ek *tinka | Ram *aayega"
+    },
+    {
+      "text": "Ravan gusse mein, use do maheene ka samay dekar chala gaya. Upar ped par baitha Hanuman sochne laga — maata ko bina daraaye, main un tak apni baat kaise pahunchaaun?",
+      "say": "रावण गुस्से में, उसे दो महीने का समय देकर चला गया। ऊपर पेड़ पर बैठा हनुमान सोचने लगा — माता को बिना डराए, मैं उन तक अपनी बात कैसे पहुँचाऊँ?",
+      "caps": "do *maheene | ped par *Hanuman | kaise *pahunchaaun",
+      "gap": 0.2
+    }
+  ]
+}

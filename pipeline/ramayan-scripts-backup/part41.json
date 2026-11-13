@@ -1,0 +1,50 @@
+{
+  "title": "Ramayan Part 41",
+  "voice": "hm_omega",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "tension",
+  "sources": [
+    "Valmiki Ramayana / Ramcharitmanas — Ramayan (sequential segment)"
+  ],
+  "lines": [
+    {
+      "text": "Par Ram muskuraaye aur bole — jo ek baar meri sharan mein aa jaaye, use main kabhi nahi tyaagta, chahe woh koi bhi ho.",
+      "say": "पर राम मुस्कुराए और बोले — जो एक बार मेरी शरण में आ जाए, उसे मैं कभी नहीं त्यागता, चाहे वह कोई भी हो।",
+      "caps": "Ram *muskuraaye | ek baar *sharan | kabhi na *tyaaga"
+    },
+    {
+      "text": "Ram ne use gale lagaya aur Lanka ka raja hone ka vachan de diya. Par ab sawaal yeh tha — is apaar sagar ko paar kaise kiya jaaye?",
+      "say": "राम ने उसे गले लगाया और लंका का राजा होने का वचन दे दिया। पर अब सवाल यह था — इस अपार सागर को पार कैसे किया जाए?",
+      "caps": "gale *lagaya | Lanka ka *raja | sagar *paar"
+    },
+    {
+      "text": "Paar karne ke liye Ram ne teen din tak sagar dev se prarthna ki, par sagar shaant na hua.",
+      "say": "पार करने के लिए राम ने तीन दिन तक सागर देव से प्रार्थना की, पर सागर शांत ना हुआ।",
+      "caps": "teen *din | sagar se *prarthna | shaant *nahi"
+    },
+    {
+      "text": "Jab Ram ne krodh mein apna dhanush uthaya, tabhi sagar dev prakat hue aur unhe ek upaay bataya.",
+      "say": "जब राम ने क्रोध में अपना धनुष उठाया, तभी सागर देव प्रकट हुए और उन्हें एक उपाय बताया।",
+      "caps": "krodh mein *dhanush | sagar *prakat | ek *upaay"
+    },
+    {
+      "text": "Vanar sena mein Nal aur Neel the — do bhai, jinhe vardaan tha ki unke haath se phenka patthar paani par tairta rahega.",
+      "say": "वानर सेना में नल और नील थे — दो भाई, जिन्हें वरदान था कि उनके हाथ से फेंका पत्थर पानी पर तैरता रहेगा।",
+      "caps": "Nal aur *Neel | ek *vardaan | patthar *taire"
+    },
+    {
+      "text": "Lakhon vanar bade-bade pahaad aur chattaanein le aaye, aur har patthar par likha gaya — Ram.",
+      "say": "लाखों वानर बड़े-बड़े पहाड़ और चट्टानें ले आए, और हर पत्थर पर लिखा गया — राम।",
+      "caps": "lakhon *vanar | bade *pahaad | likha *Ram"
+    },
+    {
+      "text": "Hairaani ki baat yeh thi — Ram ka naam likhte hi bhaari se bhaari patthar paani par tairne lage.",
+      "say": "हैरानी की बात यह थी — राम का नाम लिखते ही भारी से भारी पत्थर पानी पर तैरने लगे।",
+      "caps": "Ram ka *naam | bhaari *patthar | paani par *taire",
+      "gap": 0.2
+    }
+  ]
+}

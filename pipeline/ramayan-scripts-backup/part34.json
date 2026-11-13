@@ -1,0 +1,35 @@
+{
+  "title": "Ramayan Part 34",
+  "voice": "hm_omega",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "tension",
+  "sources": [
+    "Valmiki Ramayana / Ramcharitmanas — Ramayan (sequential segment)"
+  ],
+  "lines": [
+    {
+      "text": "Par khatra abhi tala nahi tha. Samundar mein chhupi rakshasi Simhika ne unki parchhai pakad kar neeche kheench liya. Lekin Hanuman chhote roop mein uske bheetar ghuse, aur use paraast karke zor se upar udd gaye.",
+      "say": "पर ख़तरा अभी टला नहीं था। समुंदर में छुपी राक्षसी सिंहिका ने उनकी परछाई पकड़ कर नीचे खींच लिया। लेकिन हनुमान छोटे रूप में उसके भीतर घुसे, और उसे परास्त करके ज़ोर से ऊपर उड़ गए।",
+      "caps": "parchhai *pakdi | bheetar *ghuse | paraast *kiya"
+    },
+    {
+      "text": "Teenon pareekshaayein paar karke, Hanuman ne Lanka ka sunehra kinara dekh liya. Ab unhe is sone ki nagri mein chhup kar Sita ko dhoondhna tha — par Lanka toh rakshason se bhari padi thi.",
+      "say": "तीनों परीक्षाएँ पार करके, हनुमान ने लंका का सुनहरा किनारा देख लिया। अब उन्हें इस सोने की नगरी में छुप कर सीता को ढूँढना था — पर लंका तो राक्षसों से भरी पड़ी थी।",
+      "caps": "teen *pareeksha | sone ki *Lanka | Sita ko *dhoondhna"
+    },
+    {
+      "text": "Raat ke andhere mein, Hanuman ne apna roop ek billi jitna chhota kar liya, aur chupke se Lanka ki deewaar phaand gaye. Sone se chamakti nagri ne unki aankhein chaundhiya dein, par unka dhyaan sirf ek hi cheez par tha — Sita.",
+      "say": "रात के अंधेरे में, हनुमान ने अपना रूप एक बिल्ली जितना छोटा कर लिया, और चुपके से लंका की दीवार फाँद गए। सोने से चमकती नगरी ने उनकी आँखें चौंधिया दीं, पर उनका ध्यान सिर्फ़ एक ही चीज़ पर था — सीता।",
+      "caps": "billi jitna *chhota | sone ki *Lanka | dhyaan sirf *Sita"
+    },
+    {
+      "text": "Ek ke baad ek, unhone har mahal chhaan maara. Ravan ka bhavan, udne waala Pushpak viman, sab dekh liya, par Sita kahin nahi mili. Pal bhar ko Hanuman ka hausla tootne laga.",
+      "say": "एक के बाद एक, उन्होंने हर महल छान मारा। रावण का भवन, उड़ने वाला पुष्पक विमान, सब देख लिया, पर सीता कहीं नहीं मिली। पल भर को हनुमान का हौसला टूटने लगा।",
+      "caps": "har *mahal | Pushpak *viman | toota *hausla",
+      "gap": 0.2
+    }
+  ]
+}
