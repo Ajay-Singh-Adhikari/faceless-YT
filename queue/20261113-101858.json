@@ -18,7 +18,8 @@
     ],
     "video": "video.mp4",
     "cover": "cover.jpg",
-    "thumb_offset": 1300,
-    "video_url": "https://res.cloudinary.com/dttqq2y7y/video/upload/v1794545337/gthx9xejqsoz33wr5duv.mp4"
+    "thumb_offset": 2000,
+    "video_url": "https://res.cloudinary.com/dttqq2y7y/video/upload/v1794545337/gthx9xejqsoz33wr5duv.mp4",
+    "cover_url": "https://res.cloudinary.com/dttqq2y7y/image/upload/v1794545708/n8gturfo9jludqxauegy.jpg"
   }
 }
