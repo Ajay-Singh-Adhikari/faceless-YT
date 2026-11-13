@@ -1,0 +1,45 @@
+{
+  "title": "Ramayan Part 47",
+  "voice": "hm_omega",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "tension",
+  "sources": [
+    "Valmiki Ramayana / Ramcharitmanas — Ramayan (sequential segment)"
+  ],
+  "lines": [
+    {
+      "text": "Tabhi agnidev swayam prakat hue aur Sita ko ek kharonch bhi aaye bina bahar le aaye. Unki pavitrata sooraj ki tarah chamak uthi.",
+      "say": "तभी अग्निदेव स्वयं प्रकट हुए और सीता को एक खरोंच भी आए बिना बाहर ले आए। उनकी पवित्रता सूरज की तरह चमक उठी।",
+      "caps": "agnidev *prakat | bina *kharonch | pavitrata *chamki"
+    },
+    {
+      "text": "Ab har sandeh mit chuka tha, aur Ram-Sita phir se ek ho gaye. Chaudah varsh ka vanvaas bhi khatm ho chuka tha — ab bas ghar lautna baaki tha.",
+      "say": "अब हर संदेह मिट चुका था, और राम-सीता फिर से एक हो गए। चौदह वर्ष का वनवास भी ख़त्म हो चुका था — अब बस घर लौटना बाक़ी था।",
+      "caps": "sandeh *mita | phir se *ek | ghar *lautna"
+    },
+    {
+      "text": "Chaudah saal poore ho chuke the. Ram, Sita, Lakshman aur saare vanar us divya Pushpak Viman par baith kar Ayodhya ki or chal pade.",
+      "say": "चौदह साल पूरे हो चुके थे। राम, सीता, लक्ष्मण और सारे वानर उस दिव्य पुष्पक विमान पर बैठ कर अयोध्या की ओर चल पड़े।",
+      "caps": "chaudah *saal | Pushpak *Viman | Ayodhya ki *or"
+    },
+    {
+      "text": "Aasmaan se Ram ne Sita ko woh har jagah dikhaayi jahan unhone sangharsh kiya tha — woh gehra samundar, woh pul, aur woh Kishkindha.",
+      "say": "आसमान से राम ने सीता को वह हर जगह दिखाई जहाँ उन्होंने संघर्ष किया था — वह गहरा समुंदर, वह पुल, और वह किष्किंधा।",
+      "caps": "aasmaan *se | har *jagah | woh *pul"
+    },
+    {
+      "text": "Udhar Ayodhya mein Bharat ek-ek din gin rahe the. Ram ki charan-paduka ko singhaasan par rakh kar woh unke lautne ka intezaar kar rahe the.",
+      "say": "उधर अयोध्या में भरत एक-एक दिन गिन रहे थे। राम की चरण-पादुका को सिंहासन पर रख कर वह उनके लौटने का इंतज़ार कर रहे थे।",
+      "caps": "Bharat *gin | charan *paduka | lautne ka *intezaar"
+    },
+    {
+      "text": "Jaise hi Ram nagri mein pahunche, puri Ayodhya deepkon se jagmaga uthi. Ghar-ghar diye jale — aur yahi bani sabse pehli Diwali.",
+      "say": "जैसे ही राम नगरी में पहुँचे, पूरी अयोध्या दीपकों से जगमगा उठी। घर-घर दिये जले — और यही बनी सबसे पहली दिवाली।",
+      "caps": "Ayodhya *jagmagi | ghar-ghar *diye | pehli *Diwali",
+      "gap": 0.2
+    }
+  ]
+}

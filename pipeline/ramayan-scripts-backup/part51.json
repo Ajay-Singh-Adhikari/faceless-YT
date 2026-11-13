@@ -1,0 +1,45 @@
+{
+  "title": "Ramayan Part 51",
+  "voice": "hm_omega",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "tension",
+  "sources": [
+    "Valmiki Ramayana / Ramcharitmanas — Ramayan (sequential segment)"
+  ],
+  "lines": [
+    {
+      "text": "Maharishi Valmiki ne rote hue Sita ko dekha aur ek pita ki tarah use apne ashram mein sharan di. Unhone kaha — beti, ab tum yahan surakshit ho.",
+      "say": "महर्षि वाल्मीकि ने रोते हुए सीता को देखा और एक पिता की तरह उसे अपने आश्रम में शरण दी। उन्होंने कहा — बेटी, अब तुम यहाँ सुरक्षित हो।",
+      "caps": "Maharishi *Valmiki | pita ki *tarah | ashram mein *sharan"
+    },
+    {
+      "text": "Ashram ki shaant aur pavitra godd mein Sita ko ek naya sahaara mil gaya. Rishi-patniyon ne use apne parivaar ki tarah apnaya.",
+      "say": "आश्रम की शांत और पवित्र गोद में सीता को एक नया सहारा मिल गया। ऋषि-पत्नियों ने उसे अपने परिवार की तरह अपनाया।",
+      "caps": "shaant *ashram | naya *sahaara | parivaar sa *apnaya"
+    },
+    {
+      "text": "Kuch samay baad Sita ne do pyaare judwa bete janm diye. Ashram mein khushi chha gayi, aur unka naam rakha gaya — Luv aur Kush.",
+      "say": "कुछ समय बाद सीता ने दो प्यारे जुड़वाँ बेटे जन्म दिए। आश्रम में खुशी छा गई, और उनका नाम रखा गया — लव और कुश।",
+      "caps": "do *bete | janm *diye | Luv aur *Kush"
+    },
+    {
+      "text": "Dono balak dheere-dheere bade hue — bahadur, tejasvi aur bilkul apne pita Ram jaise. Unki aankhon mein ek raajsi chamak thi.",
+      "say": "दोनों बालक धीरे-धीरे बड़े हुए — बहादुर, तेजस्वी और बिलकुल अपने पिता राम जैसे। उनकी आँखों में एक राजसी चमक थी।",
+      "caps": "dono *balak | pita *jaise | raajsi *chamak"
+    },
+    {
+      "text": "Valmiki ne unhe shastra chalaana, veda padhna aur har vidya sikhai. Dekhte hi dekhte Luv aur Kush do veer yoddha ban gaye.",
+      "say": "वाल्मीकि ने उन्हें शस्त्र चलाना, वेद पढ़ना और हर विद्या सिखाई। देखते ही देखते लव और कुश दो वीर योद्धा बन गए।",
+      "caps": "shastra *chalaana | har *vidya | veer *yoddha"
+    },
+    {
+      "text": "Aur phir Valmiki ne unhe ek anmol kahani sunayi — poori Ramayan. Luv-Kush ko pata bhi nahi tha ki yeh kahani khud unke pita ki hai.",
+      "say": "और फिर वाल्मीकि ने उन्हें एक अनमोल कहानी सुनाई — पूरी रामायण। लव-कुश को पता भी नहीं था कि यह कहानी ख़ुद उनके पिता की है।",
+      "caps": "anmol *kahani | poori *Ramayan | unke *pita",
+      "gap": 0.2
+    }
+  ]
+}

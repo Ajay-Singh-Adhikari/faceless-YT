@@ -1,0 +1,27 @@
+{
+  "title": "Mahabharat Part 1 — Ganga, Shantanu aur Bhishma ki Pratigya",
+  "voice": "hf_beta",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "tension",
+  "sources": [
+    "Mahabharata, Adi Parva (Sambhava Parva), Ganguli translation — the eight Vasus cursed by Vasishtha, born to Ganga; she immerses seven and Shantanu stops the eighth; the boy Devavrata is returned trained (SriPedia / ibiblio.org Adi Parva).",
+    "Mahabharata, Adi Parva — Shantanu's love for Satyavati; the fisher-chief's condition that her son inherit; Devavrata renounces the throne and vows lifelong celibacy, and the devas name him Bhishma ('he of the terrible vow'); boon of icchha-mrityu.",
+    "Wikipedia: Shantanu, Bhishma — corroborating lineage and the Bhishma Pratigya."
+  ],
+  "lines": [
+    { "text": "Mahabharat ki kahani Pandavon se nahi, balki ek nadi aur ek raja ke prem se shuru hoti hai.", "say": "महाभारत की कहानी पांडवों से नहीं, बल्कि एक नदी और एक राजा के प्रेम से शुरू होती है।", "caps": "Pandavon se *nahi | ek *nadi | ek *raja" },
+    { "text": "Hastinapur ke raja Shantanu ko Ganga nadi ke kinare ek atyant sundar stree dikhi, aur ve dekhte hi apna dil haar baithe.", "say": "हस्तिनापुर के राजा शांतनु को गंगा नदी के किनारे एक अत्यंत सुंदर स्त्री दिखी, और वे देखते ही अपना दिल हार बैठे।", "caps": "raja *Shantanu | Ganga ke *kinare | dil *haar" },
+    { "text": "Vivaah se pehle usne ek shart rakhi — chaahe kuch bhi ho, raja na use rokenge, na hi koi sawaal poochhenge.", "say": "विवाह से पहले उसने एक शर्त रखी — चाहे कुछ भी हो, राजा ना उसे रोकेंगे, ना ही कोई सवाल पूछेंगे।", "caps": "ek *shart | na *rokenge | koi *sawaal" },
+    { "text": "Shaadi ke baad woh apne har navjaat ko Ganga ki dhaara mein samarpit kar deti, aur vachan mein bandhe Shantanu kuch keh na paaye.", "say": "शादी के बाद वह अपने हर नवजात को गंगा की धारा में समर्पित कर देती, और वचन में बँधे शांतनु कुछ कह ना पाए।", "caps": "har *navjaat | Ganga ko *samarpit | keh na *paaye" },
+    { "text": "Jab aathvaan bachcha hua, tab Shantanu khud ko rok na paaye, aur unhone Ganga ko pehli baar toka.", "say": "जब आठवाँ बच्चा हुआ, तब शांतनु खुद को रोक ना पाए, और उन्होंने गंगा को पहली बार टोका।", "caps": "*aathvaan bachcha | khud ko *rok | pehli baar *toka" },
+    { "text": "Tab Ganga ne apna rahasya khola — woh swayam devi Ganga thi, aur ve saat shishu shaapit Vasu devta the, jinhe usne mukti dilaayi.", "say": "तब गंगा ने अपना रहस्य खोला — वह स्वयं देवी गंगा थीं, और वे सात शिशु शापित वसु देवता थे, जिन्हें उसने मुक्ति दिलाई।", "caps": "apna *rahasya | shaapit *Vasu | *mukti dilaayi" },
+    { "text": "Yeh aathvaan putr jeevit rahega, aur main ise divya shiksha dekar tumhein laut aaungi — itna kehkar Ganga use lekar antardhyaan ho gayi.", "say": "यह आठवाँ पुत्र जीवित रहेगा, और मैं इसे दिव्य शिक्षा देकर तुम्हें लौटा आऊँगी — इतना कहकर गंगा उसे लेकर अंतर्ध्यान हो गई।", "caps": "aathvaan *putr | *divya shiksha | *antardhyaan" },
+    { "text": "Barson baad Ganga us baalak ko laut aayi — ek veer rajkumar, astra shastra mein nipun, jiska naam tha Devavrata.", "say": "बरसों बाद गंगा उस बालक को लौटा आई — एक वीर राजकुमार, अस्त्र शस्त्र में निपुण, जिसका नाम था देवव्रत।", "caps": "barson *baad | *astra shastra | naam *Devavrata" },
+    { "text": "Kuch samay baad Shantanu ko Satyavati se prem hua, par uske pita ne shart rakhi ki raajgaddi Satyavati ke putr ko hi milegi.", "say": "कुछ समय बाद शांतनु को सत्यवती से प्रेम हुआ, पर उसके पिता ने शर्त रखी कि राजगद्दी सत्यवती के पुत्र को ही मिलेगी।", "caps": "*Satyavati se prem | pita ki *shart | *raajgaddi" },
+    { "text": "Pita ki khushi ke liye Devavrata ne raajgaddi tyaag di, aur aajeevan brahmacharya ki bheeshan pratigya li — isi pratigya ke kaaran ve kehlaaye Bhishma.", "say": "पिता की खुशी के लिए देवव्रत ने राजगद्दी त्याग दी, और आजीवन ब्रह्मचर्य की भीषण प्रतिज्ञा ली — इसी प्रतिज्ञा के कारण वे कहलाए भीष्म।", "caps": "raajgaddi *tyaag | bheeshan *pratigya | kehlaaye *Bhishma" },
+    { "text": "Yahi ek pratigya aage chalkar poore Kuru vansh ka bhagya likhegi — aur isi se janm legi Mahabharat. Kahani jaari rahegi, Part 2 mein.", "say": "यही एक प्रतिज्ञा आगे चलकर पूरे कुरु वंश का भाग्य लिखेगी — और इसी से जन्म लेगी महाभारत। कहानी जारी रहेगी, पार्ट टू में।", "caps": "yahi *pratigya | Kuru vansh ka *bhagya | *Part 2", "gap": 0.2 }
+  ]
+}
