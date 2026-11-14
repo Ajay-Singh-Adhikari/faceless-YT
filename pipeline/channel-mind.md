@@ -2,7 +2,17 @@
 
 > The daily build reads this EVERY run and must obey it. This is the single source of truth for
 > rules and lessons. Depth and the rest of the knowledge base: `../brain/00-INDEX.md`.
-> Last updated: 2026-11-09.
+> Last updated: 2026-11-14.
+
+## 0. LOCKED PRODUCTION STYLE (2026-11-14)
+- **Both `/post` and `/long-post` output the Hyperframes-illustrated style** (the "coffee-origin" quality bar):
+  DreamShaper-8 scene plates (no-clear-face sidestep) → voice → the **Hyperframes** compositor
+  (Ken-Burns motion + Apple-clean glass-pill Hinglish captions + motion-graphic overlays) → native 4K.
+  Toolkit: `pipeline/hyperframes-style/` (`gen_plates.py`, `build_video.py`, `mix.py`, `PLAN-GUIDE.md`).
+  Reference build: `builds/coffee-origin/` (`plan.json`). Deep Dive 3D / DepthFlow kept only as fallbacks.
+- **Every `script.json` carries an `emotion`** (happy/sad/mysterious/epic/calm/tense). `pipeline/pick_music.py`
+  picks a matching track from the YouTube Audio Library (`pipeline/music/<mood>/`, see its README), ducked
+  under the voice by `mix.py`; empty mood folder → procedural-bed fallback so builds never break.
 
 ## 1. HARD RULES (non-negotiable)
 1. **Hinglish, always** — narration AND captions. Indian Hinglish speaking style. See `voice.md`, `script.md`.
