@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-05",
+  "generated_at": "2026-12-05T17:29:00",
+  "orchestrator_phase": 0,
+  "mode": "dry-run",
+  "publish_enabled": false,
+  "registry_version": "0.1.0",
+  "hard_daily_post_ceiling": 3,
+  "summary": {
+    "planned": 5,
+    "skipped": 4,
+    "blocked": 1
+  },
+  "skills": [
+    {
+      "id": "post-planning",
+      "stage": 1,
+      "order": 10,
+      "env": "cloud",
+      "responsibility": "Decide what to publish today, how many (within the hard ceiling), and when.",
+      "implemented": true,
+      "enabled": true,
+      "status": "planned",
+      "reason": "would run (dry-run: not executed in Phase 0)"
+    },
+    {
+      "id": "analytics",
+      "stage": 1,
+      "order": 20,
+      "env": "cloud",
+      "responsibility": "Pull per-video views, watch-time, retention, CTR, subs, engagement from YouTube.",
+      "implemented": false,
+      "enabled": false,
+      "status": "skipped",
+      "reason": "owner: authorize yt-analytics.readonly OAuth scope (brain/18 \u00a77)"
+    },
+    {
+      "id": "content-strategy",
+      "stage": 1,
+      "order": 30,
+      "env": "cloud",
+      "responsibility": "Recommend the next content (lane, topic, hook, packaging) from history + analytics + competitor intel.",
+      "implemented": true,
+      "enabled": true,
+      "status": "blocked",
+      "reason": "dependencies not enabled: analytics"
+    },
+    {
+      "id": "performance-logging",
+      "stage": 1,
+      "order": 90,
+      "env": "cloud",
+      "responsibility": "Write a structured daily run-record of every action, decision, and result.",
+      "implemented": true,
+      "enabled": true,
+      "status": "planned",
+      "reason": "would run (dry-run: not executed in Phase 0)"
+    },
+    {
+      "id": "short-form",
+      "stage": 2,
+      "order": 40,
+      "env": "local-gpu",
+      "responsibility": "Build one Short (faceless science / what-if), staged + QA'd.",
+      "implemented": true,
+      "enabled": true,
+      "status": "planned",
+      "reason": "would run (dry-run: not executed in Phase 0)"
+    },
+    {
+      "id": "anim-form",
+      "stage": 2,
+      "order": 45,
+      "env": "local-gpu",
+      "responsibility": "Build one Apple-clean 2D animated motion-graphic Short (HyperFrames).",
+      "implemented": true,
+      "enabled": true,
+      "status": "planned",
+      "reason": "would run (dry-run: not executed in Phase 0)"
+    },
+    {
+      "id": "long-form",
+      "stage": 2,
+      "order": 50,
+      "env": "local-gpu",
+      "responsibility": "Build one 8-10 min, 9:16, native-4K, YouTube-only story video, staged + QA'd.",
+      "implemented": true,
+      "enabled": true,
+      "status": "planned",
+      "reason": "would run (dry-run: not executed in Phase 0)"
+    },
+    {
+      "id": "publisher",
+      "stage": 3,
+      "order": 60,
+      "env": "cloud",
+      "responsibility": "Upload/schedule a staged build, rate-capped, idempotent, QA-gated, cover attached.",
+      "implemented": true,
+      "enabled": false,
+      "status": "skipped",
+      "reason": "safety: publish_enabled=false until Stage-3 safeguards built + verified + owner arms"
+    },
+    {
+      "id": "learning-optimizer",
+      "stage": 4,
+      "order": 95,
+      "env": "cloud",
+      "responsibility": "Weekly: did past recommendations beat baseline (enough samples)? Write tuning deltas to brain/.",
+      "implemented": false,
+      "enabled": false,
+      "status": "skipped",
+      "reason": "depends on analytics (owner OAuth scope)"
+    },
+    {
+      "id": "weekly-reporter",
+      "stage": 4,
+      "order": 99,
+      "env": "cloud",
+      "responsibility": "Comprehensive weekly report: totals, deltas, best/worst, what worked, next-week plan.",
+      "implemented": false,
+      "enabled": false,
+      "status": "skipped",
+      "reason": "disabled in registry"
+    }
+  ]
+}
