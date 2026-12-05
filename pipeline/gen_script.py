@@ -63,19 +63,25 @@ def _post(url, body, timeout=120):
         raise RuntimeError(f"HTTP {e.code}: {e.read().decode('utf-8','replace')[:400]}")
 
 
+NON_TEXT = ("image", "tts", "audio", "embedding", "live", "vision", "aqa", "learnlm")
+
+
 def model_candidates(key):
-    """Prove the key works AND return callable flash models in preference order."""
+    """Prove the key works AND return callable TEXT flash models, best first."""
     data = _get(f"{API}/models?key={key}")
     usable = [m["name"].split("/")[-1] for m in data.get("models", [])
-              if "generateContent" in m.get("supportedGenerationMethods", [])]
+              if "generateContent" in m.get("supportedGenerationMethods", [])
+              and not any(b in m["name"].lower() for b in NON_TEXT)]
     if not usable:
-        raise RuntimeError("key works but no model supports generateContent")
-    pref = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-flash-latest",
-            "gemini-2.5-flash-lite", "gemini-2.0-flash-001", "gemini-2.0-flash-lite"]
+        raise RuntimeError("key works but no text model supports generateContent")
+    # alias that tracks the current stable flash (answered in testing) first,
+    # then the current-gen lites Google recommends, then older, then the rest.
+    pref = ["gemini-flash-latest", "gemini-flash-lite-latest",
+            "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.1-flash",
+            "gemini-2.5-flash-lite", "gemini-2.0-flash", "gemini-2.0-flash-001"]
     ordered = [p for p in pref if p in usable]
-    # then any other flash (prefer non-lite, non-preview), then the rest
     rest = [m for m in usable if m not in ordered]
-    rest.sort(key=lambda m: ("flash" not in m, "lite" in m, "preview" in m or "exp" in m, m))
+    rest.sort(key=lambda m: ("flash" not in m, "preview" in m or "exp" in m, m))
     return ordered + rest, usable
 
 
@@ -128,9 +134,11 @@ The "emotion" is the dominant mood of the story (drives the background music).""
 
 
 def generate(key, model, prompt):
+    # 8192 leaves ample room for a ~1.5KB JSON even after a thinking model
+    # spends part of its output budget on hidden reasoning.
     body = {"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"responseMimeType": "application/json",
-                                 "temperature": 1.05, "maxOutputTokens": 2048}}
+                                 "temperature": 1.05, "maxOutputTokens": 8192}}
     resp = _post(f"{API}/models/{model}:generateContent?key={key}", body)
     cands = resp.get("candidates") or []
     if not cands:
