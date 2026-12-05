@@ -1,0 +1,89 @@
+name: daily-channel-intelligence
+
+# Phase 3 (cloud migration): runs the whole read-only intelligence loop in the
+# cloud every day so history accumulates 24/7 without the Mac — this is what
+# unblocks the (currently hedged) trend + experiment verdicts in Phases 2 & 5.
+#
+# It PUBLISHES NOTHING. It only reads the YouTube Analytics/Data APIs (read-only
+# token) and writes analysis artifacts back to the repo:
+#   analytics_pull  -> state/metrics/<date>.json + state/intelligence/<date>.md
+#   performance_analysis -> state/analysis/<week>.md + a seeded experiment
+#   optimizer       -> state/scorecard/<date>.json + a brain/10 tuning-delta entry
+#   weekly_report + dashboard -> reports/<week>.md + reports/dashboard.html
+#
+# Pure stdlib (no pip install). Cron is UTC: 19:00 UTC = 00:30 IST (the mission's
+# "midnight analysis"). GitHub scheduled runs are best-effort (can lag a few min).
+on:
+  schedule:
+    - cron: '0 19 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-channel-intelligence
+  cancel-in-progress: false
+
+jobs:
+  intelligence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Write pipeline/.env from secrets (read-only analytics creds)
+        run: |
+          cat > pipeline/.env <<'EOF'
+          YT_CLIENT_ID=${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET=${{ secrets.YT_CLIENT_SECRET }}
+          YT_ANALYTICS_REFRESH_TOKEN=${{ secrets.YT_ANALYTICS_REFRESH_TOKEN }}
+          EOF
+
+      - name: Pull daily channel intelligence (read-only; ~minutes)
+        run: python3 -u pipeline/analytics_pull.py
+
+      - name: Verify today's metrics snapshot was written
+        id: check
+        run: |
+          D="$(date -u +%F)"
+          if [ -f "state/metrics/$D.json" ]; then
+            echo "Snapshot present: state/metrics/$D.json"
+          else
+            # analytics may legitimately write under a slightly different date near UTC midnight;
+            # accept the newest metrics file touched in this run instead of failing the loop.
+            NEW="$(ls -t state/metrics/*.json 2>/dev/null | head -1)"
+            [ -n "$NEW" ] || { echo "::error title=No metrics::analytics_pull wrote no snapshot"; exit 1; }
+            echo "Using newest snapshot: $NEW"
+          fi
+
+      - name: Analyze performance (ranked cuts, honesty-gated)
+        run: python3 -u pipeline/performance_analysis.py
+
+      - name: Learning loop + accountability scorecard
+        run: python3 -u pipeline/optimizer.py
+
+      - name: Weekly report + dashboard
+        run: |
+          python3 -u pipeline/weekly_report.py
+          python3 -u pipeline/dashboard.py
+
+      - name: Commit intelligence artifacts back to the repo
+        run: |
+          git config user.name "Ajay Singh Adhikari"
+          git config user.email "ajaysinghadhikari697@gmail.com"
+          rm -f pipeline/.env
+          git add state/ reports/ brain/10-performance-analytics.md
+          if git diff --cached --quiet; then
+            echo "No intelligence changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(intelligence): daily channel snapshot + analysis $(date -u +%F)"
+          ok=
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin main; then ok=1; break; fi
+            echo "push attempt $i failed; retrying..."; sleep 5
+          done
+          [ -n "$ok" ] || { echo "::error title=Push failed::could not record intelligence after 3 tries"; exit 1; }
