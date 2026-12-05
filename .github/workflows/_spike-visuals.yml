@@ -49,9 +49,11 @@ jobs:
           out = "plates"
           os.makedirs(out, exist_ok=True)
 
+          # Anonymous/free tier only: NO model=flux and NO nologo (both are paid
+          # gates -> HTTP 402). The default model is free; a logo watermark is
+          # acceptable for a quality-judgement spike.
           def fetch(prompt, seed):
-              q = urllib.parse.urlencode(
-                  {"width": W, "height": H, "seed": seed, "nologo": "true", "model": "flux"})
+              q = urllib.parse.urlencode({"width": W, "height": H, "seed": seed})
               url = ("https://image.pollinations.ai/prompt/"
                      + urllib.parse.quote(prompt) + "?" + q)
               req = urllib.request.Request(url, headers={"User-Agent": "plate-spike/1.0"})
@@ -60,6 +62,8 @@ jobs:
 
           ok = 0
           for i, p in enumerate(PROMPTS, 1):
+              if i > 1:
+                  time.sleep(20)   # respect the free anonymous rate limit
               data = None
               for attempt in (1, 2, 3):
                   try:
@@ -67,7 +71,7 @@ jobs:
                       break
                   except Exception as e:
                       print(f"plate {i} attempt {attempt} failed: {e}", flush=True)
-                      time.sleep(8)
+                      time.sleep(20)
               assert data, f"plate {i}: no bytes after 3 tries"
               kb = len(data) / 1024
               img = Image.open(io.BytesIO(data))   # raises if not a real image
