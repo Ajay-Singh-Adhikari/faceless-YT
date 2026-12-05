@@ -1,15 +1,16 @@
 {
   "date": "2026-12-05",
-  "generated_at": "2026-12-05T17:29:00",
+  "generated_at": "2026-12-05T17:38:56",
   "orchestrator_phase": 0,
-  "mode": "dry-run",
+  "mode": "run-safe",
   "publish_enabled": false,
   "registry_version": "0.1.0",
   "hard_daily_post_ceiling": 3,
   "summary": {
-    "planned": 5,
+    "ran": 2,
     "skipped": 4,
-    "blocked": 1
+    "blocked": 1,
+    "planned": 3
   },
   "skills": [
     {
@@ -20,8 +21,10 @@
       "responsibility": "Decide what to publish today, how many (within the hard ceiling), and when.",
       "implemented": true,
       "enabled": true,
-      "status": "planned",
-      "reason": "would run (dry-run: not executed in Phase 0)"
+      "status": "ran",
+      "reason": "would run (dry-run: not executed in Phase 0)",
+      "result": "capacity 3/3 (posted 0), queue depth 46",
+      "output": "state/plan/2026-12-05.json"
     },
     {
       "id": "analytics",
@@ -53,8 +56,9 @@
       "responsibility": "Write a structured daily run-record of every action, decision, and result.",
       "implemented": true,
       "enabled": true,
-      "status": "planned",
-      "reason": "would run (dry-run: not executed in Phase 0)"
+      "status": "ran",
+      "reason": "would run (dry-run: not executed in Phase 0)",
+      "result": "run-record written"
     },
     {
       "id": "short-form",

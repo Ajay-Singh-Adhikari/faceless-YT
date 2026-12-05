@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-05",
+  "generated_at": "2026-12-05T17:38:56",
+  "hard_daily_ceiling": 3,
+  "posted_today": 0,
+  "capacity_remaining": 3,
+  "queue_depth": 46,
+  "selected_candidates": [
+    "20261111-185439.json",
+    "20261111-191401.json",
+    "20261112-090134-p38.json"
+  ],
+  "policy": "backbone = 1 interesting long-form/day + Shorts feeders; never exceed ceiling",
+  "note": "read-only plan; publishing stays disabled until Stage-3 arm"
+}

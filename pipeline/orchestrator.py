@@ -26,7 +26,10 @@ import json
 import os
 import sys
 
-REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PIPELINE_DIR = os.path.dirname(os.path.abspath(__file__))
+if PIPELINE_DIR not in sys.path:  # so sibling modules import even under `python3 -I`
+    sys.path.insert(0, PIPELINE_DIR)
+REPO = os.path.dirname(PIPELINE_DIR)
 REGISTRY_PATH = os.path.join(REPO, "pipeline", "skills.registry.json")
 RUNS_DIR = os.path.join(REPO, "state", "runs")
 
@@ -114,6 +117,38 @@ def plan_run(reg, date):
     return records
 
 
+def execute_safe(records, date):
+    """Run ONLY the dependency-free Stage-1 skills (cloud, non-publishing). Mutates
+    each record's status in place. Production (local-gpu) and the publisher are never
+    touched here — they stay 'planned'. This is the only code path that runs anything,
+    and it cannot publish."""
+    import stage1
+    for r in records:
+        if r["status"] != "planned":
+            continue
+        # performance-logging == the run-record we are writing right now
+        if r["id"] == "performance-logging":
+            r["status"] = "ran"
+            r["result"] = "run-record written"
+            continue
+        fn = stage1.SAFE_EXEC.get(r["id"])
+        # hard guard: only cloud Stage-1 skills in the allowlist may execute
+        if fn is None or r["env"] != "cloud" or r["stage"] != 1:
+            continue
+        try:
+            status, out, detail = fn(date)
+            r["status"] = "ran" if status == "ok" else "failed"
+            r["result"] = detail
+            r["output"] = out
+        except Exception as e:  # never let one skill crash the whole run
+            r["status"] = "failed"
+            r["result"] = f"{type(e).__name__}: {e}"
+
+
+def record_mode(records):
+    return "run-safe" if any(r.get("status") == "ran" for r in records) else "dry-run"
+
+
 def build_run_record(reg, date, records):
     counts = {}
     for r in records:
@@ -122,7 +157,7 @@ def build_run_record(reg, date, records):
         "date": date,
         "generated_at": dt.datetime.now().isoformat(timespec="seconds"),
         "orchestrator_phase": 0,
-        "mode": "dry-run",
+        "mode": record_mode(records),
         "publish_enabled": PUBLISH_ENABLED,
         "registry_version": reg.get("meta", {}).get("version"),
         "hard_daily_post_ceiling": reg.get("meta", {}).get("safety", {}).get("hard_daily_post_ceiling"),
@@ -151,10 +186,11 @@ def print_summary(record, registry_problems):
     else:
         print("  registry: valid")
     print("\n  execution order:")
-    icon = {"planned": "▶", "blocked": "⏸", "skipped": "·"}
+    icon = {"planned": "▶", "blocked": "⏸", "skipped": "·", "ran": "✓", "failed": "✗"}
     for r in record["skills"]:
+        tail = r.get("result", r["reason"])
         print(f"    {icon.get(r['status'],'?')} [{r['status']:<7}] "
-              f"S{r['stage']} {r['id']:<20} ({r['env']:<9}) — {r['reason']}")
+              f"S{r['stage']} {r['id']:<20} ({r['env']:<9}) — {tail}")
     s = record["summary"]
     print(f"\n  summary: {s}")
     print("  note: Phase 0 executes/publishes nothing. 'planned' = would run once "
@@ -165,6 +201,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="addy_creates autonomous orchestrator (Phase 0, dry-run)")
     ap.add_argument("--date", default=dt.date.today().isoformat(), help="YYYY-MM-DD (default: today)")
     ap.add_argument("--json", action="store_true", help="print the run-record JSON to stdout")
+    ap.add_argument("--run-safe", action="store_true", dest="run_safe",
+                    help="execute ONLY the dependency-free Stage-1 skills (cloud, non-publishing)")
     ap.add_argument("--execute", action="store_true", help="(refused in Phase 0 by design)")
     args = ap.parse_args(argv)
 
@@ -178,6 +216,8 @@ def main(argv=None):
     reg = load_registry()
     problems = validate(reg)
     records = plan_run(reg, args.date)
+    if args.run_safe:
+        execute_safe(records, args.date)
     record = build_run_record(reg, args.date, records)
     path = write_run_record(record)
 
