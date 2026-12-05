@@ -1,0 +1,15 @@
+{
+  "experiment_id": "2026-W49-length-31-60s-vs-61-180s",
+  "hypothesis": "31-60s videos out-perform 61-180s on views/day",
+  "variable": "length",
+  "variant": "31-60s",
+  "control": "61-180s",
+  "metric": "views_per_day",
+  "started_on": "2026-12-05",
+  "min_samples": 10,
+  "samples_variant": 73,
+  "samples_control": 16,
+  "status": "gathering",
+  "confidence": "low",
+  "notes": "seeded cross-sectionally; confirm prospectively by publishing matched pairs."
+}

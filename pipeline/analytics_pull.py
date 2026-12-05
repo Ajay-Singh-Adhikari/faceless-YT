@@ -94,7 +94,7 @@ def iso_duration_to_s(iso):
 
 def enumerate_recent_uploads(access, uploads_playlist, cutoff_date):
     """Walk the uploads playlist newest-first; stop once older than cutoff."""
-    vids, page = [], None
+    vids, page, seen = [], None, set()
     while True:
         q = {"part": "contentDetails,snippet", "playlistId": uploads_playlist,
              "maxResults": 50}
@@ -112,6 +112,9 @@ def enumerate_recent_uploads(access, uploads_playlist, cutoff_date):
             if pub_date and pub_date < cutoff_date:
                 stop = True
                 continue
+            if vid in seen:          # dedupe: the playlist walk can repeat a video id
+                continue
+            seen.add(vid)
             vids.append({"video_id": vid, "published_at": pub,
                          "title": it["snippet"].get("title", "")})
         page = data.get("nextPageToken")
