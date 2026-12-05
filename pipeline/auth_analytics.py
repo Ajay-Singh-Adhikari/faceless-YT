@@ -88,8 +88,9 @@ def main():
     server = http.server.HTTPServer(("127.0.0.1", port), Handler)
     threading.Thread(target=server.handle_request, daemon=True).start()
 
-    print("\nOpening your browser to authorize YouTube ANALYTICS (read-only) access.")
-    print("If it doesn't open, paste this URL manually:\n")
+    print("\nOpening your browser to authorize READ-ONLY YouTube Analytics access.")
+    print("Expect an 'unverified app' screen -> Advanced -> Go to <app> (it's your own app).")
+    print("If the browser doesn't open, paste this URL manually:\n")
     print(auth + "\n")
     webbrowser.open(auth)
 
