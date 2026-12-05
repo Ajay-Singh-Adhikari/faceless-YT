@@ -44,8 +44,11 @@ EMOTIONS = {"happy", "sad", "mysterious", "epic", "calm", "tense"}
 
 def _get(url, timeout=60):
     req = urllib.request.Request(url, headers={"User-Agent": "addy-script/1.0"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read())
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"HTTP {e.code}: {e.read().decode('utf-8','replace')[:400]}")
 
 
 def _post(url, body, timeout=120):
@@ -53,24 +56,27 @@ def _post(url, body, timeout=120):
     req = urllib.request.Request(
         url, data=data, headers={"Content-Type": "application/json",
                                  "User-Agent": "addy-script/1.0"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read())
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"HTTP {e.code}: {e.read().decode('utf-8','replace')[:400]}")
 
 
-def pick_model(key):
-    """Prove the key works AND discover the best available flash model."""
+def model_candidates(key):
+    """Prove the key works AND return callable flash models in preference order."""
     data = _get(f"{API}/models?key={key}")
     usable = [m["name"].split("/")[-1] for m in data.get("models", [])
               if "generateContent" in m.get("supportedGenerationMethods", [])]
     if not usable:
         raise RuntimeError("key works but no model supports generateContent")
     pref = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-flash-latest",
-            "gemini-2.5-flash-lite", "gemini-2.0-flash-001"]
-    for p in pref:
-        if p in usable:
-            return p, usable
-    flash = [m for m in usable if "flash" in m and "lite" not in m] or usable
-    return flash[0], usable
+            "gemini-2.5-flash-lite", "gemini-2.0-flash-001", "gemini-2.0-flash-lite"]
+    ordered = [p for p in pref if p in usable]
+    # then any other flash (prefer non-lite, non-preview), then the rest
+    rest = [m for m in usable if m not in ordered]
+    rest.sort(key=lambda m: ("flash" not in m, "lite" in m, "preview" in m or "exp" in m, m))
+    return ordered + rest, usable
 
 
 def recent_topics(n=80):
@@ -172,22 +178,30 @@ def main():
         return 2
 
     voice = args.voice or random.choice(["hf_beta", "hm_omega"])
-    model, usable = pick_model(key)
-    print(f"gemini: key OK, {len(usable)} models; using {model}; voice {voice}", flush=True)
+    candidates, usable = model_candidates(key)
+    print(f"gemini: key OK, {len(usable)} models; trying {candidates[:5]}; voice {voice}", flush=True)
 
     prompt = build_prompt(voice, recent_topics(), args.topic)
-    obj = None
-    for attempt in (1, 2, 3):
-        try:
-            obj = generate(key, model, prompt)
-            emotion = validate(obj)
+    obj = emotion = model = None
+    # find a model that actually answers, then get a valid script from it
+    for cand in candidates[:6]:
+        for attempt in (1, 2, 3):
+            try:
+                cand_obj = generate(key, cand, prompt)
+                emotion = validate(cand_obj)
+                obj, model = cand_obj, cand
+                break
+            except (ValueError, json.JSONDecodeError) as e:
+                print(f"{cand} attempt {attempt}: invalid script ({e}) — retrying", flush=True)
+            except RuntimeError as e:
+                print(f"{cand}: {e} — next model", flush=True)
+                break  # endpoint/model problem: move on
+        if obj is not None:
             break
-        except (ValueError, json.JSONDecodeError) as e:
-            print(f"attempt {attempt}: invalid script ({e}) — retrying", flush=True)
-            obj = None
     if obj is None:
-        print("ERROR: Gemini did not return a valid script after 3 tries", file=sys.stderr)
+        print("ERROR: no Gemini model returned a valid script", file=sys.stderr)
         return 1
+    print(f"gemini: generated with {model}", flush=True)
 
     script = {"voice": voice, "speed": 1.0, "lead": 0.3, "outro": 0.8, "gap": 0.2,
               "emotion": emotion, "music": "bed",
