@@ -1,0 +1,96 @@
+name: build-short
+
+# END-TO-END cloud build (manual, $0, no Mac). Produces ONE complete 4K short from
+# nothing but a topic: Gemini script -> Kokoro voice -> plan -> Pollinations plates
+# -> HyperFrames compose -> procedural mix -> native-4K render -> cover. It PUBLISHES
+# NOTHING: the finished short is uploaded as an artifact for the owner to review.
+# Nothing here uploads to YouTube/IG/FB — that stays gated behind publish_enabled.
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Optional exact topic (blank = pick a fresh one)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-short
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PROJ: ${{ github.workspace }}/build-proj
+      FACELESS_HOME: ${{ github.workspace }}/.faceless-home
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: System deps (ffmpeg, espeak-ng, headless-browser libs)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng libespeak-ng1 \
+            libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 \
+            libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 \
+            libpango-1.0-0 libcairo2 libatspi2.0-0
+
+      - name: Python deps (CPU only, no torch/GPU)
+        run: pip install --quiet numpy scipy kokoro-onnx soundfile pillow
+
+      - name: 1/7 Script (Gemini, free)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          mkdir -p "$PROJ"
+          python3 -u pipeline/gen_script.py --out "$PROJ/script.json" ${{ github.event.inputs.topic && format('--topic "{0}"', github.event.inputs.topic) || '' }}
+
+      - name: 2/7 Voice (Kokoro Hinglish, CPU)
+        run: python3 -u pipeline/voice_cloud.py "$PROJ"
+
+      - name: 3/7 Plan (sync shots + captions to the voice)
+        run: python3 -u pipeline/build_plan.py "$PROJ"
+
+      - name: 4/7 Plates (Pollinations free tier -> 4K, de-watermarked)
+        run: python3 -u pipeline/gen_plates_cloud.py "$PROJ/plan.json" "$PROJ/video/assets/plates"
+
+      - name: 5/7 Compose (HyperFrames index.html + cues)
+        run: python3 -u pipeline/hyperframes-style/build_video.py "$PROJ"
+
+      - name: 6/7 Mix (procedural soundtrack under the voice)
+        run: |
+          python3 -u pipeline/hyperframes-style/mix.py "$PROJ"
+          cp "$PROJ/data/mix.wav" "$PROJ/video/assets/mix.wav"
+
+      - name: 7/7 Render native 4K + cover
+        working-directory: ${{ env.PROJ }}/video
+        run: |
+          npx --yes hyperframes@0.9.43 render -o renders/final.mp4
+          WIDTH="$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of csv=p=0 renders/final.mp4)"
+          DUR="$(ffprobe -v error -show_entries format=duration -of csv=p=0 renders/final.mp4)"
+          echo "rendered width=$WIDTH dur=$DUR"
+          [ "$WIDTH" = "2160" ] || { echo "::error title=Not 4K::width=$WIDTH (want 2160)"; exit 1; }
+          CT="$(python3 -c "print(max(1.0, float('$DUR')*0.4))")"
+          ffmpeg -y -ss "$CT" -i renders/final.mp4 -frames:v 1 -vf scale=1080:1920 -q:v 2 renders/cover.jpg
+
+      - name: Collect the finished short
+        run: |
+          mkdir -p out
+          cp "$PROJ/video/renders/final.mp4" out/
+          cp "$PROJ/video/renders/cover.jpg" out/
+          cp "$PROJ/script.json" "$PROJ/plan.json" out/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: short-build
+          path: out/
+          if-no-files-found: error

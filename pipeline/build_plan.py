@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""build_plan.py — turn a voiced script into a HyperFrames plan.json ($0, cloud).
+
+Reads <project>/script.json (lines with caps + visual) and <project>/data/lines.json
+(exact per-line voice times) and writes <project>/plan.json in the build_video.py
+contract: one plate per line, contiguous Ken-Burns shots synced to the voice,
+glass-pill captions timed to each spoken line, a hook headline on frame 1, and an
+end-card CTA. Deterministic — no fabrication, timings come straight from the voice.
+
+  python3 -u pipeline/build_plan.py <project_dir>
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+FPS, W, H = 24, 2160, 3840
+KB = ["push_in_slow", "pan_right", "zoom_out", "push_in", "pan_left",
+      "pan_up", "push_in_fast", "pan_down"]
+
+
+def parse_caps(caps):
+    """'girne ka *jhatka' -> (text='girne ka jhatka', highlight='jhatka')."""
+    toks = caps.split()
+    hl = ""
+    for tk in toks:
+        if "*" in tk:
+            hl = tk.replace("*", "")
+            break
+    return caps.replace("*", "").strip(), hl
+
+
+def main():
+    if len(sys.argv) != 2:
+        print("usage: build_plan.py <project_dir>", file=sys.stderr)
+        return 2
+    P = Path(sys.argv[1])
+    S = json.loads((P / "script.json").read_text())
+    L = json.loads((P / "data" / "lines.json").read_text())
+    slines = S["lines"]
+    tlines = L["lines"]
+    total = round(float(L["duration"]), 3)
+    n = len(slines)
+    if n != len(tlines):
+        print(f"ERROR: {n} script lines vs {len(tlines)} voiced lines", file=sys.stderr)
+        return 1
+
+    plates, shots, captions = {}, [], []
+    for i in range(n):
+        name = f"p{i:02d}"
+        plates[name] = {"prompt": slines[i]["visual"], "seed": 1001 + i}
+        start = 0.0 if i == 0 else round(float(tlines[i]["start"]), 3)
+        end = total if i == n - 1 else round(float(tlines[i + 1]["start"]), 3)
+        shots.append([f"c{i:02d}", start, end, name, KB[i % len(KB)]])
+        text, hl = parse_caps(slines[i]["caps"])
+        captions.append([round(float(tlines[i]["start"]), 3),
+                         round(float(tlines[i]["end"]), 3), text, hl])
+
+    # hook headline on frame 1 (from line 0's accent caption)
+    htext, hhl = parse_caps(slines[0]["caps"])
+    if hhl:
+        htext = htext.replace(hhl, f"<hl>{hhl}</hl>", 1)
+    hook_dur = round(min(2.6, max(1.4, float(tlines[0]["end"]))), 3)
+    overlays = [
+        {"type": "headline", "id": "hook", "start": 0.25, "dur": hook_dur, "text": htext},
+        {"type": "endcard", "id": "end", "start": round(max(0.0, total - 2.2), 3),
+         "dur": 2.2, "q": "Aur bhi? Follow karo", "mark": "▶"},
+    ]
+
+    plan = {"total": total, "fps": FPS, "w": W, "h": H,
+            "plates": plates, "shots": shots, "captions": captions, "overlays": overlays}
+    (P / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1))
+    print(f"PLAN_OK {n} plates/shots, {len(captions)} captions, total {total}s -> {P/'plan.json'}",
+          flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -106,11 +106,16 @@ surprising science / body / nature facts. Write ONE complete short script.
 {topic_line}
 
 HARD RULES (breaking any = rejected):
-- Hinglish, spoken casual Delhi style. For EACH line give three fields:
+- Hinglish, spoken casual Delhi style. For EACH line give FOUR fields:
   - "text": the line in Roman Hinglish (what it sounds like), e.g. "Neend mein dimaag safai karta hai."
   - "say": the SAME line in correct Devanagari for the TTS, e.g. "नींद में दिमाग सफाई करता है।"
   - "caps": 1 to 3 Roman words pulled from that line for the on-screen caption, with EXACTLY ONE
     word wrapped in a leading star as the accent, e.g. "dimaag *safai".
+  - "visual": a vivid cinematic ILLUSTRATION prompt in ENGLISH for a 9:16 vertical image that fits
+    this line. ABSOLUTELY NO visible human faces — use silhouettes, backlit figures, hands, objects,
+    macro details, or environments. Moody, atmospheric, deep-blue and rose-neon palette, highly
+    detailed digital painting. e.g. "backlit silhouette of a sleeping figure, swirling blue dream
+    energy above the head, dark room, rose-neon rim light, cinematic, no face".
 - Line 1 is the HOOK: a punchy STATEMENT (never a question), no "aaj", no "dosto", under ~12 words,
   promising something surprising.
 - 9 to 12 lines total. Each line one short spoken sentence (~2-4s). Build curiosity, pay it off,
@@ -127,7 +132,7 @@ Return ONLY a JSON object, no markdown, in EXACTLY this shape:
   "topic": "<short english label of the topic>",
   "emotion": "<one of: happy, sad, mysterious, epic, calm, tense>",
   "lines": [
-    {{"text": "...", "say": "...", "caps": "... *..."}}
+    {{"text": "...", "say": "...", "caps": "... *...", "visual": "..."}}
   ]
 }}
 The "emotion" is the dominant mood of the story (drives the background music)."""
@@ -159,7 +164,7 @@ def validate(obj):
     if emo not in EMOTIONS:
         raise ValueError(f"bad emotion {emo!r}")
     for i, ln in enumerate(lines, 1):
-        for fld in ("text", "say", "caps"):
+        for fld in ("text", "say", "caps", "visual"):
             if not ln.get(fld, "").strip():
                 raise ValueError(f"line {i}: empty {fld}")
         if not DEVANAGARI.search(ln["say"]):
@@ -214,7 +219,8 @@ def main():
     script = {"voice": voice, "speed": 1.0, "lead": 0.3, "outro": 0.8, "gap": 0.2,
               "emotion": emotion, "music": "bed",
               "lines": [{"text": ln["text"].strip(), "say": ln["say"].strip(),
-                         "caps": ln["caps"].strip()} for ln in obj["lines"]]}
+                         "caps": ln["caps"].strip(), "visual": ln["visual"].strip()}
+                        for ln in obj["lines"]]}
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(script, f, ensure_ascii=False, indent=2)
 
