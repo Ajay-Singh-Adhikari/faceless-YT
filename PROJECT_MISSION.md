@@ -561,3 +561,27 @@ Automatically generate a weekly report containing:
 
 - **Model to emulate:** Factory.ai "Software Factory" — https://factory.com/product/software-factory — an autonomous agent ("droid") platform that owns the end-to-end delivery lifecycle. The owner wants "something like this" applied to the YouTube content lifecycle: an agent *content factory* that researches, produces, publishes, measures, and self-improves without manual triggering.
 - **Capture note:** the mission prompt above was saved verbatim as instructed. The owner's source message was truncated mid–Phase 8 (the Weekly report list ends at "Total Shorts"); the remainder will be appended here when provided.
+
+---
+
+## ⛔ Owner budget decision (2026-12-05 — final, overrides the generation/infra mandates above)
+
+**$0. Free tools only. No paid accounts, no paid APIs, no signups that require payment — ever.**
+
+Owner's words: *"i am not gonna pay anything we have to use free tools please."*
+
+This reverses "Owner will PAY" and the paid cloud-generation mandate (Runway/Veo/Kling/
+ElevenLabs/etc.). What stands:
+
+- **Generation stays LOCAL + free** on the M4 Mac: Kokoro voice, DreamShaper / HyperFrames
+  visuals, local render. (The locked `/post`, `/anim-post`, `/long-post` pipelines already are $0.)
+- **The cloud layer is free**: the brain (analytics, performance analysis, learning loop,
+  reporting, dashboard) + scheduling + publishing run 24/7 on **GitHub Actions**, with
+  **git-as-database** (the `state/` tree) — no Neon, Inngest, Cloudflare R2, or any paid host.
+- **Honest limit (no guessing):** truly Mac-free 24/7 *generation* is **not** achievable at $0 —
+  there is no free unlimited cloud GPU. The realistic $0 autonomous model is **"cloud brain +
+  cloud publishing from a video backlog the Mac tops up."** The Mac is not needed 24/7, only
+  periodically to replenish the backlog; everything downstream of a built video is free + cloud.
+
+Any future "move generation to the cloud" idea must find a genuinely free ($0, no-card) path or be
+declined — do not re-propose paid services.
