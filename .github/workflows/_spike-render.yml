@@ -22,11 +22,21 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Environment facts (CPU, ffmpeg, chromium)
+      - name: Install ffmpeg + headless-browser libs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg \
+            libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 \
+            libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 \
+            libpango-1.0-0 libcairo2 libatspi2.0-0 2>/dev/null || \
+          sudo apt-get install -y -qq ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 \
+            libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
+            libxrandr2 libgbm1 libasound2 libpango-1.0-0 libcairo2 libatspi2.0-0
+
+      - name: Environment facts (CPU, ffmpeg)
         run: |
           echo "nproc=$(nproc)"; free -h || true
           ffmpeg -version | head -1 || echo "ffmpeg MISSING"
-          which google-chrome chromium chromium-browser 2>/dev/null || echo "no system chrome on PATH (hyperframes may fetch its own)"
           node --version
 
       - name: Attempt the 4K render (timed)
