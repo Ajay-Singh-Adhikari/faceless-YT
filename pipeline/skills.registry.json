@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "updated": "2026-12-05",
     "purpose": "Machine-readable registry of every skill/engine the orchestrator can discover and sequence. The orchestrator reads THIS file to discover skills, order them, and know each one's contract. Adding a skill here (not editing orchestrator code) is how the system grows. See brain/18 (architecture) + docs/architecture/skill-registry.md.",
     "safety": {
@@ -170,43 +170,62 @@
       "enabled": true
     },
     {
+      "id": "performance-analysis",
+      "responsibility": "Analyze accumulated per-video metrics: which format / length / publish-day / publish-time performs, each cut with sample count + confidence (no winner below n=10).",
+      "inputs": ["state/metrics/*"],
+      "outputs": ["state/analysis/<YYYY-Www>.md", "state/experiments/<id>.json (seeded)"],
+      "dependencies": ["analytics"],
+      "env": "cloud",
+      "trigger": "weekly + on-demand",
+      "frequency": "1/week",
+      "timeout_s": 120,
+      "retries": 1,
+      "success_criteria": "ranked cuts written with n + confidence; no 'winner' claimed below min_samples",
+      "failure_handling": "if no metrics, write 'no-data' and exit; never fabricate a cut",
+      "entry": {"kind": "python", "cmd": "pipeline/performance_analysis.py"},
+      "stage": 4,
+      "order": 92,
+      "implemented": true,
+      "enabled": true
+    },
+    {
       "id": "learning-optimizer",
-      "responsibility": "Weekly: did past recommendations beat baseline (enough samples)? Write tuning deltas to brain/.",
-      "inputs": ["state/runs/*", "state/metrics/*"],
-      "outputs": ["tuning deltas -> brain/", "state/experiments/*"],
-      "dependencies": ["analytics", "performance-logging"],
+      "responsibility": "Weekly learning loop + agent accountability: score prediction accuracy, experiment success, execution reliability, evidence quality, repeated failures; write honest tuning deltas to brain/.",
+      "inputs": ["state/runs/*", "state/metrics/*", "state/experiments/*", "state/recommendations/*"],
+      "outputs": ["state/scorecard/<date>.json", "tuning deltas -> brain/10", "state/experiments/* (status advanced only when honest)"],
+      "dependencies": ["analytics", "performance-analysis", "performance-logging"],
       "env": "cloud",
       "trigger": "weekly",
       "frequency": "1/week",
       "timeout_s": 600,
       "retries": 1,
-      "success_criteria": "verdict written per active experiment with sample-count honesty",
+      "success_criteria": "scorecard written; each score is a real value or null-with-reason; no experiment resolved without enough post-seed observations",
       "failure_handling": "mark 'still gathering'; never fabricate a win",
-      "entry": {"kind": "python", "cmd": "pipeline/optimizer.py (NOT YET BUILT)"},
+      "entry": {"kind": "python", "cmd": "pipeline/optimizer.py"},
       "stage": 4,
       "order": 95,
-      "implemented": false,
-      "enabled": false,
-      "blocked_by": "not yet implemented (Phase 5); needs >=1-2 weeks of accumulated metrics history"
+      "implemented": true,
+      "enabled": true,
+      "note": "runs safely at any history depth — reports 'insufficient history' and marks experiments 'gathering' instead of fabricating; full prediction/experiment verdicts require >=2 weeks of post-seed daily snapshots"
     },
     {
       "id": "weekly-reporter",
-      "responsibility": "Comprehensive weekly report: totals, deltas, best/worst, what worked, next-week plan.",
-      "inputs": ["week of state/metrics/*", "state/runs/*"],
-      "outputs": ["reports/<YYYY-Www>.md", "email to owner"],
-      "dependencies": ["performance-logging"],
+      "responsibility": "Comprehensive weekly report + accountability dashboard: totals, deltas, best/worst, what worked, scorecard, experiments, next-week plan.",
+      "inputs": ["week of state/metrics/*", "state/runs/*", "state/scorecard/*", "state/analysis/*"],
+      "outputs": ["reports/<YYYY-Www>.md", "reports/dashboard.html", "email to owner (once SMTP is wired)"],
+      "dependencies": ["performance-logging", "learning-optimizer"],
       "env": "cloud",
       "trigger": "weekly (Sunday)",
       "frequency": "1/week",
       "timeout_s": 300,
       "retries": 1,
-      "success_criteria": "report committed (+ emailed once SMTP is wired)",
+      "success_criteria": "report + dashboard written; no fabricated numbers (gaps stated as gaps)",
       "failure_handling": "commit the file even if email fails",
-      "entry": {"kind": "python", "cmd": "pipeline/weekly_report.py (NOT YET BUILT)"},
+      "entry": {"kind": "python", "cmd": "pipeline/weekly_report.py + pipeline/dashboard.py"},
       "stage": 4,
       "order": 99,
-      "implemented": false,
-      "enabled": false
+      "implemented": true,
+      "enabled": true
     }
   ]
 }

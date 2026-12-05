@@ -1,14 +1,14 @@
 {
   "date": "2026-12-05",
-  "generated_at": "2026-12-05T18:34:30",
+  "generated_at": "2026-12-05T20:02:45",
   "orchestrator_phase": 0,
   "mode": "dry-run",
   "publish_enabled": false,
-  "registry_version": "0.1.0",
+  "registry_version": "0.2.0",
   "hard_daily_post_ceiling": 3,
   "summary": {
-    "planned": 7,
-    "skipped": 3
+    "planned": 10,
+    "skipped": 1
   },
   "skills": [
     {
@@ -100,26 +100,37 @@
       "reason": "safety: publish_enabled=false until Stage-3 safeguards built + verified + owner arms"
     },
     {
+      "id": "performance-analysis",
+      "stage": 4,
+      "order": 92,
+      "env": "cloud",
+      "responsibility": "Analyze accumulated per-video metrics: which format / length / publish-day / publish-time performs, each cut with sample count + confidence (no winner below n=10).",
+      "implemented": true,
+      "enabled": true,
+      "status": "planned",
+      "reason": "would run (dry-run: not executed in Phase 0)"
+    },
+    {
       "id": "learning-optimizer",
       "stage": 4,
       "order": 95,
       "env": "cloud",
-      "responsibility": "Weekly: did past recommendations beat baseline (enough samples)? Write tuning deltas to brain/.",
-      "implemented": false,
-      "enabled": false,
-      "status": "skipped",
-      "reason": "depends on analytics (owner OAuth scope)"
+      "responsibility": "Weekly learning loop + agent accountability: score prediction accuracy, experiment success, execution reliability, evidence quality, repeated failures; write honest tuning deltas to brain/.",
+      "implemented": true,
+      "enabled": true,
+      "status": "planned",
+      "reason": "would run (dry-run: not executed in Phase 0)"
     },
     {
       "id": "weekly-reporter",
       "stage": 4,
       "order": 99,
       "env": "cloud",
-      "responsibility": "Comprehensive weekly report: totals, deltas, best/worst, what worked, next-week plan.",
-      "implemented": false,
-      "enabled": false,
-      "status": "skipped",
-      "reason": "disabled in registry"
+      "responsibility": "Comprehensive weekly report + accountability dashboard: totals, deltas, best/worst, what worked, scorecard, experiments, next-week plan.",
+      "implemented": true,
+      "enabled": true,
+      "status": "planned",
+      "reason": "would run (dry-run: not executed in Phase 0)"
     }
   ]
 }

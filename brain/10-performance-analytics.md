@@ -21,3 +21,12 @@ Do not judge by views alone.
 | # | Hypothesis | Change tested | Metric to watch | Status | Result (evidence) |
 |---|---|---|---|---|---|
 | E1 | Hinglish narration lifts India retention vs English | hf_beta Hinglish (video #1 baseline) | 7-day retention | pending first publish | — |
+
+### Learning loop — 2026-W49 (2026-12-05)
+- History: 1 snapshot(s) over 0w, 93 videos. Trends-ready: False; experiment-verdict-ready: False.
+- Scores — execution_reliability=None · prediction_accuracy=None · experiment_success=None · evidence_quality=0.75 · composite=0.75.
+- Tuning deltas:
+  - lean length -> '31-60s' (n=73, 1.1 views/day, medium confidence) — directional, confirm prospectively.
+  - lean publish-day -> 'Tue' (n=12, 1.92 views/day, low confidence) — directional, confirm prospectively.
+  - lean publish-time -> 'afternoon 12-17' (n=46, 1.02 views/day, medium confidence) — directional, confirm prospectively.
+- Note: Composite and most scores are intentionally sparse: the system has 1 metrics snapshot(s) over 0 week(s). Trends need >= 2 snapshots; experiment verdicts need >= 2 weeks of post-seed observations. Nothing here is fabricated to fill a gap.
