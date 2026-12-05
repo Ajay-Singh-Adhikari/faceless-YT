@@ -1,0 +1,19 @@
+{
+ "duration": 4.364,
+ "voice": "hf_beta",
+ "speed": 1.0,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Ye ek chhota test hai.",
+   "start": 0.3,
+   "end": 1.744
+  },
+  {
+   "i": 1,
+   "text": "Doosri line yahan hai.",
+   "start": 1.944,
+   "end": 3.364
+  }
+ ]
+}

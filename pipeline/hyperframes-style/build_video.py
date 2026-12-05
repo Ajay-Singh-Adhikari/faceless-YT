@@ -77,9 +77,10 @@ def overlay(o):
              f'<div class="countinner"><div class="countnum" id="{i}-num">0</div>'
              f'<div class="countsub">{sub}</div></div></div>')
         pfx = o.get("prefix", "")
-        js = [f'  var {i}o={{v:0}};',
+        cv = "".join(ch if (ch.isalnum() or ch == "_") else "_" for ch in i) + "o"  # valid JS identifier (ids may contain '-')
+        js = [f'  var {cv}={{v:0}};',
               f'  tl.fromTo("#{i} .countinner",{{opacity:0,scale:0.9}},{{opacity:1,scale:1,duration:0.4,ease:"back.out(1.6)"}},{s});',
-              f'  tl.to({i}o,{{v:{int(o["to"])},duration:1.5,ease:"power2.out",onUpdate:function(){{document.getElementById("{i}-num").textContent="{pfx}"+Math.round({i}o.v).toLocaleString("en-US");}}}},{s});',
+              f'  tl.to({cv},{{v:{int(o["to"])},duration:1.5,ease:"power2.out",onUpdate:function(){{document.getElementById("{i}-num").textContent="{pfx}"+Math.round({cv}.v).toLocaleString("en-US");}}}},{s});',
               f'  tl.to("#{i} .countinner",{{opacity:0,duration:0.25,ease:"power2.in"}},{round(e-0.25,3)});']
         return h, js
     if t == "glow":

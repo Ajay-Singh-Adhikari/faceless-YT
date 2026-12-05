@@ -1,0 +1,15 @@
+{
+ "duration": 4.364,
+ "cues": [
+  {
+   "t": 0.5,
+   "type": "pop",
+   "gain": 0.8
+  },
+  {
+   "t": 1.94,
+   "type": "whoosh",
+   "gain": 0.8
+  }
+ ]
+}

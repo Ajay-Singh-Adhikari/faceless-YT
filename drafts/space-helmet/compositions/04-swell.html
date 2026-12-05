@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #f4f7ff; }
+    .clip { position: absolute; }
+    #sw-top { left: 0; top: 300px; width: 1080px; text-align: center;
+              font-weight: 800; font-size: 44px; letter-spacing: 0.14em; color: #9aa3c4; }
+    #sw-fig { left: 50%; top: 760px; width: 360px; height: 440px; margin-left: -180px; }
+    #cal-chip { left: 50%; top: 560px; margin-left: -160px; width: 320px; text-align: center;
+                font-weight: 900; font-size: 48px; color: #06070d; background: #5ee7ff;
+                border-radius: 18px; padding: 8px 0 14px; }
+    #sw-lab { left: 0; top: 1150px; width: 1080px; text-align: center;
+              font-weight: 900; font-size: 78px; letter-spacing: -0.01em; }
+    #sw-lab .a { color: #5ee7ff; }
+    #sw-truth { left: 0; top: 1270px; width: 1080px; text-align: center;
+                font-weight: 900; font-size: 92px; letter-spacing: -0.01em; }
+    #sw-truth .no { color: #5ee7ff; }
+  </style>
+
+  <div id="root" data-composition-id="swell" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div class="clip" id="sw-top" data-start="0" data-duration="4.45">VACUUM MEIN BODY</div>
+    <div class="clip" id="cal-chip" data-start="1.4" data-duration="3.05">~2× volume</div>
+
+    <div class="clip" id="sw-fig" data-start="0" data-duration="4.45">
+      <svg width="360" height="440" viewBox="0 0 360 440" fill="none">
+        <defs><linearGradient id="suit2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#c7cde0"/></linearGradient></defs>
+        <rect x="96" y="180" width="168" height="200" rx="74" fill="url(#suit2)" stroke="#aeb6d2" stroke-width="6"/>
+        <rect x="60" y="210" width="74" height="150" rx="37" fill="url(#suit2)" stroke="#aeb6d2" stroke-width="6"/>
+        <rect x="226" y="210" width="74" height="150" rx="37" fill="url(#suit2)" stroke="#aeb6d2" stroke-width="6"/>
+        <circle cx="180" cy="110" r="86" fill="#ffffff" stroke="#aeb6d2" stroke-width="7"/>
+        <circle cx="180" cy="110" r="62" fill="#0e1430"/>
+        <path d="M146 86 q24 -26 70 -12" stroke="#5ee7ff" stroke-width="6" stroke-linecap="round" opacity="0.8" fill="none"/>
+      </svg>
+    </div>
+
+    <svg class="clip" id="cal" data-start="1.4" data-duration="3.05" style="left:50%;top:620px;width:620px;height:360px;margin-left:-310px"
+         viewBox="0 0 620 360" fill="none">
+      <line x1="70" y1="40" x2="70" y2="320" stroke="#5ee7ff" stroke-width="5"/>
+      <line x1="550" y1="40" x2="550" y2="320" stroke="#5ee7ff" stroke-width="5"/>
+      <line id="cal-h" x1="70" y1="180" x2="550" y2="180" stroke="#5ee7ff" stroke-width="4" stroke-dasharray="10 10" opacity="0.7"/>
+    </svg>
+
+    <div class="clip" id="sw-lab" data-start="1.9" data-duration="2.55">skin itni <span class="a">STRONG</span></div>
+    <div class="clip" id="sw-truth" data-start="3.4" data-duration="1.05">tum phatte <span class="no">NAHI</span></div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#sw-top", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0);
+      tl.fromTo("#sw-fig", { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" }, 0.1);
+      tl.to("#sw-fig svg", { scale: 1.26, transformOrigin: "50% 50%", duration: 1.6, ease: "power1.inOut" }, 0.5);
+
+      tl.fromTo("#cal", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 1.4);
+      tl.fromTo("#cal-h", { scaleX: 0, transformOrigin: "70px 180px" }, { scaleX: 1, duration: 0.3, ease: "power3.out" }, 1.5);
+      tl.fromTo("#cal-chip", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.2)" }, 1.5);
+
+      tl.fromTo("#sw-lab", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.32, ease: "power4.out" }, 1.9);
+      tl.fromTo("#sw-truth", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 3.4);
+
+      window.__timelines["swell"] = tl;
+    })();
+  </script>
+</template>

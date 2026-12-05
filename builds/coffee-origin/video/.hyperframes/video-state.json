@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "historyId": "b398436b-670d-4ccc-82c8-bfcd92291d32",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "index.html": {
+      "hash": "aed9a34ee9ff373d00a88f00aec3d169345c547160572b5b3d882e61a165e27b",
+      "content": "/Users/ajay/.cache/hyperframes/history/b398436b-670d-4ccc-82c8-bfcd92291d32/blobs/ae/aed9a34ee9ff373d00a88f00aec3d169345c547160572b5b3d882e61a165e27b"
+    },
+    "ruvector.db": {
+      "hash": "c9c870691b722fc232173f53d0f6a48936bd821169fd128deeae70b16e0884ae",
+      "content": "/Users/ajay/.cache/hyperframes/history/b398436b-670d-4ccc-82c8-bfcd92291d32/blobs/c9/c9c870691b722fc232173f53d0f6a48936bd821169fd128deeae70b16e0884ae"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": {
+      "revision": null,
+      "id": "79ac6734-c18f-461d-ab06-c086e7cbfa24"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "id": "79ac6734-c18f-461d-ab06-c086e7cbfa24",
+        "scope": "project",
+        "report": "/Users/ajay/Downloads/YT/builds/coffee-origin/video/.hyperframes/artifacts/checks/79ac6734-c18f-461d-ab06-c086e7cbfa24.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1794643420725,
+        "contentHash": "65c5eaa9a338503fae8270bcf79a96015f5efba62b4a682a6f06f2f7d0d047de",
+        "revision": null,
+        "inputFingerprint": "7e697230bf0faf489d6b3b1a333ac433c25e35050e5c0bf1064eba87ac21bdaf",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  }
+}

@@ -1,0 +1,50 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .layer { position: absolute; inset: -6%; will-change: transform; }
+    .star { position: absolute; border-radius: 50%; background: #ffffff; }
+    /* radial mask keeps the frame centre clearer so the subject reads */
+    #star-mask {
+      position: absolute; inset: 0;
+      -webkit-mask: radial-gradient(60% 42% at 50% 42%, transparent 0%, #000 78%);
+      mask: radial-gradient(60% 42% at 50% 42%, transparent 0%, #000 78%);
+    }
+    .glow { position: absolute; left: 50%; top: 36%; width: 1200px; height: 1200px;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(94,231,255,0.10) 0%, rgba(94,231,255,0) 60%); }
+  </style>
+  <div id="root" data-composition-id="stars" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div class="glow"></div>
+    <div id="star-mask">
+      <div class="layer" id="layer-far"></div>
+      <div class="layer" id="layer-near"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // Deterministic star placement (seeded LCG — no Math.random, fully seek-safe)
+      function mk(el, n, seed, sizeMin, sizeMax, opMin, opMax) {
+        let s = seed;
+        const rnd = () => { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; };
+        let html = "";
+        for (let i = 0; i < n; i++) {
+          const x = (rnd() * 112 - 6).toFixed(2);
+          const y = (rnd() * 112 - 6).toFixed(2);
+          const sz = (sizeMin + rnd() * (sizeMax - sizeMin)).toFixed(1);
+          const op = (opMin + rnd() * (opMax - opMin)).toFixed(2);
+          html += '<div class="star" style="left:' + x + '%;top:' + y + '%;width:' + sz + 'px;height:' + sz + 'px;opacity:' + op + '"></div>';
+        }
+        el.innerHTML = html;
+      }
+      mk(document.getElementById("layer-far"), 70, 9173, 1.5, 3, 0.18, 0.5);
+      mk(document.getElementById("layer-near"), 34, 4421, 2.5, 5, 0.4, 0.85);
+
+      const tl = gsap.timeline({ paused: true });
+      // slow continuous parallax drift across the whole 52s (two speeds)
+      tl.fromTo("#layer-far", { xPercent: 0, yPercent: 0 }, { xPercent: -2.2, yPercent: -1.4, duration: 52, ease: "none" }, 0);
+      tl.fromTo("#layer-near", { xPercent: 0, yPercent: 0 }, { xPercent: -4.4, yPercent: -2.8, duration: 52, ease: "none" }, 0);
+      tl.fromTo(".glow", { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "power2.out" }, 0);
+      window.__timelines["stars"] = tl;
+    })();
+  </script>
+</template>

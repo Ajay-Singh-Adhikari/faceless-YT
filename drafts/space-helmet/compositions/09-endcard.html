@@ -1,0 +1,29 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #f4f7ff; }
+    .clip { position: absolute; }
+    #ec-handle { left: 0; top: 820px; width: 1080px; text-align: center; }
+    #ec-handle .pill { display: inline-block; font-weight: 900; font-size: 86px; letter-spacing: -0.01em;
+                       color: #06070d; background: #5ee7ff; border-radius: 999px; padding: 20px 60px 28px; }
+    #ec-sub { left: 0; top: 990px; width: 1080px; text-align: center;
+              font-weight: 700; font-size: 44px; color: #9aa3c4; }
+    #ec-dot { position: absolute; left: 50%; top: 660px; width: 18px; height: 18px; margin-left: -9px;
+              border-radius: 50%; background: #ffb020; }
+  </style>
+
+  <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div class="clip" id="ec-dot" data-start="0" data-duration="3"></div>
+    <div class="clip" id="ec-handle" data-start="0.2" data-duration="2.8"><span class="pill">@addy_creates</span></div>
+    <div class="clip" id="ec-sub" data-start="0.6" data-duration="2.4">space facts ke liye — follow</div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ec-dot", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 0);
+      tl.fromTo("#ec-handle .pill", { scale: 0.7, opacity: 0, y: 20 }, { scale: 1, opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.8)" }, 0.2);
+      tl.fromTo("#ec-sub", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 0.6);
+      window.__timelines["endcard"] = tl;
+    })();
+  </script>
+</template>

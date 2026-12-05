@@ -2,7 +2,7 @@
 
 > The daily build reads this EVERY run and must obey it. This is the single source of truth for
 > rules and lessons. Depth and the rest of the knowledge base: `../brain/00-INDEX.md`.
-> Last updated: 2026-11-14.
+> Last updated: 2026-11-17.
 
 ## 0. LOCKED PRODUCTION STYLE (2026-11-14)
 - **Both `/post` and `/long-post` output the Hyperframes-illustrated style** (the "coffee-origin" quality bar):
@@ -26,6 +26,8 @@
 9. **Spell the `say` field correctly in Devanagari** — the voice speaks `say` literally, so a wrong spelling = a wrong word. Check every word against §2b Pronunciation Lexicon. e.g. sneeze = **छींक** (NOT चींक), mouth = **मुँह**.
 10. **Captions = natural Hinglish, matching what is spoken** — in `text`/`caps`, use the everyday Hindi word the voice actually says (muh, kaan, aankh, gala, naak, keetaanu), NOT the English noun. Keep English only for words Indians genuinely say in English (pressure, signal, nerve, brain freeze, blood vessels). Caption word ≈ spoken word.
 11. **Cinematic = MOTION, not just resolution.** Full-res + AA fixes sharpness, it does NOT make a video cinematic. Every shot must have *visible* camera movement AND subject/character action within it; never hold a near-static frame — a shot that doesn't change frame-to-frame reads as a photo. Never park a prop over the character's face. Vary shots every 1.5–3.5 s.
+
+12. **Post at most ONE video per day — never a batch, never an unattended auto-drip.** Real data (2026-11-17): at 3 posts/day every video got ~1,200 views; at 24–28/day the average collapsed to single digits and most uploads got **0 views** (channel-level throttle). Build as much as you want — finished builds go to the **backlog** (`~/yt-auto/hold/`), NOT live. The live queue (`~/yt-auto/queue/`) carries at most ONE curated video/day. No scheduled poster (local launchd OR GitHub Action) may run without explicit user sign-off. (See Mistake #15.)
 
 ## 2. MANDATORY VALIDATION (reject the video if any check fails)
 Run these before finalizing — a failure means do NOT stage for posting:
@@ -52,6 +54,7 @@ The voice speaks `say` exactly as written. These are the correct Devanagari spel
 | throat | **गला** | — | gala |
 | germs | **कीटाणु** | — | keetaanu |
 | nose | **नाक** | — | naak |
+| accident(s) | avoid **हादसे** — Kokoro hf_beta says it as "haath se" (Whisper-verified 2026-11-18); rephrase (e.g. "जहाज़ ग़ायब", "डूबे") | — | — |
 
 Rule: if unsure of a spelling, prefer a word you are certain of, or write it phonetically so Kokoro (`lang=hi`) says it right. Nasalised words (मुँह, आँख) are error-prone — verify them in the Whisper pronunciation check.
 
@@ -179,6 +182,19 @@ Full log: `../brain/11-feedback-mistakes.md`. Every mistake here is permanent �
   engine BEFORE building emotional content.
 - **Status:** OPEN — awaiting the user's choice of voice engine (premium TTS vs own-voice clone vs tuned Kokoro).
 
+### Mistake #15 — FLOODING: 24–28 posts/day throttled the whole channel (2026-11-17, user feedback + real data)
+- **What happened:** user reported views + subs dropping daily despite good videos. Live YouTube data confirmed it: 3 posts/day (Nov 9) → ~1,200 views each; ramping to 24–28/day (Nov 11 & 13) → average collapsed to single digits, **31 videos got 0 views**, **31 were exact duplicate uploads** (107 uploads for 55 public videos). The channel read as a content farm → channel-level throttle; newest videos now open at <10 views.
+- **Root cause:** TWO pipeline instructions drove it — §6 "keep high volume" cadence guidance + the serialized Ramayan "Part X" auto-drip — executed by THREE always-on unattended schedulers: local launchd `com.ajay.yt-auto` (2/day), `com.ajay.yt-retry-brainfreeze` (daily), and GitHub Action `post.yml` (4/day). Everything got dumped the moment it rendered. No analytics were connected, so nothing caught the collapse.
+- **Correction (2026-11-17):** paused + disabled all three schedulers; corrected §6 cadence to **1 curated video/day**; corrected the series rule (standalone episodes, no serial drip); added Hard Rule #12. Build volume stays unlimited → backlog; POST volume capped at 1/day.
+- **Permanent prevention:** Hard Rule #12 + corrected §6 + §5 (autonomy covers BUILD, not POST). No auto-poster runs without explicit user sign-off.
+- **Status:** cadence FIXED + schedulers paused. OPEN: clean up the 31 zero-view + 31 duplicate uploads (boost lever); connect real analytics so the channel can actually learn.
+
+### Mistake #16 — deleted the local 4K master before confirming the YouTube upload succeeded; `| tee` hid the failure (2026-11-18)
+- **What happened:** in the Chiranjeevi batch, Vibhishan's YT upload ran as `upload_youtube.py <dir> | tee yt.log`. The upload failed mid-transfer (`urllib URLError: write operation timed out` — uplink saturated by parallel uploads), but the pipeline's exit code came from `tee` (0), so it looked successful. The project + stage (incl. the only 4K master) were then deleted, and the used-topics.log line was written with an empty YT id.
+- **Root cause:** (1) trusted a piped command's exit code — `cmd | tee` reports tee's status, not cmd's; (2) cleaned up local files before verifying the real result (`result.json` youtube_url); (3) ran several big uploads at once, saturating the uplink.
+- **Correction:** re-downloaded the hosted 1080p from Cloudinary, upscaled to a 2160 master with finish_hq.sh (the CLAUDE.md "project already rendered + deleted" fallback), re-uploaded private.
+- **Permanent prevention:** (a) NEVER pipe an upload through `tee` — redirect `> log 2>&1` so the exit code is real, or check `${PIPESTATUS[0]}`; (b) confirm `<stage>/result.json` has `youtube_url` BEFORE deleting any local files; (c) serialize large network uploads (one 4K master at a time) to avoid write-timeouts.
+
 ## 4. Feedback → permanent learning (protocol)
 When the user gives feedback, do BOTH: (A) fix the current video, and (B) update this brain so it never recurs.
 Record every feedback item in `../brain/11-feedback-mistakes.md` with: original feedback · related video ·
@@ -188,6 +204,9 @@ Then update the actual rule/doc so future builds follow it automatically. Fix th
 ## 5. Autonomy (for the headless daily build)
 Operate independently: don't ask questions, don't re-confirm each stage, treat these rules as permanent.
 Make sensible calls from what's here. Record real blockers in `ERROR.txt` — never pretend a capability exists.
+**Autonomy covers BUILD, not POST (2026-11-17):** build and stage to the backlog freely, but publishing or
+scheduling to live accounts needs explicit user sign-off (Hard Rule #12). The unattended schedulers are disabled;
+re-enabling any auto-poster requires the user to say so.
 
 ## 6. VIRAL ENGINE — retention + growth rules (apply to EVERY video)
 Researched 2026-11-13 from current Shorts-algorithm + creator sources (directional, not official YouTube docs,
@@ -212,15 +231,19 @@ so the join is invisible — this manufactures rewatches.
 
 **CTA → subscribers:** deliver full value (no "trailer" bait); CTA only near the ~80% mark — a genuine question
 in caption + a **pinned comment** with the question and the next topic/part (Shorts have no clickable in-frame
-link). **Numbered open-loop series ("Part 1/2/3") are the #1 view→subscribe converter** — lean into them (the
-Ramayan series is exactly this).
+link). Open loops help, BUT the serialized Ramayan "Part X" drip **FAILED** on real data (0–13 views/part, many
+duplicated) — auto-posting 50 sentence-fragment parts read as a content farm and dragged the whole channel down.
+**Do NOT serial-drip.** Make each myth video **standalone and self-contained** — the format that actually won
+("8 Chiranjeevi" 1,643 views, "Kumbhkaran" 1,273). One self-contained episode/day, never a serialized flood.
 
 **Length:** 30–45 s; if a topic is thin, cut to 25–30 s rather than pad — protect completion %.
 
-**Cadence & timing (India):** volume helps ONLY if per-short quality holds. Keep high volume while finding the
-winning format, but every short must pass this checklist — never trade hook/loop quality for an extra post.
-Weight slots to evening IST (prime ~6–9 PM), morning 7–9 AM secondary. If quality slips under the volume, drop
-to 1–2/day.
+**Cadence & timing (India) — CORRECTED 2026-11-17 by real data:** post exactly ONE curated video/day, evening
+IST (~8 PM; prime 6–9 PM). Volume does NOT help — it HURT. The channel ran 24–28 posts/day and views/short
+collapsed from ~1,200 to single digits (channel throttled; 31 uploads got 0 views). Build full volume into the
+**backlog** (`hold/`), then release only the single strongest **standalone** video each day so it gets the whole
+daily impression pool. Never batch. One video alone/day earns ~1,000; ten split it to ~0. Tune the exact slot
+from the channel's OWN analytics after ~2 weeks of clean 1/day data.
 
 **Honest growth model (so the job optimises the RIGHT metric):** this is a <1-month-old channel — monetisation
 is months away, not days. YPP ad revenue needs **1,000 subs + 10M Shorts views / 90 days**; the lower
@@ -231,3 +254,14 @@ subscribers**, NOT short-term revenue. Chase completion %, rewatches and shares;
 **Packaging layer (titles · covers · hook-frames):** §6 is retention; the click + binge side is in
 `../brain/17-packaging-ctr.md` (canonical) and `packaging.md` (daily mirror), with scored, ready packaging in
 `ramayan-packaging.md` and a composed-cover tool `make_cover.py`. The §2 **Packaging check** enforces it.
+
+### Mistake #17 — ship_video.py in scratchpad got cleared on session restart; shipped nothing yet deleted the 4K master
+**What happened:** The reusable ship driver lived in the session scratchpad (`/private/tmp/.../scratchpad/ship_video.py`). A session restart cleared the scratchpad, so Prithviraj's ship silently failed ("No such file") after only the Cloudinary host step ran — then the cleanup `rm -rf`'d the project + staged dir (incl. the only 4K master) because the result.json check was too loose (empty != success).
+**Root cause:** (1) durable helper kept in an ephemeral location; (2) cleanup not gated on a verified success (checked `grep -c FAILED` which is empty/0 even when result.json is absent).
+**Prevention:** ship_video.py now lives durably at `~/yt-auto/ship_video.py`. NEVER cleanup until `result.json` exists AND every platform value is a real URL (not FAILED/empty). If a ship fails, re-host/rebuild from the staged files BEFORE deleting anything. (Same family as Mistake #16.)
+
+### Mistake #18 — counter overlay with a hyphenated id → invalid inline JS → dead timeline → fully frozen video (2026-12-05)
+**What happened:** the "Dharti ruk jaaye toh" (/post, Earth-stops-spinning) build rendered with ZERO Ken-Burns motion — every shot held one still frame and only the hard cuts changed the picture. `qa_integrity.sh` caught it (3.4s frozen) and blocked posting. Within-shot frames were byte-identical (PSNR ~70 dB).
+**Root cause:** `hyperframes-style/build_video.py` built the counter overlay's JS variable from the overlay id verbatim: `var {id}o={v:0}`. The documented/reference id is **`o-count`** (a hyphen), so it emitted `var o-counto={v:0}` — invalid JavaScript (a hyphen can't be in an identifier). The whole inline `<script>` failed to parse → the GSAP timeline never ran → no animation. **Snapshots still looked perfect** (the snapshot seeker sets element positions directly, so it doesn't need the timeline), so the contact-sheet QA PASSED a motionless video. Only `qa_integrity`'s freezedetect caught it.
+**Correction/prevention:** (1) `build_video.py` now sanitizes the counter's JS var name (non-identifier chars → `_`), so any overlay id — including the reference `o-count` — is safe. (2) ALWAYS read `hyperframes check`'s **Lint** and **Runtime** sections, not just Motion/Craft — a Lint "invalid syntax" or Runtime `page_error` means the timeline is dead even when snapshots look right; treat "Check passed" (0 Runtime/Lint errors) as the gate. (3) `qa_integrity.sh` on the FINAL render is the motion backstop — a within-shot freeze = no Ken-Burns; re-render after fixing, never ship it.
+**Status:** fixed in build_video.py + re-rendered → qa_integrity PASS, within-shot PSNR 18–22 dB (real motion).

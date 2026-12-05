@@ -1,0 +1,31 @@
+{
+  "topic": "marne ke baad dimaag kitni der tak chalta hai (brain after death; oxygen-cut cell death ~5 min, dying-brain gamma surge = possible 'life flash', animal 30s surge, Yale pig-brain revival 4h post-death; myth: maut ek pal ka switch-off nahi)",
+  "style": "deep-dive",
+  "voice": "hm_omega",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "tension",
+  "sources": [
+    "NINDS (Cerebral Hypoxia) + MedlinePlus: brain cells are extremely sensitive to oxygen loss and can begin to die within ~5 minutes of the oxygen supply being cut; severe, often irreversible damage by ~4-6 minutes. (Mechanism beat: dil rukte hi oxygen band, par cells turant nahi marte.)",
+    "Zemmar et al., Frontiers in Aging Neuroscience, 22 Feb 2022 — continuous EEG of an 87-year-old patient during cardiac arrest showed a relative rise in gamma-band power around death; authors speculated a last 'recall of life', while cautioning it is a single case and the patient had seizures. (The 'life flash' beat is framed as 'ho sakta hai' — honest, not claimed.)",
+    "Borjigin et al., PNAS 2013 (rodent study): a transient surge of high-frequency gamma activity within ~30 seconds of cardiac arrest. (The 'tees second' did-you-know beat.)",
+    "Vrselja et al., Nature 2019 — Yale BrainEx restored some cellular and metabolic function in pig brains ~4 hours after death; it did NOT restore consciousness or awareness. (The 'suar ke dimaag' escalation beat; stated as cellular activity only.)"
+  ],
+  "notes": "Mystery / what-if lane, Deep Dive 3D, ~38-42s, 12 cuts. Open loop at line 5 pays off lines 6-8; last line loops back to the hook. Loop the visual: last frame (a brain's glow fading to one dim spark) ~= first frame. Hook burned on frame 1 (muted-readable). Honest framing throughout ('ho sakta hai', 'cellular activity' only). One share-worthy beat = line 9 (tees second).",
+  "lines": [
+    { "text": "Jab kisi ka dil ruk jaata hai, tab uska dimaag turant band nahi hota.", "say": "जब किसी का दिल रुक जाता है, तब उसका दिमाग तुरंत बंद नहीं होता।", "caps": "dil *ruk | dimaag *band | *nahi hota" },
+    { "text": "Hum sochte hain maut ek switch hai — off, aur sab khatam.", "say": "हम सोचते हैं मौत एक स्विच है — ऑफ, और सब खत्म।", "caps": "maut ek *switch | *off | sab *khatam" },
+    { "text": "Par asli kahani alag hai — dil rukte hi dimaag tak oxygen jaana band ho jaata hai.", "say": "पर असली कहानी अलग है — दिल रुकते ही दिमाग तक ऑक्सीजन जाना बंद हो जाता है।", "caps": "asli *kahani | dimaag tak *oxygen | jaana *band" },
+    { "text": "Lekin brain cells turant nahi marte — ye kuch minute tak zinda reh sakte hain.", "say": "लेकिन ब्रेन सेल्स तुरंत नहीं मरते — ये कुछ मिनट तक ज़िंदा रह सकते हैं।", "caps": "brain cells *turant | kuch *minute | *zinda" },
+    { "text": "Aur yahi woh minute hain jab kuch bahut ajeeb hona shuru hota hai.", "say": "और यही वो मिनट हैं जब कुछ बहुत अजीब होना शुरू होता है।", "caps": "yahi woh *minute | kuch *ajeeb | *shuru" },
+    { "text": "Ek marte hue dimaag mein scientists ne gamma waves ka ek tej burst record kiya.", "say": "एक मरते हुए दिमाग में साइंटिस्ट्स ने गामा वेव्स का एक तेज़ बर्स्ट रिकॉर्ड किया।", "caps": "marte hue *dimaag | *gamma waves | tej *burst" },
+    { "text": "Ye wahi waves hain jo yaadein aur sapne banane ke waqt active hoti hain.", "say": "ये वही वेव्स हैं जो यादें और सपने बनाने के वक़्त एक्टिव होती हैं।", "caps": "wahi *waves | *yaadein | aur *sapne" },
+    { "text": "Matlab — ho sakta hai marte waqt poori zindagi sach mein aankhon ke saamne ghoom jaati ho.", "say": "मतलब — हो सकता है मरते वक़्त पूरी ज़िंदगी सच में आँखों के सामने घूम जाती हो।", "caps": "poori *zindagi | *aankhon saamne | *ghoom jaati" },
+    { "text": "Jaanwaron ke dimaag mein dil rukne ke sirf tees second ke andar yahi surge mila.", "say": "जानवरों के दिमाग में दिल रुकने के सिर्फ तीस सेकंड के अंदर यही सर्ज मिला।", "caps": "*jaanwaron mein | sirf *tees second | yahi *surge" },
+    { "text": "Aur ek suar ke dimaag mein maut ke chaar ghante baad scientists ne thodi cellular activity wapas chalu kar di.", "say": "और एक सूअर के दिमाग में मौत के चार घंटे बाद साइंटिस्ट्स ने थोड़ी सेल्युलर एक्टिविटी वापस चालू कर दी।", "caps": "*suar ke dimaag | chaar *ghante baad | *cellular activity" },
+    { "text": "Isliye maut ek pal ka switch-off nahi — dimaag ke liye ye ek dheemi, aakhri roshni hai.", "say": "इसलिए मौत एक पल का स्विच-ऑफ नहीं — दिमाग के लिए ये एक धीमी, आखिरी रोशनी है।", "caps": "maut ek *pal nahi | dheemi *aakhri | *roshni" },
+    { "text": "Tab sawaal ye nahi ki dimaag kab rukta hai — balki us aakhri pal mein, woh dekhta kya hai?", "say": "तब सवाल ये नहीं कि दिमाग कब रुकता है — बल्कि उस आखिरी पल में, वो देखता क्या है?", "caps": "*sawaal ye | aakhri *pal mein | woh dekhta *kya", "gap": 0.2 }
+  ]
+}

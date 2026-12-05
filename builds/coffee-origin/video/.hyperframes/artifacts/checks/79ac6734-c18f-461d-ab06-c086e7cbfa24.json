@@ -1,0 +1,1103 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": false,
+    "errorCount": 3,
+    "warningCount": 27,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "invalid_inline_script_syntax",
+        "severity": "error",
+        "message": "Inline script has invalid syntax: Unexpected token (73:7)",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ajay/Downloads/YT/builds/coffee-origin/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Fix the inline script syntax before render verification."
+      },
+      {
+        "code": "duplicate_media_discovery_risk",
+        "severity": "warning",
+        "message": "Detected 3 matching img entries with the same source/start/duration.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ajay/Downloads/YT/builds/coffee-origin/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
+      },
+      {
+        "code": "duplicate_media_discovery_risk",
+        "severity": "warning",
+        "message": "Detected 2 matching img entries with the same source/start/duration.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ajay/Downloads/YT/builds/coffee-origin/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "Track 0 has 21 timed elements in this HTML file. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ajay/Downloads/YT/builds/coffee-origin/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "composition_heavy_overlay_count_high",
+        "severity": "warning",
+        "message": "This composition has 27 elements carrying \"heavy overlay\" CSS (filter:blur, radial-gradient, or clip-path). Field signal: a composition with ~40 such elements (including opacity:0 / visibility:hidden ones) captures solid-black for the first ~half of the render, recovering near the end. Reproduces identically via drawElement, forced screenshot capture, and snapshot, so the capture layer itself is the offender (not encoder/mux). Independent of duration. Presence alone matters; only display:none elements are excluded here.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ajay/Downloads/YT/builds/coffee-origin/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes / transitions into separate .html files under compositions/ and concat the pieces (FFmpeg or the runtime's slideshow) so each capture only sees a small subset of heavy overlays at once. Even hidden overlays (opacity:0 / visibility:hidden) contribute: either remove truly unused ones from the source or scope them into their own per-transition sub-composition. If an overlay is genuinely inert for the whole clip, use display:none so it never enters the render tree. Field ref ts=1784040753 (#hyperframes-cli-feedback)."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c01\"> is a timeline element that contains nested <img id=\"c01-img\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c01",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ajay/Downloads/YT/builds/coffee-origin/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c01\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c02\"> is a timeline element that contains nested <img id=\"c02-img\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c02",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ajay/Downloads/YT/builds/coffee-origin/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c02\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c03\"> is a timeline element that contains nested <img id=\"c03-img\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c03",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ajay/Downloads/YT/builds/coffee-origin/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c03\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c04\"> is a timeline element that contains nested <img id=\"c04-img\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c04",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ajay/Downloads/YT/builds/coffee-origin/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c04\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c05\"> is a timeline element that contains nested <img id=\"c05-img\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c05",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ajay/Downloads/YT/builds/coffee-origin/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c05\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c06\"> is a timeline element that contains nested <img id=\"c06-img\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c06",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ajay/Downloads/YT/builds/coffee-origin/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c06\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c07\"> is a timeline element that contains nested <img id=\"c07-img\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c07",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ajay/Downloads/YT/builds/coffee-origin/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c07\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c08\"> is a timeline element that contains nested <img id=\"c08-img\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c08",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ajay/Downloads/YT/builds/coffee-origin/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c08\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c09\"> is a timeline element that contains nested <img id=\"c09-img\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c09",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ajay/Downloads/YT/builds/coffee-origin/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c09\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c10\"> is a timeline element that contains nested <img id=\"c10-img\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c10",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ajay/Downloads/YT/builds/coffee-origin/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c10\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c11\"> is a timeline element that contains nested <img id=\"c11-img\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c11",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ajay/Downloads/YT/builds/coffee-origin/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c11\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c12\"> is a timeline element that contains nested <img id=\"c12-img\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c12",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ajay/Downloads/YT/builds/coffee-origin/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c12\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c13\"> is a timeline element that contains nested <img id=\"c13-img\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c13",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ajay/Downloads/YT/builds/coffee-origin/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c13\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c14\"> is a timeline element that contains nested <img id=\"c14-img\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c14",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ajay/Downloads/YT/builds/coffee-origin/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c14\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c15\"> is a timeline element that contains nested <img id=\"c15-img\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c15",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ajay/Downloads/YT/builds/coffee-origin/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c15\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c16\"> is a timeline element that contains nested <img id=\"c16-img\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c16",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ajay/Downloads/YT/builds/coffee-origin/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c16\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c17\"> is a timeline element that contains nested <img id=\"c17-img\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c17",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ajay/Downloads/YT/builds/coffee-origin/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c17\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c18\"> is a timeline element that contains nested <img id=\"c18-img\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c18",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ajay/Downloads/YT/builds/coffee-origin/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c18\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c19\"> is a timeline element that contains nested <img id=\"c19-img\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c19",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ajay/Downloads/YT/builds/coffee-origin/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c19\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c20\"> is a timeline element that contains nested <img id=\"c20-img\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c20",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ajay/Downloads/YT/builds/coffee-origin/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c20\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"c21\"> is a timeline element that contains nested <img id=\"c21-img\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#c21",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ajay/Downloads/YT/builds/coffee-origin/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"c21\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"caps\"> is a timeline element that contains nested <div id=\"cap00\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#caps",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ajay/Downloads/YT/builds/coffee-origin/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"caps\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"ovl\"> is a timeline element that contains nested <div id=\"o-hook\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#ovl",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ajay/Downloads/YT/builds/coffee-origin/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"ovl\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "audio_src_not_found",
+        "severity": "error",
+        "message": "<audio> element references file(s) not found in the project: assets/mix.wav. The rendered video will be silent.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ajay/Downloads/YT/builds/coffee-origin/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add the file \"assets/mix.wav\" to the project directory, or update the src attribute to point to an existing file."
+      },
+      {
+        "code": "missing_local_asset",
+        "severity": "error",
+        "message": "<img> element references local file(s) not found in the project: assets/plates/p01_cup.png, assets/plates/p02_goat_hill.png, assets/plates/p03_highlands.png, assets/plates/p04_herder.png, assets/plates/p05_berries_bush.png, assets/plates/p06_berry_macro.png, assets/plates/p07_goats_night.png, assets/plates/p08_hand_berries.png, assets/plates/p09_taste.png, assets/plates/p10_monastery.png, assets/plates/p11_pot_brew.png, assets/plates/p12_prayer.png, assets/plates/p13_map.png, assets/plates/p14_dhow.png, assets/plates/p15_coffeehouse_ext.png, assets/plates/p16_coffeehouse_int.png. The renderer will silently skip these and produce a video with missing visuals.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/ajay/Downloads/YT/builds/coffee-origin/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add the missing files to the project directory, or update the src attributes to point to existing files. Captured asset filenames are unreliable. Verify against capture/contact-sheets/ and capture/extracted/asset-descriptions.md."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": false,
+    "errorCount": 22,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/plates/p01_cup.png",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "76.2",
+          "data-width": "2160",
+          "data-height": "3840",
+          "data-fps": "24"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 2160,
+          "height": 3840
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:61622/assets/plates/p01_cup.png"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/plates/p02_goat_hill.png",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "76.2",
+          "data-width": "2160",
+          "data-height": "3840",
+          "data-fps": "24"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 2160,
+          "height": 3840
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:61622/assets/plates/p02_goat_hill.png"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/plates/p04_herder.png",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "76.2",
+          "data-width": "2160",
+          "data-height": "3840",
+          "data-fps": "24"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 2160,
+          "height": 3840
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:61622/assets/plates/p04_herder.png"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/plates/p03_highlands.png",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "76.2",
+          "data-width": "2160",
+          "data-height": "3840",
+          "data-fps": "24"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 2160,
+          "height": 3840
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:61622/assets/plates/p03_highlands.png"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/plates/p05_berries_bush.png",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "76.2",
+          "data-width": "2160",
+          "data-height": "3840",
+          "data-fps": "24"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 2160,
+          "height": 3840
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:61622/assets/plates/p05_berries_bush.png"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/plates/p06_berry_macro.png",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "76.2",
+          "data-width": "2160",
+          "data-height": "3840",
+          "data-fps": "24"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 2160,
+          "height": 3840
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:61622/assets/plates/p06_berry_macro.png"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/plates/p07_goats_night.png",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "76.2",
+          "data-width": "2160",
+          "data-height": "3840",
+          "data-fps": "24"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 2160,
+          "height": 3840
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:61622/assets/plates/p07_goats_night.png"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/plates/p08_hand_berries.png",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "76.2",
+          "data-width": "2160",
+          "data-height": "3840",
+          "data-fps": "24"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 2160,
+          "height": 3840
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:61622/assets/plates/p08_hand_berries.png"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/plates/p09_taste.png",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "76.2",
+          "data-width": "2160",
+          "data-height": "3840",
+          "data-fps": "24"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 2160,
+          "height": 3840
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:61622/assets/plates/p09_taste.png"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/plates/p14_dhow.png",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "76.2",
+          "data-width": "2160",
+          "data-height": "3840",
+          "data-fps": "24"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 2160,
+          "height": 3840
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:61622/assets/plates/p14_dhow.png"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/plates/p16_coffeehouse_int.png",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "76.2",
+          "data-width": "2160",
+          "data-height": "3840",
+          "data-fps": "24"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 2160,
+          "height": 3840
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:61622/assets/plates/p16_coffeehouse_int.png"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/plates/p15_coffeehouse_ext.png",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "76.2",
+          "data-width": "2160",
+          "data-height": "3840",
+          "data-fps": "24"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 2160,
+          "height": 3840
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:61622/assets/plates/p15_coffeehouse_ext.png"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/plates/p10_monastery.png",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "76.2",
+          "data-width": "2160",
+          "data-height": "3840",
+          "data-fps": "24"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 2160,
+          "height": 3840
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:61622/assets/plates/p10_monastery.png"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/plates/p11_pot_brew.png",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "76.2",
+          "data-width": "2160",
+          "data-height": "3840",
+          "data-fps": "24"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 2160,
+          "height": 3840
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:61622/assets/plates/p11_pot_brew.png"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/plates/p06_berry_macro.png",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "76.2",
+          "data-width": "2160",
+          "data-height": "3840",
+          "data-fps": "24"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 2160,
+          "height": 3840
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:61622/assets/plates/p06_berry_macro.png"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/plates/p01_cup.png",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "76.2",
+          "data-width": "2160",
+          "data-height": "3840",
+          "data-fps": "24"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 2160,
+          "height": 3840
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:61622/assets/plates/p01_cup.png"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/plates/p02_goat_hill.png",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "76.2",
+          "data-width": "2160",
+          "data-height": "3840",
+          "data-fps": "24"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 2160,
+          "height": 3840
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:61622/assets/plates/p02_goat_hill.png"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/plates/p12_prayer.png",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "76.2",
+          "data-width": "2160",
+          "data-height": "3840",
+          "data-fps": "24"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 2160,
+          "height": 3840
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:61622/assets/plates/p12_prayer.png"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/plates/p13_map.png",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "76.2",
+          "data-width": "2160",
+          "data-height": "3840",
+          "data-fps": "24"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 2160,
+          "height": 3840
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:61622/assets/plates/p13_map.png"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/mix.wav",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "76.2",
+          "data-width": "2160",
+          "data-height": "3840",
+          "data-fps": "24"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 2160,
+          "height": 3840
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:61622/assets/mix.wav"
+      },
+      {
+        "code": "page_error",
+        "severity": "error",
+        "message": "Failed to execute 'replaceWith' on 'Element': Unexpected token '-'",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "76.2",
+          "data-width": "2160",
+          "data-height": "3840",
+          "data-fps": "24"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 2160,
+          "height": 3840
+        },
+        "time": 0
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/mix.wav",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "76.2",
+          "data-width": "2160",
+          "data-height": "3840",
+          "data-fps": "24"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 2160,
+          "height": 3840
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:61622/assets/mix.wav"
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 76.2,
+    "samples": [
+      4.233,
+      12.7,
+      21.167,
+      29.633,
+      38.1,
+      46.567,
+      55.033,
+      63.5,
+      71.967
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      4.233,
+      21.167,
+      38.1,
+      55.033,
+      71.967
+    ],
+    "checked": 10,
+    "passed": 10
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.56 s (40.71–44.27 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 40.708,
+        "seconds": 3.562,
+        "floorSeconds": 3,
+        "until": 44.27
+      }
+    ],
+    "enabled": true,
+    "step": 0.12700000000000244,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

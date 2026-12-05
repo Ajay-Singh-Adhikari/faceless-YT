@@ -213,8 +213,8 @@ if mus and mus != 'none':
         m = a[:N].astype(np.float64); m /= np.abs(m).max() + 1e-9
         _fo = int(1.5 * SR)
         if N > _fo: m[-_fo:] *= np.linspace(1, 0, _fo)
-    m = np.stack([m, m], 1) * db(-27 if voice is not None else -22)
-    if duck is not None: m *= (1 - 0.6 * duck)[:, None]
+    m = np.stack([m, m], 1) * db(-20 if voice is not None else -15)
+    if duck is not None: m *= (1 - 0.45 * duck)[:, None]
     mix += m
 # effects + full-spectrum ambience beds (ducked under narration)
 WIDE = {'wind', 'river', 'rain', 'thunder'}

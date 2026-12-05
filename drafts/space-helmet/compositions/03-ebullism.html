@@ -1,0 +1,84 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #f4f7ff; }
+    .clip { position: absolute; }
+    #e-top { left: 0; top: 300px; width: 1080px; text-align: center;
+             font-weight: 800; font-size: 44px; letter-spacing: 0.14em; color: #9aa3c4; }
+    #gauge { left: 50%; top: 400px; width: 520px; height: 320px; margin-left: -260px; }
+    #zero-chip { left: 50%; top: 690px; margin-left: -120px; width: 240px; text-align: center;
+                 font-weight: 900; font-size: 60px; color: #06070d; background: #5ee7ff;
+                 border-radius: 22px; padding: 10px 0 16px; }
+    #boil { left: 50%; top: 820px; width: 300px; height: 340px; margin-left: -150px; }
+    #e-lab { left: 0; top: 1180px; width: 1080px; text-align: center;
+             font-weight: 900; font-size: 72px; letter-spacing: -0.01em; }
+    #e-lab .a { color: #5ee7ff; }
+    #e-sub { left: 0; top: 1285px; width: 1080px; text-align: center;
+             font-weight: 700; font-size: 38px; color: #9aa3c4; }
+  </style>
+
+  <div id="root" data-composition-id="ebullism" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div class="clip" id="e-top" data-start="0" data-duration="7">VACUUM — PRESSURE</div>
+
+    <!-- Pressure gauge -->
+    <svg class="clip" id="gauge" data-start="0" data-duration="7" viewBox="0 0 520 320" fill="none">
+      <path d="M60 300 A200 200 0 0 1 460 300" stroke="#1b2550" stroke-width="26" stroke-linecap="round"/>
+      <path id="g-fill" d="M60 300 A200 200 0 0 1 460 300" stroke="#5ee7ff" stroke-width="26" stroke-linecap="round"
+            stroke-dasharray="628" stroke-dashoffset="628"/>
+      <g id="g-needle">
+        <line x1="260" y1="300" x2="260" y2="135" stroke="#f4f7ff" stroke-width="12" stroke-linecap="round"/>
+        <circle cx="260" cy="300" r="20" fill="#f4f7ff"/>
+      </g>
+      <text x="56" y="300" fill="#9aa3c4" font-size="30" font-weight="800" text-anchor="middle">0</text>
+      <text x="464" y="300" fill="#9aa3c4" font-size="30" font-weight="800" text-anchor="middle">HI</text>
+    </svg>
+
+    <div class="clip" id="zero-chip" data-start="1.7" data-duration="5.3">0 kPa</div>
+
+    <!-- Boiling (ebullism) -->
+    <svg class="clip" id="boil" data-start="2.3" data-duration="4.7" viewBox="0 0 300 340" fill="none">
+      <path d="M150 20 C150 20 70 150 70 220 a80 80 0 0 0 160 0 C230 150 150 20 150 20 Z"
+            fill="#0e1430" stroke="#5ee7ff" stroke-width="5"/>
+      <circle class="bub" cx="120" cy="240" r="12" fill="#5ee7ff"/>
+      <circle class="bub" cx="165" cy="250" r="9" fill="#5ee7ff"/>
+      <circle class="bub" cx="140" cy="235" r="7" fill="#9fe9ff"/>
+      <circle class="bub" cx="185" cy="245" r="11" fill="#5ee7ff"/>
+      <circle class="bub" cx="110" cy="248" r="8" fill="#9fe9ff"/>
+      <circle class="bub" cx="160" cy="238" r="6" fill="#5ee7ff"/>
+    </svg>
+
+    <div class="clip" id="e-lab" data-start="2.6" data-duration="4.4">paani <span class="a">UBALTA</span> hai</div>
+    <div class="clip" id="e-sub" data-start="4.6" data-duration="2.4">…bina garmi ke — sirf pressure zero</div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#e-top", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0);
+
+      // needle sweeps HIGH → 0, gauge fill drains to cyan as it reaches 0
+      tl.fromTo("#g-needle", { rotation: 78, transformOrigin: "260px 300px" },
+                             { rotation: -78, duration: 1.6, ease: "power2.inOut" }, 0.2);
+      tl.fromTo("#g-fill", { strokeDashoffset: 628 }, { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut" }, 0.2);
+
+      // "0 kPa" chip pops when it lands
+      tl.fromTo("#zero-chip", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.2)" }, 1.7);
+
+      // boiling vessel appears
+      tl.fromTo("#boil", { opacity: 0, scale: 0.86, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "expo.out" }, 2.3);
+
+      // bubbles rise, staggered, within the boil window (each rises once — deterministic)
+      const bubs = gsap.utils.toArray(".bub");
+      bubs.forEach((b, i) => {
+        const st = 2.7 + i * 0.28;
+        tl.fromTo(b, { y: 0, opacity: 0 }, { y: -8, opacity: 1, duration: 0.18, ease: "power1.out" }, st);
+        tl.to(b, { y: -118, opacity: 0, duration: 1.1, ease: "sine.in" }, st + 0.18);
+      });
+
+      tl.fromTo("#e-lab", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.34, ease: "power4.out" }, 2.6);
+      tl.fromTo("#e-sub", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 4.6);
+
+      window.__timelines["ebullism"] = tl;
+    })();
+  </script>
+</template>

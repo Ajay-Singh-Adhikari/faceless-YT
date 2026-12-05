@@ -1,0 +1,33 @@
+{
+  "topic": "coffee kaise shuru hui (origin of coffee; Ethiopian legend of Kaldi the goat-herder whose goats got energetic from red berries; Sufi monasteries in Yemen used it to stay awake for night devotions; world's first coffeehouses in Arabia nicknamed 'schools of the wise'; an everyday thing with an epic origin — salt-style history micro-story)",
+  "style": "history-origins (illustrated 2D animation, AadiMatrix/reference style — generated consistent scene art + 2.5D parallax motion, NOT code-drawn 3D)",
+  "voice": "hm_omega",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 1.2,
+  "gap": 0.2,
+  "music": "cinematic-warm (soft adventurous bed, builds into the spread beat, settles on the payoff)",
+  "sources": [
+    "Kaldi legend: the goat-herder story is an APOCRYPHAL legend, first recorded in print by Antoine Faustus Nairon (Rome, 1671). Framed in-script as a legend ('kehte hain') — honest, not stated as fact.",
+    "Botanical/geographic origin: Coffea arabica originates in the highlands of Ethiopia (and South Sudan). Widely documented (e.g., ICO, Britannica).",
+    "Yemen / Sufi history: by the 15th century, Sufi communities in Yemen brewed and drank coffee (qahwa) to stay awake during night-time devotions; this is the better-documented early spread (Britannica; multiple coffee-history sources).",
+    "First coffeehouses: qahveh khaneh spread across the Arab world (Mecca, Cairo, then Constantinople) in the 15th–16th centuries and became social/intellectual hubs — later nicknamed 'schools of the wise'. (Britannica; National Coffee Association history of coffee.)",
+    "Scale hook: ~2 billion cups of coffee are consumed worldwide per day (commonly cited figure, e.g., British Coffee Association). Phrased as a round everyday fact."
+  ],
+  "notes": "Reference-matched (salt video): hook held a beat, then rapid ~1.5-2.5s cutaways — one visual per line, each claim SHOWN. Payoff line loops back to the goats (L13 ~= L1 bakri). Honest framing: Kaldi = legend ('kehte hain'); Ethiopia origin + Yemen Sufi spread + first coffeehouses = history. Hinglish per house rules; English only for words Indians say in English (coffee, berries, business, drink). monk->sant, monastery->aashram, prayer->prarthana for clean Kokoro pronunciation. CTA lives in caption + pinned comment (not spoken). Captions: clean Hinglish, one *yellow word per chunk — kept SMALL/clean per the 'Apple-clean' ask; can be turned off to match the caption-less reference if user prefers. Target ~58-64s, 9:16, native 4K. Cover: text-forward (<=3 words) e.g. 'EK BAKRI SE' / coffee+goat; hook burned on frame 1 (non-black).",
+  "lines": [
+    { "text": "Aaj duniya har roz do arab se zyaada cup coffee peeti hai — par ye sab shuru hua ek bakri se.", "say": "आज दुनिया हर रोज़ दो अरब से ज़्यादा कप कॉफ़ी पीती है — पर ये सब शुरू हुआ एक बकरी से।", "caps": "har roz *do-arab | *coffee | ek *bakri se" },
+    { "text": "Kehte hain hazaaron saal pehle, Ethiopia ke pahaadon mein ek charwaaha rehta tha — Kaldi.", "say": "कहते हैं हज़ारों साल पहले, इथियोपिया के पहाड़ों में एक चरवाहा रहता था — काल्डी।", "caps": "*hazaaron saal | Ethiopia ke *pahaad | charwaaha *Kaldi" },
+    { "text": "Ek din usne dekha — uski bakriyan kuch laal berries kha rahi thi.", "say": "एक दिन उसने देखा — उसकी बकरियाँ कुछ लाल बेरीज़ खा रही थीं।", "caps": "ek *din | laal *berries | kha *rahi" },
+    { "text": "Aur un berries ko khaate hi bakriyan itni taazgi se bhar gayin ki raat bhar soyi hi nahi.", "say": "और उन बेरीज़ को खाते ही बकरियाँ इतनी ताज़गी से भर गईं कि रात भर सोयी ही नहीं।", "caps": "itni *taazgi | raat bhar *soyi | *nahi" },
+    { "text": "Kaldi hairaan — aakhir in chhoti si berries mein hai kya?", "say": "काल्डी हैरान — आख़िर इन छोटी सी बेरीज़ में है क्या?", "caps": "Kaldi *hairaan | chhoti si *berries | hai *kya" },
+    { "text": "Usne khud chakha — aur pehli baar woh taazgi mili jo aaj hum sab dhoondhte hain.", "say": "उसने ख़ुद चखा — और पहली बार वो ताज़गी मिली जो आज हम सब ढूँढते हैं।", "caps": "khud *chakha | pehli *baar | hum sab *dhoondhte" },
+    { "text": "Paas ke ek aashram ke santon ne jab suna, toh unhone in berries ka garam paani banaya.", "say": "पास के एक आश्रम के संतों ने जब सुना, तो उन्होंने इन बेरीज़ का गरम पानी बनाया।", "caps": "aashram ke *sant | *garam paani | *banaya" },
+    { "text": "Taaki raat ki lambi prarthana mein unki aankh na lage.", "say": "ताकि रात की लंबी प्रार्थना में उनकी आँख ना लगे।", "caps": "raat ki *prarthana | *aankh na | *lage" },
+    { "text": "Yahi drink dheere-dheere samundar paar karke Yemen aur Arab tak pahunch gayi.", "say": "यही ड्रिंक धीरे-धीरे समुंदर पार करके यमन और अरब तक पहुँच गई।", "caps": "*samundar paar | *Yemen | Arab tak *pahunchi" },
+    { "text": "Wahan duniya ke pehle coffee-house khule — jinhe log kehte the, gyaan ke adde.", "say": "वहाँ दुनिया के पहले कॉफ़ी-हाउस खुले — जिन्हें लोग कहते थे, ज्ञान के अड्डे।", "caps": "pehle *coffee-house | *gyaan ke | *adde" },
+    { "text": "Log wahan baithte, baatein karte, business karte, aur nayi soch ko janm dete.", "say": "लोग वहाँ बैठते, बातें करते, बिज़नेस करते, और नई सोच को जन्म देते।", "caps": "*baatein | *business | nayi *soch" },
+    { "text": "Ek choti si berry ne poori duniya ko jaga diya — aur itihaas badalne laga.", "say": "एक छोटी सी बेरी ने पूरी दुनिया को जगा दिया — और इतिहास बदलने लगा।", "caps": "choti si *berry | duniya *jaga | *itihaas badla" },
+    { "text": "Aaj jo cup tumhare haath mein hai — uski kahani un naachti bakriyon se shuru hui thi.", "say": "आज जो कप तुम्हारे हाथ में है — उसकी कहानी उन नाचती बकरियों से शुरू हुई थी।", "caps": "cup tumhare *haath | *kahani | naachti *bakriyon", "gap": 0.3 }
+  ]
+}

@@ -1,0 +1,72 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #f4f7ff; }
+    .clip { position: absolute; }
+    #l-alert { left: 50%; top: 320px; margin-left: -400px; width: 800px; text-align: center;
+               font-weight: 900; font-size: 50px; letter-spacing: 0.02em; color: #ff4d4d;
+               border: 4px solid #ff4d4d; border-radius: 20px; padding: 14px 0 20px;
+               background: rgba(255,77,77,0.08); }
+    #lungs { left: 50%; top: 760px; width: 420px; height: 420px; margin-left: -210px; margin-top: -210px; }
+    #l-impact { left: 0; top: 960px; width: 1080px; text-align: center;
+                font-weight: 900; font-size: 120px; letter-spacing: -0.02em; color: #ff4d4d; }
+    #exhale { left: 0; top: 980px; width: 1080px; text-align: center; }
+    #exhale .arrow { font-size: 96px; color: #46e0a0; font-weight: 900; }
+    #exhale .txt { display: block; margin-top: 6px; font-weight: 900; font-size: 78px; color: #46e0a0; letter-spacing: -0.01em; }
+    #flash { position: absolute; inset: 0; background: #ff4d4d; opacity: 0; }
+  </style>
+
+  <div id="root" data-composition-id="lungs" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div id="stage" style="position:absolute; inset:0;">
+      <div class="clip" id="l-alert" data-start="0.2" data-duration="4.0">⚠ GALTI #1 — SAANS ROKNA</div>
+
+      <svg class="clip" id="lungs" data-start="0.6" data-duration="4.2" viewBox="0 0 420 420" fill="none">
+        <g id="lung-grp">
+          <rect x="200" y="40" width="20" height="86" rx="9" fill="#aeb6d2"/>
+          <path d="M205 120 C205 120 150 118 135 150" stroke="#aeb6d2" stroke-width="14" stroke-linecap="round"/>
+          <path d="M215 120 C215 120 270 118 285 150" stroke="#aeb6d2" stroke-width="14" stroke-linecap="round"/>
+          <path id="lung-L" d="M186 150 C120 160 92 240 100 320 C106 372 156 384 182 350 C190 300 190 200 186 150 Z"
+                fill="#1b2550" stroke="#5ee7ff" stroke-width="5"/>
+          <path id="lung-R" d="M234 150 C300 160 328 240 320 320 C314 372 264 384 238 350 C230 300 230 200 234 150 Z"
+                fill="#1b2550" stroke="#5ee7ff" stroke-width="5"/>
+        </g>
+      </svg>
+
+      <div class="clip" id="l-impact" data-start="3.5" data-duration="1.1">PHEPHDE PHAAD!</div>
+
+      <div class="clip" id="exhale" data-start="4.6" data-duration="3.4">
+        <span class="arrow">→ 💨</span>
+        <span class="txt">HAWA NIKAALTE RAHO</span>
+      </div>
+    </div>
+    <div class="clip" id="flash" data-start="3.4" data-duration="0.6"></div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#l-alert", { opacity: 0, y: -16, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.2);
+
+      // lungs appear, then inflate + redden (the riser builds here)
+      tl.fromTo("#lungs", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, 0.6);
+      tl.to("#lung-grp", { scale: 1.22, transformOrigin: "50% 60%", duration: 2.4, ease: "power2.in" }, 1.1);
+      tl.to(["#lung-L", "#lung-R"], { fill: "#ff4d4d", duration: 2.4, ease: "power2.in" }, 1.1);
+
+      // IMPACT at 3.5 — flash, shake, text punch (the one big hit of the film)
+      tl.to("#flash", { opacity: 0.55, duration: 0.05, ease: "power2.out" }, 3.45);
+      tl.to("#flash", { opacity: 0, duration: 0.45, ease: "power2.in" }, 3.5);
+      tl.fromTo("#l-impact", { scale: 2.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.14, ease: "power4.in" }, 3.5);
+      // screen shake
+      tl.to("#stage", { x: -16, duration: 0.04 }, 3.5).to("#stage", { x: 14, duration: 0.05 }, 3.54)
+        .to("#stage", { x: -8, duration: 0.05 }, 3.59).to("#stage", { x: 0, duration: 0.06 }, 3.64);
+      tl.to("#l-impact", { opacity: 0, scale: 0.9, filter: "blur(6px)", duration: 0.2, ease: "power2.in" }, 4.4);
+      tl.to("#lungs", { opacity: 0, duration: 0.25, ease: "power2.in" }, 4.3);
+
+      // relief: the safe action, calm green
+      tl.fromTo("#exhale .arrow", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 4.7);
+      tl.fromTo("#exhale .txt", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.34, ease: "power4.out" }, 4.9);
+
+      window.__timelines["lungs"] = tl;
+    })();
+  </script>
+</template>

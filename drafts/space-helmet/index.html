@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #06070d; --glow: #0e1430; --ink: #f4f7ff; --dim: #9aa3c4;
+        --cyan: #5ee7ff; --amber: #ffb020; --red: #ff4d4d; --font: "Inter", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px; height: 1920px; overflow: hidden;
+        background: radial-gradient(130% 78% at 50% 36%, var(--glow) 0%, var(--bg) 62%);
+        font-family: var(--font); color: var(--ink);
+      }
+      #root { position: relative; width: 100%; height: 100%; }
+      .host { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="43"
+         data-width="1080" data-height="1920" data-fps="30" data-motion-blur="on">
+
+      <div class="host" id="stars" style="z-index: 1"
+           data-composition-id="stars" data-composition-src="compositions/00-stars.html"
+           data-start="0" data-duration="43" data-track-index="1" data-track-kind="graphics"></div>
+
+      <div class="host" id="s01" style="z-index: 2" data-composition-id="hook" data-composition-src="compositions/01-hook.html"
+           data-start="0" data-duration="5.6" data-track-index="2" data-track-kind="graphics"></div>
+      <div class="host" id="s02" style="z-index: 2" data-composition-id="myth" data-composition-src="compositions/02-myth.html"
+           data-start="5.6" data-duration="3.95" data-track-index="2" data-track-kind="graphics"></div>
+      <div class="host" id="s03" style="z-index: 2" data-composition-id="ebullism" data-composition-src="compositions/03-ebullism.html"
+           data-start="9.55" data-duration="5.85" data-track-index="2" data-track-kind="graphics"></div>
+      <div class="host" id="s04" style="z-index: 2" data-composition-id="swell" data-composition-src="compositions/04-swell.html"
+           data-start="15.4" data-duration="4.45" data-track-index="2" data-track-kind="graphics"></div>
+      <div class="host" id="s05" style="z-index: 2" data-composition-id="lungs" data-composition-src="compositions/05-lungs.html"
+           data-start="19.85" data-duration="6.55" data-track-index="2" data-track-kind="graphics"></div>
+      <div class="host" id="s06" style="z-index: 2" data-composition-id="cold" data-composition-src="compositions/06-cold.html"
+           data-start="26.4" data-duration="4.7" data-track-index="2" data-track-kind="graphics"></div>
+      <div class="host" id="s07" style="z-index: 2" data-composition-id="timeline" data-composition-src="compositions/07-timeline.html"
+           data-start="31.1" data-duration="6.1" data-track-index="2" data-track-kind="graphics"></div>
+      <div class="host" id="s08" style="z-index: 2" data-composition-id="payoff" data-composition-src="compositions/08-payoff.html"
+           data-start="37.2" data-duration="3.2" data-track-index="2" data-track-kind="graphics"></div>
+      <div class="host" id="s09" style="z-index: 2" data-composition-id="endcard" data-composition-src="compositions/09-endcard.html"
+           data-start="40.4" data-duration="2.6" data-track-index="2" data-track-kind="graphics"></div>
+
+      <!-- Audio -->
+      <audio id="vo" class="clip" src="assets/audio/vo.m4a" data-start="0" data-duration="41.2" data-track-index="5"></audio>
+      <!-- Music bed: YT Audio Library "Dune dancer" (Patrick Patrikios, Cinematic/Dark, attribution-not-required), ducked under VO -->
+      <audio id="bed" class="clip" src="assets/audio/bed.m4a" data-start="0" data-duration="43" data-volume="0.13" data-track-index="4"></audio>
+
+      <!-- SFX: whoosh on scene cuts -->
+      <audio id="wh1" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="5.6" data-duration="0.57" data-volume="0.4" data-track-index="6"></audio>
+      <audio id="wh2" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="9.55" data-duration="0.57" data-volume="0.42" data-track-index="6"></audio>
+      <audio id="wh3" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="15.4" data-duration="0.57" data-volume="0.4" data-track-index="6"></audio>
+      <audio id="wh4" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="19.85" data-duration="0.57" data-volume="0.42" data-track-index="6"></audio>
+      <audio id="wh5" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="26.4" data-duration="0.57" data-volume="0.4" data-track-index="6"></audio>
+      <audio id="wh6" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="31.1" data-duration="0.57" data-volume="0.4" data-track-index="6"></audio>
+      <audio id="wh7" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="37.2" data-duration="0.57" data-volume="0.42" data-track-index="6"></audio>
+      <audio id="wh8" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="40.4" data-duration="0.57" data-volume="0.38" data-track-index="6"></audio>
+
+      <!-- SFX: pop on number chips -->
+      <audio id="pop1" class="clip" src="assets/audio/sfx/pop.mp3" data-start="11.25" data-duration="0.72" data-volume="0.5" data-track-index="6"></audio>
+      <audio id="pop2" class="clip" src="assets/audio/sfx/pop.mp3" data-start="16.9" data-duration="0.72" data-volume="0.5" data-track-index="6"></audio>
+      <audio id="pop3" class="clip" src="assets/audio/sfx/pop.mp3" data-start="32.0" data-duration="0.72" data-volume="0.5" data-track-index="6"></audio>
+      <audio id="pop4" class="clip" src="assets/audio/sfx/pop.mp3" data-start="35.0" data-duration="0.72" data-volume="0.5" data-track-index="6"></audio>
+
+      <!-- SFX: riser into the one big impact (lungs peak) + helmet latch click -->
+      <audio id="riser" class="clip" src="assets/audio/sfx/riser-climax.mp3" data-start="20.55" data-duration="2.8" data-volume="0.5" data-track-index="6"></audio>
+      <audio id="impact" class="clip" src="assets/audio/sfx/impact-bass-1.mp3" data-start="23.35" data-duration="2.1" data-volume="0.82" data-track-index="7"></audio>
+      <audio id="click" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="37.75" data-duration="0.37" data-volume="0.5" data-track-index="7"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -34,16 +34,21 @@ def publish(env, pkg):
     if sched:
         published = False  # a scheduled post must be uploaded unpublished
     video = pkg["_video_path"]
+    # Optional: let FB pull the file server-side from a public URL (avoids the single-shot
+    # multipart "Video Upload Time Out", err 390/1363030, on the local upload). If file_url is
+    # set we use the graph host; otherwise we direct-upload the local file to graph-video.
+    file_url = (pkg.get("file_url") or "").strip()
+    endpoint = ("https://graph.facebook.com/v21.0" if file_url else GRAPH_VIDEO)
 
-    c.log(f"Facebook: direct-uploading {video} to page {page_id} "
+    c.log(f"Facebook: {'pull-from-url' if file_url else 'direct-uploading'} to page {page_id} "
           + (f"(scheduled for {int(sched)})" if sched else f"(published={published})") + "...")
     cmd = [
         "curl", "-sS", "--max-time", "900", "-X", "POST",
-        f"{GRAPH_VIDEO}/{page_id}/videos",
+        f"{endpoint}/{page_id}/videos",
         "-F", f"access_token={token}",
         "-F", f"description={desc}",
         "-F", f"published={'true' if published else 'false'}",
-        "-F", f"source=@{video}",
+        "-F", (f"file_url={file_url}" if file_url else f"source=@{video}"),
     ]
     if sched:
         cmd += ["-F", f"scheduled_publish_time={int(sched)}"]

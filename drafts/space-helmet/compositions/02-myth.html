@@ -1,0 +1,57 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #f4f7ff; }
+    .clip { position: absolute; }
+    #m-label { left: 0; top: 470px; width: 1080px; text-align: center;
+               font-weight: 800; font-size: 40px; letter-spacing: 0.22em; color: #9aa3c4; }
+    #m-myth { left: 60px; top: 720px; width: 960px; text-align: center;
+              font-weight: 900; font-size: 128px; line-height: 1.02; letter-spacing: -0.02em; }
+    #m-myth .big { color: #ff4d4d; }
+    #m-strike { position: absolute; left: 90px; top: 858px; width: 900px; height: 20px; }
+    #m-strike .bar { fill: #ff4d4d; transform-box: fill-box; transform-origin: left center; }
+    #m-truth { left: 0; top: 1120px; width: 1080px; text-align: center; }
+    #m-truth .pill { display: inline-block; font-weight: 900; font-size: 96px; letter-spacing: -0.01em;
+                     color: #06070d; background: #5ee7ff; padding: 14px 52px 20px; border-radius: 28px; }
+  </style>
+
+  <div id="root" data-composition-id="myth" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div id="stage" style="position:absolute; inset:0;">
+      <div class="clip" id="m-label" data-start="0" data-duration="4">FILMON MEIN —</div>
+
+      <div class="clip" id="m-myth" data-start="0.2" data-duration="3.8">
+        INSAAN <span class="big">PHAT</span> JAATA HAI
+      </div>
+
+      <svg class="clip" id="m-strike" data-start="1.5" data-duration="2.5" viewBox="0 0 900 20" preserveAspectRatio="none">
+        <rect class="bar" x="0" y="4" width="900" height="12" rx="6"/>
+      </svg>
+
+      <div class="clip" id="m-truth" data-start="2.7" data-duration="1.3"><span class="pill">SACH? NAHI.</span></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      // whip-in of the whole stage (hard cut from scene 1 → smear settles)
+      tl.fromTo("#stage", { x: 120, filter: "blur(14px)", opacity: 0 },
+                          { x: 0, filter: "blur(0px)", opacity: 1, duration: 0.26, ease: "power3.out" }, 0);
+
+      // myth line settles
+      tl.fromTo("#m-myth", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "power4.out" }, 0.2);
+      // the movie "explosion" claim — a quick red shake on PHAT
+      tl.fromTo("#m-myth .big", { scale: 1 }, { scale: 1.12, duration: 0.12, ease: "power2.out", yoyo: true, repeat: 1 }, 0.7);
+
+      // red strike draws across — the myth is killed
+      tl.fromTo("#m-strike .bar", { scaleX: 0 }, { scaleX: 1, duration: 0.34, ease: "power3.inOut" }, 1.5);
+
+      // truth stamps over it
+      tl.fromTo("#m-truth .pill", { scale: 2.1, opacity: 0, rotation: -6 },
+                                  { scale: 1, opacity: 1, rotation: -2, duration: 0.24, ease: "power4.in" }, 2.7);
+      tl.to("#m-truth .pill", { rotation: 0, duration: 0.3, ease: "back.out(2)" }, 2.94);
+
+      window.__timelines["myth"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,62 @@
+{
+ "total": 4.364,
+ "fps": 24,
+ "w": 2160,
+ "h": 3840,
+ "plates": {
+  "s1": {
+   "prompt": "a steaming cup of coffee on a wooden table, warm light",
+   "seed": 1
+  },
+  "s2": {
+   "prompt": "green rolling hills at sunrise, god rays",
+   "seed": 2
+  }
+ },
+ "shots": [
+  [
+   "c01",
+   0.0,
+   1.944,
+   "s1",
+   "push_in"
+  ],
+  [
+   "c02",
+   1.944,
+   4.364,
+   "s2",
+   "pan_right"
+  ]
+ ],
+ "captions": [
+  [
+   0.4,
+   1.8439999999999999,
+   "ek test",
+   "test"
+  ],
+  [
+   2.144,
+   4.264,
+   "doosri line",
+   "line"
+  ]
+ ],
+ "overlays": [
+  {
+   "type": "headline",
+   "id": "o-h",
+   "start": 0.2,
+   "dur": 2.0,
+   "text": "Test <hl>headline</hl>"
+  }
+ ],
+ "cues_extra": [
+  {
+   "t": 0.5,
+   "type": "pop",
+   "gain": 0.8
+  }
+ ]
+}

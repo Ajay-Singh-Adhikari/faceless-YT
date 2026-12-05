@@ -1,0 +1,68 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #f4f7ff; }
+    .clip { position: absolute; }
+    #earth2 { left: -340px; bottom: -360px; width: 820px; height: 820px; }
+    #astro2 { left: 50%; top: 40%; width: 420px; height: 520px; margin-left: -210px; margin-top: -260px; }
+    #ring { position: absolute; left: 210px; top: 118px; width: 0; height: 0; }
+    #p-top { left: 0; top: 215px; width: 1080px; text-align: center; font-weight: 900; font-size: 104px; letter-spacing: -0.02em; }
+    #p-bot { left: 0; top: 1150px; width: 1080px; text-align: center; }
+    #p-bot .line { font-weight: 900; font-size: 100px; letter-spacing: -0.02em; }
+    #p-bot .acc { color: #5ee7ff; }
+  </style>
+
+  <div id="root" data-composition-id="payoff" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <svg class="clip" id="earth2" data-start="0" data-duration="5" viewBox="0 0 820 820" fill="none">
+      <defs><radialGradient id="eg2" cx="32%" cy="30%" r="80%">
+        <stop offset="0%" stop-color="#2a5bd7"/><stop offset="55%" stop-color="#13306e"/><stop offset="100%" stop-color="#0a1330"/>
+      </radialGradient></defs>
+      <circle cx="410" cy="410" r="408" fill="url(#eg2)"/>
+      <circle cx="410" cy="410" r="408" fill="none" stroke="#5ee7ff" stroke-width="3" opacity="0.55"/>
+      <path d="M150 300 q120 40 250 10 q90 -20 170 20" stroke="#3f74e8" stroke-width="22" stroke-linecap="round" opacity="0.5"/>
+    </svg>
+
+    <div class="clip" id="astro2" data-start="0" data-duration="5">
+      <svg width="420" height="520" viewBox="0 0 420 520" fill="none">
+        <defs>
+          <linearGradient id="suit3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#c7cde0"/></linearGradient>
+          <radialGradient id="visor3" cx="38%" cy="30%" r="80%"><stop offset="0%" stop-color="#13306e"/><stop offset="70%" stop-color="#0b1228"/><stop offset="100%" stop-color="#070b18"/></radialGradient>
+        </defs>
+        <rect x="120" y="150" width="180" height="200" rx="34" fill="#aeb6d2"/>
+        <rect x="70" y="210" width="86" height="190" rx="43" fill="url(#suit3)" stroke="#aeb6d2" stroke-width="6"/>
+        <rect x="264" y="210" width="86" height="190" rx="43" fill="url(#suit3)" stroke="#aeb6d2" stroke-width="6"/>
+        <rect x="120" y="190" width="180" height="230" rx="56" fill="url(#suit3)" stroke="#aeb6d2" stroke-width="6"/>
+        <rect x="168" y="250" width="84" height="64" rx="14" fill="#0e1430"/>
+        <circle cx="190" cy="282" r="9" fill="#5ee7ff"/><circle cx="230" cy="282" r="9" fill="#ffb020"/>
+        <rect x="132" y="408" width="70" height="104" rx="30" fill="url(#suit3)" stroke="#aeb6d2" stroke-width="6"/>
+        <rect x="218" y="408" width="70" height="104" rx="30" fill="url(#suit3)" stroke="#aeb6d2" stroke-width="6"/>
+        <circle cx="210" cy="118" r="104" fill="#ffffff" stroke="#aeb6d2" stroke-width="8"/>
+        <circle cx="210" cy="118" r="78" fill="url(#visor3)"/>
+        <path d="M168 86 q30 -34 86 -14" stroke="#5ee7ff" stroke-width="7" stroke-linecap="round" opacity="0.8" fill="none"/>
+      </svg>
+      <svg id="ring" width="260" height="260" viewBox="0 0 260 260" style="position:absolute;left:80px;top:-12px;overflow:visible">
+        <circle cx="130" cy="130" r="118" fill="none" stroke="#5ee7ff" stroke-width="6"/>
+      </svg>
+    </div>
+
+    <div class="clip" id="p-top" data-start="0.3" data-duration="4.7">HELMET</div>
+    <div class="clip" id="p-bot" data-start="1.2" data-duration="3.8"><div class="line"><span class="acc">MAT</span> UTAARNA</div></div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#earth2", { yPercent: 8 }, { yPercent: 0, duration: 1.2, ease: "power2.out" }, 0);
+      tl.fromTo("#astro2", { scale: 0.95, y: 12 }, { scale: 1, y: 0, duration: 0.6, ease: "expo.out" }, 0);
+      tl.to("#astro2", { y: -12, duration: 1.8, ease: "sine.inOut" }, 0.8).to("#astro2", { y: 0, duration: 1.8, ease: "sine.inOut" }, 2.6);
+
+      // helmet "latch" — a cyan ring pulses out once
+      tl.fromTo("#ring", { scale: 0.6, opacity: 0.9, transformOrigin: "50% 50%" }, { scale: 1.25, opacity: 0, duration: 0.6, ease: "power2.out" }, 0.55);
+
+      tl.fromTo("#p-top", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.2, ease: "power4.out" }, 0.3);
+      tl.fromTo("#p-bot .line", { opacity: 0, filter: "blur(10px)", y: 16 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.24, ease: "power4.out" }, 1.2);
+      tl.fromTo("#p-bot .acc", { scale: 0.8 }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, 1.34);
+
+      window.__timelines["payoff"] = tl;
+    })();
+  </script>
+</template>

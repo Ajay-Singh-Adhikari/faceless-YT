@@ -1,0 +1,21 @@
+{
+  "voice": "hf_beta",
+  "speed": 1.0,
+  "lead": 0.3,
+  "outro": 0.8,
+  "gap": 0.2,
+  "emotion": "happy",
+  "music": "bed",
+  "lines": [
+    {
+      "text": "Ye ek chhota test hai.",
+      "say": "ये एक छोटा टेस्ट है।",
+      "caps": "ek chhota *test"
+    },
+    {
+      "text": "Doosri line yahan hai.",
+      "say": "दूसरी लाइन यहाँ है।",
+      "caps": "doosri *line"
+    }
+  ]
+}
