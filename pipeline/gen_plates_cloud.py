@@ -76,31 +76,40 @@ def main():
         print("PLATES DONE (stub)", flush=True)
         return 0
 
-    ok = 0
+    # 402 on the free tier = "slow down": back off hard and retry patiently.
+    BACKOFF = [25, 45, 70, 100, 140, 180]
+    ok, last_good = 0, None
     for idx, name in enumerate(want):
         if idx:
-            time.sleep(18)                   # respect the free anonymous rate limit
+            time.sleep(25)                   # spacing between plates
         spec = plates[name]
         prompt = spec["prompt"]
         seed = int(spec.get("seed", abs(hash(name)) % 100000))
         data = None
-        for attempt in (1, 2, 3, 4):
+        for attempt, wait in enumerate(BACKOFF, 1):
             try:
                 data = fetch(prompt, seed)
                 break
             except Exception as e:
-                print(f"{name} attempt {attempt}: {e}", flush=True)
-                time.sleep(18)
-        if not data:
-            print(f"ERROR: {name} failed after retries", file=sys.stderr)
+                print(f"{name} attempt {attempt}: {e} (wait {wait}s)", flush=True)
+                time.sleep(wait)
+        dest = out / f"{name}.png"
+        if data:
+            finish(data, Image, ImageFilter).save(dest)
+            last_good = dest
+            print(f"{name}: OK {len(data)/1024:.0f}KB seed={seed} -> {dest}", flush=True)
+            ok += 1
+        elif last_good is not None:
+            # graceful fallback: reuse the previous plate so one stubborn fetch
+            # doesn't waste the whole build. Logged loudly for review.
+            Image.open(last_good).save(dest)
+            print(f"{name}: FALLBACK reused {last_good.name} (rate-limited out)", flush=True)
+        else:
+            print(f"ERROR: {name} failed and no prior plate to reuse", file=sys.stderr)
             return 1
-        finish(data, Image, ImageFilter).save(out / f"{name}.png")
-        kb = len(data) / 1024
-        print(f"{name}: OK {kb:.0f}KB seed={seed} -> {out / (name + '.png')}", flush=True)
-        ok += 1
 
-    print(f"PLATES DONE {ok}/{len(want)} at {W}x{H}", flush=True)
-    return 0 if ok == len(want) else 1
+    print(f"PLATES DONE {ok}/{len(want)} fetched ({len(want)-ok} fallback) at {W}x{H}", flush=True)
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":

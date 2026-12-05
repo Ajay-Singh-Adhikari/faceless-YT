@@ -12,10 +12,12 @@ end-card CTA. Deterministic — no fabrication, timings come straight from the v
 from __future__ import annotations
 
 import json
+import math
 import sys
 from pathlib import Path
 
 FPS, W, H = 24, 2160, 3840
+MAX_PLATES = 6   # cap network fetches: the free image tier is rate-limited
 KB = ["push_in_slow", "pan_right", "zoom_out", "push_in", "pan_left",
       "pan_up", "push_in_fast", "pan_down"]
 
@@ -46,10 +48,15 @@ def main():
         print(f"ERROR: {n} script lines vs {len(tlines)} voiced lines", file=sys.stderr)
         return 1
 
+    # group adjacent lines so we fetch at most MAX_PLATES images (rate-limit safe);
+    # each line still gets its own Ken-Burns shot, sharing its group's plate.
+    gsize = max(1, math.ceil(n / MAX_PLATES))
+    nplates = math.ceil(n / gsize)
     plates, shots, captions = {}, [], []
+    for p in range(nplates):
+        plates[f"p{p:02d}"] = {"prompt": slines[p * gsize]["visual"], "seed": 1001 + p}
     for i in range(n):
-        name = f"p{i:02d}"
-        plates[name] = {"prompt": slines[i]["visual"], "seed": 1001 + i}
+        name = f"p{i // gsize:02d}"
         start = 0.0 if i == 0 else round(float(tlines[i]["start"]), 3)
         end = total if i == n - 1 else round(float(tlines[i + 1]["start"]), 3)
         shots.append([f"c{i:02d}", start, end, name, KB[i % len(KB)]])
