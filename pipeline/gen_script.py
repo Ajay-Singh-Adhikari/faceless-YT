@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""gen_script.py — autonomous Hinglish script writer (cloud, $0).
+
+The missing "writing brain" of the cloud pipeline. Calls the free Gemini API
+(key in env GEMINI_API_KEY) to produce ONE fresh faceless-short script in the
+exact schema the HyperFrames build engine consumes (see builds/_smoke/script.json):
+
+    { voice, speed, lead, outro, gap, emotion, music, lines:[{text,say,caps}] }
+
+Rules baked into the prompt (from the channel brain / CLAUDE.md):
+  - Hinglish ONLY: `say` = Devanagari (for TTS), `text` = Roman Hinglish,
+    `caps` = 1-3 Roman words with exactly one *starred accent word.
+  - Science / "kya hota hai" curiosity short, ~9-12 lines, ~30-45s.
+  - Hook line (line 1) is a statement, NOT a question, no "aaj"/"dosto"/"AI".
+  - NEVER the words "AI"/"faceless"/"artificial" anywhere a viewer sees.
+  - A fresh topic NOT already in pipeline/used-topics.log.
+  - emotion in {happy,sad,mysterious,epic,calm,tense}; voice random hf_beta/hm_omega.
+
+Pure stdlib (urllib) so it runs on a free Actions runner with no pip install.
+
+    GEMINI_API_KEY=... python3 -u pipeline/gen_script.py [--out script.json] [--topic "..."]
+
+Exit 0 + writes the file on success; non-zero with a clear reason otherwise.
+It never fabricates a script locally — if Gemini can't be reached it fails loudly.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import random
+import re
+import sys
+import urllib.error
+import urllib.request
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+USED_TOPICS = os.path.join(REPO, "pipeline", "used-topics.log")
+API = "https://generativelanguage.googleapis.com/v1beta"
+DEVANAGARI = re.compile(r"[ऀ-ॿ]")
+BANNED = ("ai", "faceless", "artificial intelligence")
+EMOTIONS = {"happy", "sad", "mysterious", "epic", "calm", "tense"}
+
+
+def _get(url, timeout=60):
+    req = urllib.request.Request(url, headers={"User-Agent": "addy-script/1.0"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read())
+
+
+def _post(url, body, timeout=120):
+    data = json.dumps(body).encode()
+    req = urllib.request.Request(
+        url, data=data, headers={"Content-Type": "application/json",
+                                 "User-Agent": "addy-script/1.0"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read())
+
+
+def pick_model(key):
+    """Prove the key works AND discover the best available flash model."""
+    data = _get(f"{API}/models?key={key}")
+    usable = [m["name"].split("/")[-1] for m in data.get("models", [])
+              if "generateContent" in m.get("supportedGenerationMethods", [])]
+    if not usable:
+        raise RuntimeError("key works but no model supports generateContent")
+    pref = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-flash-latest",
+            "gemini-2.5-flash-lite", "gemini-2.0-flash-001"]
+    for p in pref:
+        if p in usable:
+            return p, usable
+    flash = [m for m in usable if "flash" in m and "lite" not in m] or usable
+    return flash[0], usable
+
+
+def recent_topics(n=80):
+    try:
+        with open(USED_TOPICS, encoding="utf-8") as f:
+            lines = [ln.strip() for ln in f if ln.strip()]
+        return lines[-n:]
+    except FileNotFoundError:
+        return []
+
+
+def build_prompt(voice, avoid, topic=None):
+    avoid_block = "\n".join(f"- {t}" for t in avoid) or "- (none yet)"
+    topic_line = (f'Use EXACTLY this topic: "{topic}".' if topic else
+                  "Pick ONE fresh, specific, genuinely surprising science / body / nature "
+                  '"kya hota hai" topic (what happens when...). It must NOT duplicate any '
+                  "topic in the AVOID list.")
+    return f"""You write scripts for a Hinglish faceless YouTube Shorts channel about
+surprising science / body / nature facts. Write ONE complete short script.
+
+{topic_line}
+
+HARD RULES (breaking any = rejected):
+- Hinglish, spoken casual Delhi style. For EACH line give three fields:
+  - "text": the line in Roman Hinglish (what it sounds like), e.g. "Neend mein dimaag safai karta hai."
+  - "say": the SAME line in correct Devanagari for the TTS, e.g. "नींद में दिमाग सफाई करता है।"
+  - "caps": 1 to 3 Roman words pulled from that line for the on-screen caption, with EXACTLY ONE
+    word wrapped in a leading star as the accent, e.g. "dimaag *safai".
+- Line 1 is the HOOK: a punchy STATEMENT (never a question), no "aaj", no "dosto", under ~12 words,
+  promising something surprising.
+- 9 to 12 lines total. Each line one short spoken sentence (~2-4s). Build curiosity, pay it off,
+  last line is a soft curiosity CTA (e.g. "aur bhi hairan karne wali baatein? follow karo.").
+- Every fact must be ACCURATE and real. Family-safe. Honest (no "you won't believe").
+- NEVER use the words "AI", "artificial intelligence", or "faceless" anywhere.
+- Devanagari spelling must be correct (e.g. sneeze = छींक not चींक, mouth = मुँह).
+
+AVOID these already-used topics:
+{avoid_block}
+
+Return ONLY a JSON object, no markdown, in EXACTLY this shape:
+{{
+  "topic": "<short english label of the topic>",
+  "emotion": "<one of: happy, sad, mysterious, epic, calm, tense>",
+  "lines": [
+    {{"text": "...", "say": "...", "caps": "... *..."}}
+  ]
+}}
+The "emotion" is the dominant mood of the story (drives the background music)."""
+
+
+def generate(key, model, prompt):
+    body = {"contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"responseMimeType": "application/json",
+                                 "temperature": 1.05, "maxOutputTokens": 2048}}
+    resp = _post(f"{API}/models/{model}:generateContent?key={key}", body)
+    cands = resp.get("candidates") or []
+    if not cands:
+        raise RuntimeError(f"no candidates (feedback={resp.get('promptFeedback')})")
+    parts = cands[0].get("content", {}).get("parts") or []
+    txt = "".join(p.get("text", "") for p in parts).strip()
+    if not txt:
+        raise RuntimeError(f"empty text (finishReason={cands[0].get('finishReason')})")
+    return json.loads(txt)
+
+
+def validate(obj):
+    """Hard gate — raise on anything that would make a defective video."""
+    lines = obj.get("lines")
+    if not isinstance(lines, list) or not (8 <= len(lines) <= 13):
+        raise ValueError(f"need 8-13 lines, got {len(lines) if isinstance(lines,list) else 'none'}")
+    emo = obj.get("emotion", "").lower()
+    if emo not in EMOTIONS:
+        raise ValueError(f"bad emotion {emo!r}")
+    for i, ln in enumerate(lines, 1):
+        for fld in ("text", "say", "caps"):
+            if not ln.get(fld, "").strip():
+                raise ValueError(f"line {i}: empty {fld}")
+        if not DEVANAGARI.search(ln["say"]):
+            raise ValueError(f"line {i}: 'say' is not Devanagari: {ln['say']!r}")
+        if "*" not in ln["caps"]:
+            raise ValueError(f"line {i}: 'caps' has no *accent word: {ln['caps']!r}")
+        blob = f"{ln['text']} {ln['caps']}".lower()
+        for b in BANNED:
+            if re.search(rf"\b{re.escape(b)}\b", blob):
+                raise ValueError(f"line {i}: banned word {b!r}")
+    return emo
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=os.path.join(REPO, "script.json"))
+    ap.add_argument("--topic", default=None)
+    ap.add_argument("--voice", default=None, help="hf_beta|hm_omega (default: random)")
+    args = ap.parse_args()
+
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key:
+        print("ERROR: GEMINI_API_KEY not set", file=sys.stderr)
+        return 2
+
+    voice = args.voice or random.choice(["hf_beta", "hm_omega"])
+    model, usable = pick_model(key)
+    print(f"gemini: key OK, {len(usable)} models; using {model}; voice {voice}", flush=True)
+
+    prompt = build_prompt(voice, recent_topics(), args.topic)
+    obj = None
+    for attempt in (1, 2, 3):
+        try:
+            obj = generate(key, model, prompt)
+            emotion = validate(obj)
+            break
+        except (ValueError, json.JSONDecodeError) as e:
+            print(f"attempt {attempt}: invalid script ({e}) — retrying", flush=True)
+            obj = None
+    if obj is None:
+        print("ERROR: Gemini did not return a valid script after 3 tries", file=sys.stderr)
+        return 1
+
+    script = {"voice": voice, "speed": 1.0, "lead": 0.3, "outro": 0.8, "gap": 0.2,
+              "emotion": emotion, "music": "bed",
+              "lines": [{"text": ln["text"].strip(), "say": ln["say"].strip(),
+                         "caps": ln["caps"].strip()} for ln in obj["lines"]]}
+    with open(args.out, "w", encoding="utf-8") as f:
+        json.dump(script, f, ensure_ascii=False, indent=2)
+
+    print(f"\nSCRIPT_OK topic={obj.get('topic')!r} emotion={emotion} "
+          f"lines={len(script['lines'])} voice={voice}", flush=True)
+    print(f"  wrote {args.out}", flush=True)
+    print("  hook:", script["lines"][0]["text"], flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
