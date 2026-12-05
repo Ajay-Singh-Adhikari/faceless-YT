@@ -23,6 +23,16 @@ mistake log live in `pipeline/channel-mind.md`; these are the hard rules that mu
   upscale with `finish_hq.sh … 2160`. Covers: scaled to 1080×1920 so they stay under the 2 MB thumbnail limit.
   (See channel-mind.md entry #12 + the `render-quality-full-res` memory.)
 
+## Long-form lane (`/long-post`) — LOCKED SPEC (owner, 2026-12-05)
+- **Length: 8–10 minutes.** `/long-post` builds a true long-form story (~480–600s), NOT a short. Folklore,
+  mythology, desi relatable, comedy, or any narrated story with an arc that sustains the runtime.
+- **Frame: 9:16 vertical, native 4K (2160×3840).** `plan.json` uses `w: 2160, h: 3840`; verify `ffprobe`
+  width = 2160 AND height = 3840 (and duration ≈ 480–600s) before staging. Wrong ratio or 1080p = defect, reject it.
+- **Target: YOUTUBE ONLY.** Do NOT stage, host, or publish `/long-post` videos to Instagram or Facebook. Stage
+  only `video.mp4` (4K) + `cover.jpg` + `youtube.json`; on "post it now" upload to YouTube only. (IG/FB stay the
+  cross-post targets for the SHORT lanes `/post` + `/anim-post` only.)
+- Full spec: `~/.claude/skills/long-post/SKILL.md` + `pipeline/long-post-pipeline.md`.
+
 ## Reporting & learning
 - **Log every issue the user reports into the mistakes database** — `pipeline/channel-mind.md` §3 (and
   `brain/11-feedback-mistakes.md`): what happened, root cause, and a permanent prevention rule. Then fix the
