@@ -1,15 +1,14 @@
 {
   "date": "2026-12-05",
-  "generated_at": "2026-12-05T17:51:57",
+  "generated_at": "2026-12-05T18:34:30",
   "orchestrator_phase": 0,
   "mode": "dry-run",
   "publish_enabled": false,
   "registry_version": "0.1.0",
   "hard_daily_post_ceiling": 3,
   "summary": {
-    "planned": 5,
-    "skipped": 4,
-    "blocked": 1
+    "planned": 7,
+    "skipped": 3
   },
   "skills": [
     {
@@ -29,10 +28,10 @@
       "order": 20,
       "env": "cloud",
       "responsibility": "Pull per-video views, watch-time, retention, CTR, subs, engagement from YouTube.",
-      "implemented": false,
-      "enabled": false,
-      "status": "skipped",
-      "reason": "owner: authorize yt-analytics.readonly OAuth scope (brain/18 \u00a77)"
+      "implemented": true,
+      "enabled": true,
+      "status": "planned",
+      "reason": "would run (dry-run: not executed in Phase 0)"
     },
     {
       "id": "content-strategy",
@@ -42,8 +41,8 @@
       "responsibility": "Recommend the next content (lane, topic, hook, packaging) from history + analytics + competitor intel.",
       "implemented": true,
       "enabled": true,
-      "status": "blocked",
-      "reason": "dependencies not enabled: analytics"
+      "status": "planned",
+      "reason": "would run (dry-run: not executed in Phase 0)"
     },
     {
       "id": "performance-logging",

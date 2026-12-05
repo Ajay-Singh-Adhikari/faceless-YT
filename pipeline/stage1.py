@@ -57,9 +57,18 @@ def run_post_planning(date: str | None = None, ledger_path: str = sg.DEFAULT_LED
     return "ok", os.path.relpath(out, REPO), detail
 
 
+def run_analytics(date: str | None = None) -> tuple[str, str, str]:
+    """Skill 1 — Daily Channel Intelligence. Pulls real per-video metrics (read-only,
+    no publishing). Delegates to analytics_pull so the orchestrator can run it too.
+    Note: this is the slow Stage-1 skill (~minutes — one API call per recent video)."""
+    import analytics_pull
+    return analytics_pull.run(date)
+
+
 # dispatch table the orchestrator uses for safe execution
 SAFE_EXEC = {
     "post-planning": run_post_planning,
+    "analytics": run_analytics,
 }
 
 

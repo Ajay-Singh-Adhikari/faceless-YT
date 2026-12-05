@@ -48,12 +48,11 @@
       "retries": 2,
       "success_criteria": "metrics file written with per-video rows",
       "failure_handling": "log gap; downstream strategy runs on last-known metrics",
-      "entry": {"kind": "python", "cmd": "pipeline/analytics_pull.py (NOT YET BUILT)"},
+      "entry": {"kind": "python", "cmd": "pipeline/analytics_pull.py"},
       "stage": 1,
       "order": 20,
-      "implemented": false,
-      "enabled": false,
-      "blocked_by": "owner: authorize yt-analytics.readonly OAuth scope (brain/18 §7)"
+      "implemented": true,
+      "enabled": true
     },
     {
       "id": "content-strategy",
@@ -188,7 +187,7 @@
       "order": 95,
       "implemented": false,
       "enabled": false,
-      "blocked_by": "depends on analytics (owner OAuth scope)"
+      "blocked_by": "not yet implemented (Phase 5); needs >=1-2 weeks of accumulated metrics history"
     },
     {
       "id": "weekly-reporter",
