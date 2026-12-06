@@ -96,6 +96,35 @@ def model_candidates(key):
     return ordered + rest, usable
 
 
+_STOP = set((
+    "the a an of in on to is are and or for with from this that what why how when kya hai kyun "
+    "par ka ke ki hota hain baad se mein ho jaata jaati htain your you our behind science real "
+    "about does do happens happen when after before into"
+).split())
+
+
+def _content_words(s):
+    return {w for w in re.findall(r"[a-z]+", (s or "").lower()) if len(w) > 3 and w not in _STOP}
+
+
+def too_similar(topic, recents, thresh=0.4):
+    """True if `topic` substantially overlaps a recent one (stops theme clustering,
+    e.g. a 3rd 'brain freeze' under a new title). Content-word Jaccard."""
+    tw = _content_words(topic)
+    if not tw:
+        return False
+    for r in recents:
+        rw = _content_words(r)
+        if not rw:
+            continue
+        inter = len(tw & rw)
+        if inter and inter / len(tw | rw) >= thresh:
+            return True
+        if inter >= 2 and inter >= len(tw) - 1:   # new topic is a near-subset of a past one
+            return True
+    return False
+
+
 def recent_topics(n=80):
     try:
         with open(USED_TOPICS, encoding="utf-8") as f:
@@ -109,8 +138,12 @@ def build_prompt(voice, avoid, topic=None, brief=""):
     avoid_block = "\n".join(f"- {t}" for t in avoid) or "- (none yet)"
     topic_line = (f'Use EXACTLY this topic: "{topic}".' if topic else
                   "Pick ONE fresh, specific, genuinely surprising science / body / nature "
-                  '"kya hota hai" topic (what happens when...). It must NOT duplicate any '
-                  "topic in the AVOID list, and it should follow the PERFORMANCE SIGNAL below.")
+                  '"kya hota hai" topic (what happens when...). CRITICAL: the core phenomenon '
+                  "must be COMPLETELY DIFFERENT from every item in the AVOID list AND from every "
+                  "example in the PERFORMANCE SIGNAL. Match the winners' curiosity *shape and energy*, "
+                  "never their *subject* — if brain-freeze, goosebumps, yawning, dizziness, hiccups, "
+                  "sneezing (or anything already listed) appears there, it is OFF-LIMITS. Choose a "
+                  "genuinely new body/nature/science phenomenon not covered before.")
     signal_block = (f"\n{brief}\n" if brief else "")
     return f"""You write scripts for a Hinglish faceless YouTube Shorts channel about
 surprising science / body / nature facts. Write ONE complete short script.
@@ -224,7 +257,8 @@ def main():
         except Exception as e:
             print(f"insights unavailable ({e}) — writing unguided", flush=True)
 
-    prompt = build_prompt(voice, recent_topics(), args.topic, brief)
+    recent = recent_topics()
+    prompt = build_prompt(voice, recent, args.topic, brief)
     obj = emotion = model = None
     # find a model that actually answers, then get a valid script from it
     for cand in candidates[:6]:
@@ -232,6 +266,8 @@ def main():
             try:
                 cand_obj = generate(key, cand, prompt)
                 emotion = validate(cand_obj)
+                if not args.topic and too_similar(cand_obj.get("topic", ""), recent):
+                    raise ValueError(f"topic too similar to a recent one: {cand_obj.get('topic')!r}")
                 obj, model = cand_obj, cand
                 break
             except (ValueError, json.JSONDecodeError) as e:

@@ -1,0 +1,81 @@
+name: publish-scheduled
+
+# Cadence-controlled publisher (the ONLY workflow that posts to live accounts on schedule).
+# Twice a day it takes the OLDEST staged short from pending/ and publishes it to YouTube
+# (priority) + Facebook + Instagram, then archives it to posted/. Double-post guarded.
+# YouTube failure fails the run (so it gets attention); Facebook + Instagram are best-effort.
+# Cadence is intentionally healthy (2/day) — over-posting throttled the channel before.
+on:
+  schedule:
+    - cron: '30 3 * * *'    # 09:00 IST
+    - cron: '30 11 * * *'   # 17:00 IST
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-scheduled
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: System deps (ffmpeg for thumbs/integrity)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Write pipeline/.env from secrets
+        run: |
+          cat > pipeline/.env <<'EOF'
+          YT_CLIENT_ID=${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET=${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN=${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY=public
+          IG_USER_ID=${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN=${{ secrets.IG_ACCESS_TOKEN }}
+          FB_PAGE_ID=${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN=${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          CLOUDINARY_CLOUD_NAME=${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_UPLOAD_PRESET=${{ secrets.CLOUDINARY_UPLOAD_PRESET }}
+          PIPELINE_ARMED=yes
+          EOF
+
+      - name: Publish the oldest staged short to all platforms
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ENTRY="$(ls pending/*.json 2>/dev/null | sort | head -1)"
+          if [ -z "$ENTRY" ]; then
+            echo "::warning title=Backlog empty::no staged short to publish this slot (production will refill)"
+            exit 0
+          fi
+          echo "publishing oldest backlog entry: $ENTRY"
+          PUBRC=0
+          python3 -u pipeline/promote_cloud.py "$ENTRY" || PUBRC=$?
+          rm -f pipeline/.env
+          git config user.name "Ajay Singh Adhikari"
+          git config user.email "ajaysinghadhikari697@gmail.com"
+          BN="$(basename "$ENTRY")"
+          if [ "$PUBRC" = "0" ]; then
+            mkdir -p posted
+            git mv "$ENTRY" "posted/$BN"
+            MSG="Record published short ($BN)"
+          else
+            git add "$ENTRY"
+            MSG="Update posted-state ($BN) — YouTube failed, retry pending"
+          fi
+          git diff --cached --quiet || git commit -m "$MSG"
+          ok=
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin main; then ok=1; break; fi
+            echo "push attempt $i failed; retrying..."; sleep 5
+          done
+          [ -n "$ok" ] || { echo "::error title=Publish push failed::could not record state"; exit 1; }
+          [ "$PUBRC" = "0" ] || { echo "::error title=YouTube publish failed::see log (likely token)"; exit 1; }

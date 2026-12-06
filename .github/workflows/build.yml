@@ -5,13 +5,14 @@ name: build-short
 # -> HyperFrames compose -> procedural mix -> native-4K render -> cover. It PUBLISHES
 # NOTHING: the finished short is uploaded as an artifact for the owner to review.
 # Nothing here uploads to YouTube/IG/FB — that stays gated behind publish_enabled.
-# AUTONOMY SWITCH (ARMED 2026-12-06): auto-builds + stages ONE short per day into pending/
-# for review. The scheduled run is treated as stage=yes by the steps below. It still
-# PUBLISHES NOTHING — only staging to pending/; going live stays gated behind arm-publish.yml
-# (manual + typed POST). To pause autonomy, comment out the `- cron:` line.
+# PRODUCTION (ARMED 2026-12-06): the all-day backlog producer. Builds a fresh 4K short and
+# STAGES it into pending/ (hosted on GitHub Releases). It PUBLISHES NOTHING — publishing is a
+# separate cadence-controlled workflow (publish.yml). Runs every 8h but SKIPS when the backlog
+# already has >=3 staged shorts (the gate job), so it never over-produces. Manual dispatch
+# always builds. To pause production, comment out the `- cron:` line.
 on:
   schedule:
-    - cron: '0 6 * * *'   # 06:00 UTC = 11:30 IST (after the 00:30 IST intelligence pull)
+    - cron: '0 */8 * * *'   # every 8h — backlog producer (gated by current pending count)
   workflow_dispatch:
     inputs:
       topic:
@@ -31,7 +32,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.g.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: g
+        run: |
+          # manual dispatch always builds; scheduled production only when backlog has room
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "go=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
+          N="$(ls pending/*.json 2>/dev/null | wc -l | tr -d ' ')"
+          echo "current backlog: ${N:-0} staged short(s)"
+          if [ "${N:-0}" -lt 3 ]; then echo "go=yes" >> "$GITHUB_OUTPUT"; else echo "go=no" >> "$GITHUB_OUTPUT"; echo "backlog full — skipping this production run"; fi
+
   build:
+    needs: gate
+    if: ${{ needs.gate.outputs.go == 'yes' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
@@ -89,8 +106,20 @@ jobs:
           DUR="$(ffprobe -v error -show_entries format=duration -of csv=p=0 renders/final.mp4)"
           echo "rendered width=$WIDTH dur=$DUR"
           [ "$WIDTH" = "2160" ] || { echo "::error title=Not 4K::width=$WIDTH (want 2160)"; exit 1; }
-          CT="$(python3 -c "print(max(1.0, float('$DUR')*0.4))")"
-          ffmpeg -y -ss "$CT" -i renders/final.mp4 -frames:v 1 -vf scale=1080:1920 -q:v 2 renders/cover.jpg
+          # cover: sample several frames and keep the BRIGHTEST (no more dim covers)
+          best=""; bestL=-1
+          for f in 0.20 0.35 0.50 0.65 0.80; do
+            T="$(python3 -c "print(max(1.0, float('$DUR')*$f))")"
+            ffmpeg -y -ss "$T" -i renders/final.mp4 -frames:v 1 -vf scale=1080:1920 -q:v 2 "renders/c_$f.jpg" 2>/dev/null || continue
+            L="$(ffmpeg -hide_banner -nostats -i "renders/c_$f.jpg" -vf "signalstats,metadata=print:key=lavfi.signalstats.YAVG" -f null - 2>&1 | grep -Eo 'YAVG=[0-9.]+' | head -1 | cut -d= -f2)"
+            L="${L%.*}"; L="${L:-0}"
+            echo "cover candidate t=$f -> YAVG=$L"
+            if [ "$L" -gt "$bestL" ]; then bestL="$L"; best="renders/c_$f.jpg"; fi
+          done
+          if [ -n "$best" ]; then cp "$best" renders/cover.jpg; else
+            ffmpeg -y -ss "$(python3 -c "print(max(1.0,float('$DUR')*0.5))")" -i renders/final.mp4 -frames:v 1 -vf scale=1080:1920 -q:v 2 renders/cover.jpg
+          fi
+          echo "cover chosen: ${best:-fallback} (YAVG~$bestL)"
 
       - name: QA integrity gate (reject frozen / silent / truncated / black cover)
         run: |
@@ -141,52 +170,4 @@ jobs:
             echo "push attempt $i failed; retrying..."; sleep 5
           done
           [ -n "$ok" ] || { echo "::error title=Stage push failed::could not commit the pending entry"; exit 1; }
-
-      # --- FULLY AUTONOMOUS PUBLISH (scheduled daily runs ONLY) ---
-      # On the daily cron, publish the short just staged: YouTube-first (fails the run if YT
-      # fails so it gets attention), Facebook + Instagram best-effort. Double-post guarded.
-      # Manual dispatches never auto-publish — they only stage, for review via arm-publish.
-      - name: 10/10 Auto-publish the staged short (scheduled runs only)
-        if: ${{ github.event_name == 'schedule' }}
-        id: autopub
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          cat > pipeline/.env <<'EOF'
-          YT_CLIENT_ID=${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET=${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN=${{ secrets.YT_REFRESH_TOKEN }}
-          YT_PRIVACY=public
-          IG_USER_ID=${{ secrets.IG_USER_ID }}
-          IG_ACCESS_TOKEN=${{ secrets.IG_ACCESS_TOKEN }}
-          FB_PAGE_ID=${{ secrets.FB_PAGE_ID }}
-          FB_PAGE_ACCESS_TOKEN=${{ secrets.FB_PAGE_ACCESS_TOKEN }}
-          CLOUDINARY_CLOUD_NAME=${{ secrets.CLOUDINARY_CLOUD_NAME }}
-          CLOUDINARY_UPLOAD_PRESET=${{ secrets.CLOUDINARY_UPLOAD_PRESET }}
-          PIPELINE_ARMED=yes
-          EOF
-          ENTRY="$(ls -t pending/*.json | head -1)"
-          echo "auto-publishing $ENTRY"
-          PUBRC=0
-          python3 -u pipeline/promote_cloud.py "$ENTRY" --schedule || PUBRC=$?
-          rm -f pipeline/.env
-          git config user.name "Ajay Singh Adhikari"
-          git config user.email "ajaysinghadhikari697@gmail.com"
-          BN="$(basename "$ENTRY")"
-          if [ "$PUBRC" = "0" ]; then
-            mkdir -p posted
-            git mv "$ENTRY" "posted/$BN"
-            MSG="Record published short ($BN)"
-          else
-            git add "$ENTRY"
-            MSG="Update posted-state ($BN) — YouTube failed, retry pending"
-          fi
-          git add -f pipeline/used-topics.log 2>/dev/null || true
-          git diff --cached --quiet || git commit -m "$MSG"
-          ok=
-          for i in 1 2 3; do
-            if git pull --rebase --autostash origin main && git push origin main; then ok=1; break; fi
-            echo "push attempt $i failed; retrying..."; sleep 5
-          done
-          [ -n "$ok" ] || { echo "::error title=Publish push failed::could not record publish state"; exit 1; }
-          [ "$PUBRC" = "0" ] || { echo "::error title=YouTube publish failed::see log (likely token)"; exit 1; }
+          echo "Produced + staged. Publishing is handled separately by publish.yml at the set cadence."
