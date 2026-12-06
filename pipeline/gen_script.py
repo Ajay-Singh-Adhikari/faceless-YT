@@ -134,22 +134,35 @@ def recent_topics(n=80):
         return []
 
 
-def build_prompt(voice, avoid, topic=None, brief=""):
+def build_prompt(voice, avoid, topic=None, brief="", targets=None):
     avoid_block = "\n".join(f"- {t}" for t in avoid) or "- (none yet)"
-    topic_line = (f'Use EXACTLY this topic: "{topic}".' if topic else
-                  "Pick ONE fresh, specific, genuinely surprising science / body / nature "
-                  '"kya hota hai" topic (what happens when...). CRITICAL: the core phenomenon '
-                  "must be COMPLETELY DIFFERENT from every item in the AVOID list AND from every "
-                  "example in the PERFORMANCE SIGNAL. Match the winners' curiosity *shape and energy*, "
-                  "never their *subject* — if brain-freeze, goosebumps, yawning, dizziness, hiccups, "
-                  "sneezing (or anything already listed) appears there, it is OFF-LIMITS. Choose a "
-                  "genuinely new body/nature/science phenomenon not covered before.")
+    targets_block = ""
+    if targets and not topic:
+        tl = "\n".join(f"- {t}" for t in targets)
+        targets_block = (
+            "\nVIRAL TARGET TOPICS — these scored HIGHEST for demand in your niche right now "
+            "(mined from competitor breakout Shorts). Your #1 job is a VIRAL short, so BASE this "
+            "short on ONE of these (pick the one you can make most gripping), told in your OWN "
+            "original words — adapt, never copy a title verbatim. Prefer one NOT already in the "
+            f"AVOID list:\n{tl}\n")
+    if topic:
+        topic_line = f'Use EXACTLY this topic: "{topic}".'
+    elif targets:
+        topic_line = ("Choose ONE VIRAL TARGET TOPIC below and build an original, gripping short on it. "
+                      "It must NOT duplicate anything in the AVOID list.")
+    else:
+        topic_line = ("Pick ONE fresh, specific, genuinely surprising topic — Indian mythology "
+                      "(Ramayan/Mahabharat/puranic), OR science/body/nature \"kya hota hai\", OR a "
+                      "counterintuitive fact. It must be COMPLETELY DIFFERENT from every item in the "
+                      "AVOID list and the PERFORMANCE SIGNAL (match the winners' curiosity shape, never "
+                      "their subject).")
     signal_block = (f"\n{brief}\n" if brief else "")
-    return f"""You write scripts for a Hinglish faceless YouTube Shorts channel about
-surprising science / body / nature facts. Write ONE complete short script.
+    return f"""You write scripts for a Hinglish faceless YouTube Shorts channel. Your ONE goal is a
+VIRAL breakout short (mass appeal, maximum curiosity). Lanes: Indian mythology, surprising
+science/body/nature, and counterintuitive facts. Write ONE complete short script.
 
 {topic_line}
-{signal_block}
+{targets_block}{signal_block}
 
 HARD RULES (breaking any = rejected):
 - Hinglish, spoken casual Delhi style. For EACH line give FOUR fields:
@@ -168,11 +181,15 @@ HARD RULES (breaking any = rejected):
     do NOT write negations like "no people" or "no face". e.g. "swirling blue dream energy above an
     empty pillow in a dark room, rose-neon rim light, cinematic" or "extreme macro of a frozen water
     droplet cracking, cold blue light".
-- Line 1 is the HOOK: a punchy STATEMENT (never a question), no "aaj", no "dosto", under ~12 words,
-  promising something surprising.
-- 9 to 12 lines total. Each line one short spoken sentence (~2-4s). Build curiosity, pay it off,
-  last line is a soft curiosity CTA (e.g. "aur bhi hairan karne wali baatein? follow karo.").
-- Every fact must be ACCURATE and real. Family-safe. Honest (no "you won't believe").
+- Line 1 is the HOOK and it decides whether the short goes viral: a SCROLL-STOPPING statement
+  (never a question), no "aaj"/"dosto", under ~12 words, that opens an irresistible curiosity gap or
+  drops a shocking/counterintuitive claim a viewer MUST resolve. Specific and vivid, not generic.
+- 9 to 12 lines total. Each line one short spoken sentence (~2-4s). Keep EVERY line tight (no filler) —
+  front-load the payoff tension, hold it, pay it off; last line is a soft curiosity CTA
+  (e.g. "aur bhi hairan karne wali baatein? follow karo.").
+- For mythology: tell it as a gripping story beat (a secret, a curse, a hidden reason), accurate to the
+  source (Ramayan/Mahabharat/puranic); respectful, never mocking. Family-safe.
+- Every fact/story must be ACCURATE and real/faithful to the source. Family-safe. Honest (no "you won't believe").
 - NEVER use the words "AI", "artificial intelligence", or "faceless" anywhere.
 - Devanagari spelling must be correct (e.g. sneeze = छींक not चींक, mouth = मुँह).
 
@@ -249,16 +266,21 @@ def main():
     # self-improving edge: steer topic choice with the channel's own measured results
     # (from the daily intelligence loop). Optional — never block the write if it's absent.
     brief = ""
+    targets = []
     if not args.topic:
         try:
-            from insights import performance_brief
+            from insights import performance_brief, viral_targets
             brief = performance_brief()
-            print(f"insights: performance signal {'applied' if brief else 'not yet (too little data)'}", flush=True)
+            targets = viral_targets()
+            print(f"insights: perf signal {'on' if brief else 'off'}; "
+                  f"{len(targets)} mined viral targets", flush=True)
         except Exception as e:
             print(f"insights unavailable ({e}) — writing unguided", flush=True)
 
     recent = recent_topics()
-    prompt = build_prompt(voice, recent, args.topic, brief)
+    # don't hand the writer a viral target we've already made (keeps the loop fresh)
+    targets = [t for t in targets if not too_similar(t, recent)]
+    prompt = build_prompt(voice, recent, args.topic, brief, targets)
     obj = emotion = model = None
     # find a model that actually answers, then get a valid script from it
     for cand in candidates[:6]:

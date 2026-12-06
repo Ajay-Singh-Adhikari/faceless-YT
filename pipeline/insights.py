@@ -24,6 +24,21 @@ from datetime import datetime, timezone
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 METRICS = os.path.join(REPO, "state", "metrics")
+GROWTH_IDEAS = os.path.join(REPO, "pipeline", "growth-engine", "ranked-ideas.json")
+
+
+def viral_targets(top_n=12):
+    """The niche's current highest-demand topics, mined from competitor outliers by
+    growth.yml (scored in ranked-ideas.json, best 'wtd' first). These are PROVEN-demand
+    ideas to adapt into original shorts — the engine's path to a breakout. [] if none."""
+    try:
+        d = json.load(open(GROWTH_IDEAS, encoding="utf-8"))
+    except Exception:
+        return []
+    items = d if isinstance(d, list) else (d.get("ranked") or d.get("ideas") or [])
+    items = [i for i in items if isinstance(i, dict) and (i.get("title") or "").strip()]
+    items.sort(key=lambda x: x.get("wtd", x.get("score", 0)), reverse=True)
+    return [i["title"].strip() for i in items[:top_n]]
 MIN_AGE_DAYS = 2.0     # a video younger than this hasn't had a fair chance; ignore it
 MIN_SAMPLE = 10        # honesty gate: don't steer on fewer than this many judgeable videos
 
