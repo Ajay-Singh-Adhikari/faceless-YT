@@ -109,16 +109,18 @@ def recent_topics(n=80):
         return []
 
 
-def build_prompt(voice, avoid, topic=None):
+def build_prompt(voice, avoid, topic=None, brief=""):
     avoid_block = "\n".join(f"- {t}" for t in avoid) or "- (none yet)"
     topic_line = (f'Use EXACTLY this topic: "{topic}".' if topic else
                   "Pick ONE fresh, specific, genuinely surprising science / body / nature "
                   '"kya hota hai" topic (what happens when...). It must NOT duplicate any '
-                  "topic in the AVOID list.")
+                  "topic in the AVOID list, and it should follow the PERFORMANCE SIGNAL below.")
+    signal_block = (f"\n{brief}\n" if brief else "")
     return f"""You write scripts for a Hinglish faceless YouTube Shorts channel about
 surprising science / body / nature facts. Write ONE complete short script.
 
 {topic_line}
+{signal_block}
 
 HARD RULES (breaking any = rejected):
 - Hinglish, spoken casual Delhi style. For EACH line give FOUR fields:
@@ -217,7 +219,18 @@ def main():
     candidates, usable = model_candidates(key)
     print(f"gemini: key OK, {len(usable)} models; trying {candidates[:5]}; voice {voice}", flush=True)
 
-    prompt = build_prompt(voice, recent_topics(), args.topic)
+    # self-improving edge: steer topic choice with the channel's own measured results
+    # (from the daily intelligence loop). Optional — never block the write if it's absent.
+    brief = ""
+    if not args.topic:
+        try:
+            from insights import performance_brief
+            brief = performance_brief()
+            print(f"insights: performance signal {'applied' if brief else 'not yet (too little data)'}", flush=True)
+        except Exception as e:
+            print(f"insights unavailable ({e}) — writing unguided", flush=True)
+
+    prompt = build_prompt(voice, recent_topics(), args.topic, brief)
     obj = emotion = model = None
     # find a model that actually answers, then get a valid script from it
     for cand in candidates[:6]:
