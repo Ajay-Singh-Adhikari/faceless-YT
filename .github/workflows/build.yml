@@ -124,8 +124,10 @@ jobs:
         if: ${{ github.event.inputs.stage == 'yes' || github.event_name == 'schedule' }}
         run: python3 -u pipeline/package_cloud.py "$PROJ"
 
-      - name: 9/9 Stage for review (host on catbox + commit pending entry)
+      - name: 9/9 Stage for review (host on GitHub Release + commit pending entry)
         if: ${{ github.event.inputs.stage == 'yes' || github.event_name == 'schedule' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 -u pipeline/stage_cloud.py "$PROJ"
           git config user.name "Ajay Singh Adhikari"

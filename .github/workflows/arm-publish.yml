@@ -52,11 +52,15 @@ jobs:
           IG_ACCESS_TOKEN=${{ secrets.IG_ACCESS_TOKEN }}
           FB_PAGE_ID=${{ secrets.FB_PAGE_ID }}
           FB_PAGE_ACCESS_TOKEN=${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          CLOUDINARY_CLOUD_NAME=${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_UPLOAD_PRESET=${{ secrets.CLOUDINARY_UPLOAD_PRESET }}
           PIPELINE_ARMED=yes
           EOF
 
       - name: Publish the reviewed short
         working-directory: ${{ github.workspace }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           FLAG=""
           [ "${{ github.event.inputs.schedule }}" = "yes" ] && FLAG="--schedule"

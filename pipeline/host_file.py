@@ -73,6 +73,23 @@ def host(path, resource_type="video"):
         c.log(f"Hosted at: {url}")
         return url
 
+    if provider == "0x0":
+        # keyless, CI-friendly; retention scales with size (our ~60MB short keeps for months).
+        # 0x0.st refuses a blank/again User-Agent, so always send one.
+        cmd = ["curl", "-sS", "-A", "addy-uploader/1.0 (+shorts)",
+               "-F", f"file=@{path}", "https://0x0.st"]
+        out = subprocess.run(cmd, capture_output=True, text=True)
+        url = out.stdout.strip()
+        if not url.startswith("http"):
+            c.die(f"0x0 upload failed: {out.stdout[:300]} {out.stderr[:300]}")
+        head = subprocess.run(["curl", "-sSI", "-A", "addy-uploader/1.0", url],
+                              capture_output=True, text=True)
+        first = head.stdout.splitlines()[0] if head.stdout else ""
+        if "200" not in first and "206" not in first:
+            c.die(f"Hosted URL did not return 200: {first or head.stderr}\n{url}")
+        c.log(f"Hosted at: {url}")
+        return url
+
     if provider == "catbox":
         cmd = ["curl", "-sS", "-F", "reqtype=fileupload",
                "-F", f"fileToUpload=@{path}", CATBOX]

@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -24,6 +25,36 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import host_file  # noqa: E402
+
+# One rolling GitHub Release holds all staged media. Public, permanent, $0, uses the repo's
+# own token (no third-party host to be IP-blocked). Assets are named per-short so they never
+# collide. These are MEDIA assets, not code releases.
+MEDIA_TAG = "staged-media"
+
+
+def _repo():
+    r = os.environ.get("GITHUB_REPOSITORY")
+    if r:
+        return r
+    return subprocess.run(["gh", "repo", "view", "--json", "nameWithOwner", "-q", ".nameWithOwner"],
+                          capture_output=True, text=True).stdout.strip()
+
+
+def _ensure_release(tag):
+    if subprocess.run(["gh", "release", "view", tag],
+                      capture_output=True, text=True).returncode != 0:
+        subprocess.run(["gh", "release", "create", tag, "--title", "Staged media",
+                        "--notes", "Hosted media for pending shorts (not a code release)."],
+                       check=True)
+
+
+def gh_release_host(src, asset_name, repo, tag=MEDIA_TAG):
+    """Upload src to the rolling media release under asset_name; return its public URL."""
+    staged = Path(src).parent / asset_name
+    if Path(src) != staged:
+        shutil.copy(src, staged)
+    subprocess.run(["gh", "release", "upload", tag, str(staged), "--clobber"], check=True)
+    return f"https://github.com/{repo}/releases/download/{tag}/{asset_name}"
 
 
 def ensure_1080(src, dst):
@@ -51,23 +82,37 @@ def main():
     ig = json.loads((P / "instagram.json").read_text())
     fb = json.loads((P / "facebook.json").read_text())
 
-    # catbox: keyless, permanent, free. (Override with HOST_PROVIDER if ever needed.)
-    os.environ.setdefault("HOST_PROVIDER", "catbox")
-
-    sd = ensure_1080(final, P / "video-1080.mp4")
-    print("hosting 4K master (YouTube)...", flush=True)
-    url_4k = host_file.host(str(final))
-    print("hosting 1080p copy (FB/IG)...", flush=True)
-    url_sd = host_file.host(str(sd))
-    cover_url = None
-    if cover.exists():
-        print("hosting cover image...", flush=True)
-        try:
-            cover_url = host_file.host(str(cover), "image")
-        except SystemExit as e:
-            print(f"cover host failed ({e}); IG/FB will fall back to thumb_offset", flush=True)
-
     stamp = time.strftime("%Y%m%d-%H%M%S")
+    sd = ensure_1080(final, P / "video-1080.mp4")
+
+    # Default: host on GitHub Releases (cloud, keyless, unblockable). Set HOST_PROVIDER to
+    # catbox/cloudinary/etc to use the third-party host_file path instead (e.g. on the Mac).
+    provider = os.environ.get("HOST_PROVIDER", "gh_release")
+    assets = None
+    if provider == "gh_release":
+        repo = _repo()
+        _ensure_release(MEDIA_TAG)
+        print(f"hosting on GitHub Release '{MEDIA_TAG}' of {repo}...", flush=True)
+        a4, asd = f"{stamp}-4k.mp4", f"{stamp}-1080.mp4"
+        acov = f"{stamp}-cover.jpg" if cover.exists() else None
+        url_4k = gh_release_host(final, a4, repo)
+        url_sd = gh_release_host(sd, asd, repo)
+        cover_url = gh_release_host(cover, acov, repo) if acov else None
+        # the repo may be private -> these URLs 404 anonymously; the publish leg downloads
+        # the assets WITH the repo token (gh release download). Record how.
+        assets = {"host": "gh_release", "repo": repo, "tag": MEDIA_TAG,
+                  "a4k": a4, "a1080": asd, "acover": acov}
+    else:
+        print("hosting 4K master (YouTube)...", flush=True)
+        url_4k = host_file.host(str(final))
+        print("hosting 1080p copy (FB/IG)...", flush=True)
+        url_sd = host_file.host(str(sd))
+        cover_url = None
+        if cover.exists():
+            try:
+                cover_url = host_file.host(str(cover), "image")
+            except SystemExit as e:
+                print(f"cover host failed ({e}); IG/FB will fall back to thumb_offset", flush=True)
     pend = Path(os.environ.get("PENDING_DIR", "pending"))
     pend.mkdir(parents=True, exist_ok=True)
     entry = {
@@ -77,6 +122,7 @@ def main():
         "video_url": url_4k,             # 4K master -> YouTube
         "video_url_sd": url_sd,          # 1080p -> Facebook + Instagram
         "cover_url": cover_url,
+        "assets": assets,               # how the publish leg fetches media (gh_release: authenticated)
         "youtube": yt,
         "instagram": ig,
         "facebook": fb,

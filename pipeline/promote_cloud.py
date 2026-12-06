@@ -37,6 +37,14 @@ def fetch(url, dst):
     return dst
 
 
+def gh_download(tag, asset, dst):
+    """Download a release asset WITH the repo token (works on private repos). Needs GH_TOKEN."""
+    import subprocess
+    subprocess.run(["gh", "release", "download", tag, "-p", asset, "-O", str(dst), "--clobber"],
+                   check=True)
+    return dst
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("-")]
     schedule = "--schedule" in sys.argv[1:]
@@ -46,14 +54,45 @@ def main():
     env = c.load_env()
 
     WORK.mkdir(exist_ok=True)
-    v4 = fetch(entry["video_url"], WORK / "video.mp4")
-    vsd = fetch(entry.get("video_url_sd") or entry["video_url"], WORK / "video-1080.mp4")
-    cover = None
-    if entry.get("cover_url"):
-        try:
-            cover = fetch(entry["cover_url"], WORK / "cover.jpg")
-        except Exception as e:
-            c.log(f"cover fetch failed ({e}); continuing without a hosted cover")
+    assets = entry.get("assets") or {}
+    if assets.get("host") == "gh_release":
+        # private-repo assets: fetch WITH the repo token (anonymous URLs 404).
+        tag = assets["tag"]
+        v4 = gh_download(tag, assets["a4k"], WORK / "video.mp4")
+        vsd = gh_download(tag, assets["a1080"], WORK / "video-1080.mp4")
+        cover = None
+        if assets.get("acover"):
+            try:
+                cover = gh_download(tag, assets["acover"], WORK / "cover.jpg")
+            except Exception as e:
+                c.log(f"cover download failed ({e}); continuing without a cover")
+    else:
+        v4 = fetch(entry["video_url"], WORK / "video.mp4")
+        vsd = fetch(entry.get("video_url_sd") or entry["video_url"], WORK / "video-1080.mp4")
+        cover = None
+        if entry.get("cover_url"):
+            try:
+                cover = fetch(entry["cover_url"], WORK / "cover.jpg")
+            except Exception as e:
+                c.log(f"cover fetch failed ({e}); continuing without a hosted cover")
+
+    # Instagram pulls its URL anonymously, so a private-repo asset won't work for IG.
+    # Resolve a PUBLIC url for IG: use the staged public url if it already is one, else
+    # host the 1080p copy publicly now (Cloudinary, $0) if creds are present.
+    ig_url = entry.get("video_url_sd") if assets.get("host") != "gh_release" else None
+    ig_cover = entry.get("cover_url") if assets.get("host") != "gh_release" else None
+    if entry.get("instagram") and assets.get("host") == "gh_release":
+        if env.get("CLOUDINARY_CLOUD_NAME") and env.get("CLOUDINARY_UPLOAD_PRESET"):
+            import host_file
+            os.environ["HOST_PROVIDER"] = "cloudinary"
+            try:
+                c.log("hosting 1080p publicly for Instagram (Cloudinary)...")
+                ig_url = host_file.host(str(vsd))
+                if cover:
+                    ig_cover = host_file.host(str(cover), "image")
+            except SystemExit as e:
+                c.log(f"IG public host failed ({e})")
+                ig_url = None
 
     slot_dt = None
     if schedule:
@@ -92,16 +131,22 @@ def main():
             c.log(f"Facebook FAILED: {e}")
 
     if entry.get("instagram"):
-        try:
-            pkg = dict(entry["instagram"])
-            pkg["video_url"] = entry.get("video_url_sd") or entry["video_url"]
-            if entry.get("cover_url"):
-                pkg["cover_url"] = entry["cover_url"]
-            results["instagram"] = upload_instagram.publish(env, pkg)
-            c.log(f"Instagram: {results['instagram']}")
-        except SystemExit as e:
-            results["instagram"] = f"FAILED ({e})"
-            c.log(f"Instagram FAILED: {e}")
+        if not ig_url:
+            results["instagram"] = ("SKIPPED — no PUBLIC url for Instagram (repo is private). "
+                                    "Add CLOUDINARY_CLOUD_NAME + CLOUDINARY_UPLOAD_PRESET secrets, "
+                                    "or make the repo public.")
+            c.log(results["instagram"])
+        else:
+            try:
+                pkg = dict(entry["instagram"])
+                pkg["video_url"] = ig_url
+                if ig_cover:
+                    pkg["cover_url"] = ig_cover
+                results["instagram"] = upload_instagram.publish(env, pkg)
+                c.log(f"Instagram: {results['instagram']}")
+            except SystemExit as e:
+                results["instagram"] = f"FAILED ({e})"
+                c.log(f"Instagram FAILED: {e}")
 
     print(json.dumps({"results": results}, ensure_ascii=False))
     return 0
