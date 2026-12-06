@@ -31,6 +31,7 @@ import os
 import random
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -46,25 +47,35 @@ FACE_WORDS = ("face", "portrait", "selfie", "man", "woman", "boy", "girl",
 EMOTIONS = {"happy", "sad", "mysterious", "epic", "calm", "tense"}
 
 
+def _http(req, timeout):
+    """Do the request with retries on TRANSIENT network errors (slow thinking models
+    read-time out), but surface an HTTP error body immediately (that's a real answer,
+    not a blip). An autonomous daily build must not die on one slow response."""
+    last = None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            raise RuntimeError(f"HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:400]}")
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
+            last = e
+            print(f"  network blip (attempt {attempt + 1}/3): {e} — retrying", flush=True)
+            time.sleep(4 * (attempt + 1))
+    raise RuntimeError(f"network failed after retries: {last}")
+
+
 def _get(url, timeout=60):
     req = urllib.request.Request(url, headers={"User-Agent": "addy-script/1.0"})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return json.loads(r.read())
-    except urllib.error.HTTPError as e:
-        raise RuntimeError(f"HTTP {e.code}: {e.read().decode('utf-8','replace')[:400]}")
+    return _http(req, timeout)
 
 
-def _post(url, body, timeout=120):
+def _post(url, body, timeout=180):
     data = json.dumps(body).encode()
     req = urllib.request.Request(
         url, data=data, headers={"Content-Type": "application/json",
                                  "User-Agent": "addy-script/1.0"})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return json.loads(r.read())
-    except urllib.error.HTTPError as e:
-        raise RuntimeError(f"HTTP {e.code}: {e.read().decode('utf-8','replace')[:400]}")
+    return _http(req, timeout)
 
 
 NON_TEXT = ("image", "tts", "audio", "embedding", "live", "vision", "aqa", "learnlm")
@@ -229,7 +240,7 @@ def main():
     print(f"gemini: generated with {model}", flush=True)
 
     script = {"voice": voice, "speed": 1.0, "lead": 0.3, "outro": 0.8, "gap": 0.2,
-              "emotion": emotion, "music": "bed",
+              "emotion": emotion, "music": "bed", "topic": (obj.get("topic") or "").strip(),
               "lines": [{"text": ln["text"].strip(), "say": ln["say"].strip(),
                          "caps": ln["caps"].strip(), "visual": ln["visual"].strip()}
                         for ln in obj["lines"]]}

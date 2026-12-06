@@ -86,6 +86,18 @@ jobs:
           CT="$(python3 -c "print(max(1.0, float('$DUR')*0.4))")"
           ffmpeg -y -ss "$CT" -i renders/final.mp4 -frames:v 1 -vf scale=1080:1920 -q:v 2 renders/cover.jpg
 
+      - name: QA integrity gate (reject frozen / silent / truncated / black cover)
+        run: |
+          bash pipeline/qa_integrity.sh "$PROJ/video/renders/final.mp4"
+          # cover must not be near-black (channel rule: no black cover, never t=0)
+          L="$(ffmpeg -hide_banner -nostats -i "$PROJ/video/renders/cover.jpg" \
+                -vf "signalstats,metadata=print:key=lavfi.signalstats.YAVG" -f null - 2>&1 \
+                | grep -Eo 'YAVG=[0-9.]+' | head -1 | cut -d= -f2)"
+          echo "cover YAVG=${L:-unknown}"
+          if [ -n "${L:-}" ]; then
+            awk -v l="$L" 'BEGIN{exit !(l>24)}' || { echo "::error title=Black cover::cover YAVG=$L (too dark)"; exit 1; }
+          fi
+
       - name: Collect the finished short
         run: |
           mkdir -p out
@@ -112,7 +124,7 @@ jobs:
           python3 -u pipeline/stage_cloud.py "$PROJ"
           git config user.name "Ajay Singh Adhikari"
           git config user.email "ajaysinghadhikari697@gmail.com"
-          git add pending/
+          git add pending/ pipeline/used-topics.log
           git commit -m "Stage short for review ($(date -u +%Y-%m-%d))"
           ok=
           for i in 1 2 3; do

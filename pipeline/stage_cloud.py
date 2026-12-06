@@ -83,6 +83,21 @@ def main():
     }
     out = pend / f"{stamp}.json"
     out.write_text(json.dumps(entry, ensure_ascii=False, indent=2))
+
+    # burn the topic so the next autonomous build can't repeat it (hard channel rule).
+    # Only a STAGED (kept) short records its topic — a discarded test build does not.
+    try:
+        script = json.loads((P / "script.json").read_text())
+        topic = (script.get("topic") or yt.get("title") or "").strip()
+        if topic:
+            log = Path(__file__).resolve().parent / "used-topics.log"
+            with log.open("a", encoding="utf-8") as f:
+                f.write(f"\n{time.strftime('%Y-%m-%d')}  {topic}  "
+                        f"(cloud hyperframes, {script.get('emotion', '?')}, native-4K, staged pending)")
+            print(f"recorded topic in used-topics.log: {topic[:70]}", flush=True)
+    except Exception as e:
+        print(f"WARN could not record topic ({e})", flush=True)
+
     print(f"STAGE_OK pending -> {out}\n  4K:    {url_4k}\n  SD:    {url_sd}\n  cover: {cover_url}",
           flush=True)
     return 0
