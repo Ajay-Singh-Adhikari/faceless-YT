@@ -2,7 +2,7 @@
 .env
 *.db
 *.log
-used-topics.log
+!used-topics.log
 __pycache__/
 # runtime databases / vector state (ruflo / agentdb / ruvector)
 *.rvf

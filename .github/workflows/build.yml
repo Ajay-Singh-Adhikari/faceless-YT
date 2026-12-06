@@ -132,7 +132,8 @@ jobs:
           python3 -u pipeline/stage_cloud.py "$PROJ"
           git config user.name "Ajay Singh Adhikari"
           git config user.email "ajaysinghadhikari697@gmail.com"
-          git add pending/ pipeline/used-topics.log
+          git add pending/
+          git add -f pipeline/used-topics.log
           git commit -m "Stage short for review ($(date -u +%Y-%m-%d))"
           ok=
           for i in 1 2 3; do

@@ -1,4 +1,4 @@
 .env
 *.log
-used-topics.log
+!used-topics.log
 __pycache__/
