@@ -5,6 +5,11 @@ name: build-short
 # -> HyperFrames compose -> procedural mix -> native-4K render -> cover. It PUBLISHES
 # NOTHING: the finished short is uploaded as an artifact for the owner to review.
 # Nothing here uploads to YouTube/IG/FB — that stays gated behind publish_enabled.
+# AUTONOMY SWITCH (disarmed): to auto-build + stage ONE short per day into pending/ for
+# review, add a `schedule:` trigger under `on:` with `- cron: '0 6 * * *'` (06:00 UTC =
+# 11:30 IST). The stage steps below already treat a scheduled run as stage=yes, so no other
+# change is needed. It still PUBLISHES NOTHING — only staging. Arm only after a staged run
+# has been reviewed and its frames pass.
 on:
   workflow_dispatch:
     inputs:
@@ -115,11 +120,11 @@ jobs:
       # review entry. It PUBLISHES NOTHING to YouTube/IG/FB; promotion is a separate,
       # confirm-gated manual step (arm-publish.yml). ---
       - name: 8/9 Package (YouTube/Instagram/Facebook copy)
-        if: ${{ github.event.inputs.stage == 'yes' }}
+        if: ${{ github.event.inputs.stage == 'yes' || github.event_name == 'schedule' }}
         run: python3 -u pipeline/package_cloud.py "$PROJ"
 
       - name: 9/9 Stage for review (host on catbox + commit pending entry)
-        if: ${{ github.event.inputs.stage == 'yes' }}
+        if: ${{ github.event.inputs.stage == 'yes' || github.event_name == 'schedule' }}
         run: |
           python3 -u pipeline/stage_cloud.py "$PROJ"
           git config user.name "Ajay Singh Adhikari"
