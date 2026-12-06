@@ -12,7 +12,7 @@ name: build-short
 # always builds. To pause production, comment out the `- cron:` line.
 on:
   schedule:
-    - cron: '0 */8 * * *'   # every 8h — backlog producer (gated by current pending count)
+    - cron: '30 */6 * * *'  # every 6h — backlog producer (gated: skips when pending has >=3, so it self-regulates)
   workflow_dispatch:
     inputs:
       topic:

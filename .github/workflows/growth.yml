@@ -7,8 +7,7 @@ name: growth-intel
 # NOTHING. The ranked winners are what the writer should mine for fresh, non-duplicate topics.
 on:
   schedule:
-    - cron: '0 2 * * *'     # 07:30 IST
-    - cron: '0 14 * * *'    # 19:30 IST
+    - cron: '15 */4 * * *'  # every 4h — catch trends fast (offset :15 to stagger from other jobs)
   workflow_dispatch: {}
 
 permissions:

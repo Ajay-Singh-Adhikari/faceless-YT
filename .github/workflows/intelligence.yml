@@ -15,7 +15,7 @@ name: daily-channel-intelligence
 # "midnight analysis"). GitHub scheduled runs are best-effort (can lag a few min).
 on:
   schedule:
-    - cron: '0 */6 * * *'   # every 6h — analytics + reaction all day (feeds the self-improving signal)
+    - cron: '0 */4 * * *'   # every 4h — analytics + reaction all day (feeds the self-improving signal)
   workflow_dispatch: {}
 
 permissions:
