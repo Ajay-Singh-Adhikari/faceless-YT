@@ -5,12 +5,13 @@ name: build-short
 # -> HyperFrames compose -> procedural mix -> native-4K render -> cover. It PUBLISHES
 # NOTHING: the finished short is uploaded as an artifact for the owner to review.
 # Nothing here uploads to YouTube/IG/FB — that stays gated behind publish_enabled.
-# AUTONOMY SWITCH (disarmed): to auto-build + stage ONE short per day into pending/ for
-# review, add a `schedule:` trigger under `on:` with `- cron: '0 6 * * *'` (06:00 UTC =
-# 11:30 IST). The stage steps below already treat a scheduled run as stage=yes, so no other
-# change is needed. It still PUBLISHES NOTHING — only staging. Arm only after a staged run
-# has been reviewed and its frames pass.
+# AUTONOMY SWITCH (ARMED 2026-12-06): auto-builds + stages ONE short per day into pending/
+# for review. The scheduled run is treated as stage=yes by the steps below. It still
+# PUBLISHES NOTHING — only staging to pending/; going live stays gated behind arm-publish.yml
+# (manual + typed POST). To pause autonomy, comment out the `- cron:` line.
 on:
+  schedule:
+    - cron: '0 6 * * *'   # 06:00 UTC = 11:30 IST (after the 00:30 IST intelligence pull)
   workflow_dispatch:
     inputs:
       topic:
