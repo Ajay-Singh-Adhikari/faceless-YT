@@ -149,6 +149,13 @@ def main():
                 c.log(f"Instagram FAILED: {e}")
 
     print(json.dumps({"results": results}, ensure_ascii=False))
+    # YouTube is the priority channel. FB/IG are best-effort: if their tokens are dead the
+    # post is skipped and IGNORED (never fails the run). Only a YouTube failure fails the run,
+    # so it gets attention; FB/IG failures are logged and tolerated.
+    yt = str(results.get("youtube", ""))
+    if entry.get("youtube") and yt.startswith("FAILED"):
+        c.log("YouTube (primary channel) failed — failing the run so it gets attention.")
+        return 1
     return 0
 
 
