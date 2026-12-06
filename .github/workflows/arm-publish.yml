@@ -58,6 +58,7 @@ jobs:
           EOF
 
       - name: Publish the reviewed short
+        id: pub
         working-directory: ${{ github.workspace }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -66,16 +67,28 @@ jobs:
           [ "${{ github.event.inputs.schedule }}" = "yes" ] && FLAG="--schedule"
           python3 -u pipeline/promote_cloud.py "pending/${{ github.event.inputs.entry }}" $FLAG
 
-      - name: Archive the entry (never re-publish the same short)
+      - name: Finalize (persist posted-state always; archive only on full success)
+        if: always()
         run: |
           git config user.name "Ajay Singh Adhikari"
           git config user.email "ajaysinghadhikari697@gmail.com"
-          mkdir -p posted
-          git mv "pending/${{ github.event.inputs.entry }}" "posted/${{ github.event.inputs.entry }}"
-          git commit -m "Record published short (${{ github.event.inputs.entry }})"
+          ENTRY="pending/${{ github.event.inputs.entry }}"
+          [ -f "$ENTRY" ] || { echo "entry already archived — nothing to do"; exit 0; }
+          if [ "${{ steps.pub.outcome }}" = "success" ]; then
+            mkdir -p posted
+            git mv "$ENTRY" "posted/${{ github.event.inputs.entry }}"
+            MSG="Record published short (${{ github.event.inputs.entry }})"
+          else
+            # YouTube (or another required platform) failed — keep it pending for retry,
+            # but commit the posted-state so the next try can't double-post what already went out.
+            git add "$ENTRY"
+            MSG="Update posted-state (${{ github.event.inputs.entry }}) — retry pending"
+          fi
+          git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
+          git commit -m "$MSG"
           ok=
           for i in 1 2 3; do
             if git pull --rebase --autostash origin main && git push origin main; then ok=1; break; fi
             echo "push attempt $i failed; retrying..."; sleep 5
           done
-          [ -n "$ok" ] || { echo "::error title=Archive push failed::could not record the publish"; exit 1; }
+          [ -n "$ok" ] || { echo "::error title=Finalize push failed::could not record state"; exit 1; }

@@ -101,37 +101,53 @@ def main():
         c.log(f"scheduling for slot {slotplan._fmt(slot_iso)}")
 
     results = {}
+    # double-post guard: a platform already in entry["posted"] is NEVER posted again
+    # (safe retries + the autonomous loop can never duplicate a post).
+    posted = entry.get("posted") if isinstance(entry.get("posted"), dict) else {}
 
     if entry.get("youtube"):
-        try:
-            pkg = dict(entry["youtube"])
-            pkg["_video_path"] = str(v4)
-            if cover:
-                pkg["_cover_path"] = str(cover)
-            if slot_dt:
-                pkg["publish_at"] = slot_dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-            results["youtube"] = upload_youtube.upload(env, pkg)
-            c.log(f"YouTube: {results['youtube']}")
-        except SystemExit as e:
-            results["youtube"] = f"FAILED ({e})"
-            c.log(f"YouTube FAILED: {e}")
+        if "youtube" in posted:
+            results["youtube"] = f"ALREADY POSTED ({posted['youtube']})"
+            c.log(results["youtube"])
+        else:
+            try:
+                pkg = dict(entry["youtube"])
+                pkg["_video_path"] = str(v4)
+                if cover:
+                    pkg["_cover_path"] = str(cover)
+                if slot_dt:
+                    pkg["publish_at"] = slot_dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                results["youtube"] = upload_youtube.upload(env, pkg)
+                posted["youtube"] = results["youtube"]
+                c.log(f"YouTube: {results['youtube']}")
+            except SystemExit as e:
+                results["youtube"] = f"FAILED ({e})"
+                c.log(f"YouTube FAILED: {e}")
 
     if entry.get("facebook"):
-        try:
-            pkg = dict(entry["facebook"])
-            pkg["_video_path"] = str(vsd)
-            if cover:
-                pkg["_cover_path"] = str(cover)
-            if slot_dt:
-                pkg["scheduled_publish_time"] = int(slot_dt.timestamp())
-            results["facebook"] = upload_facebook.publish(env, pkg)
-            c.log(f"Facebook: {results['facebook']}")
-        except SystemExit as e:
-            results["facebook"] = f"FAILED ({e})"
-            c.log(f"Facebook FAILED: {e}")
+        if "facebook" in posted:
+            results["facebook"] = f"ALREADY POSTED ({posted['facebook']})"
+            c.log(results["facebook"])
+        else:
+            try:
+                pkg = dict(entry["facebook"])
+                pkg["_video_path"] = str(vsd)
+                if cover:
+                    pkg["_cover_path"] = str(cover)
+                if slot_dt:
+                    pkg["scheduled_publish_time"] = int(slot_dt.timestamp())
+                results["facebook"] = upload_facebook.publish(env, pkg)
+                posted["facebook"] = results["facebook"]
+                c.log(f"Facebook: {results['facebook']}")
+            except SystemExit as e:
+                results["facebook"] = f"FAILED ({e})"
+                c.log(f"Facebook FAILED: {e}")
 
     if entry.get("instagram"):
-        if not ig_url:
+        if "instagram" in posted:
+            results["instagram"] = f"ALREADY POSTED ({posted['instagram']})"
+            c.log(results["instagram"])
+        elif not ig_url:
             results["instagram"] = ("SKIPPED — no PUBLIC url for Instagram (repo is private). "
                                     "Add CLOUDINARY_CLOUD_NAME + CLOUDINARY_UPLOAD_PRESET secrets, "
                                     "or make the repo public.")
@@ -143,10 +159,18 @@ def main():
                 if ig_cover:
                     pkg["cover_url"] = ig_cover
                 results["instagram"] = upload_instagram.publish(env, pkg)
+                posted["instagram"] = results["instagram"]
                 c.log(f"Instagram: {results['instagram']}")
             except SystemExit as e:
                 results["instagram"] = f"FAILED ({e})"
                 c.log(f"Instagram FAILED: {e}")
+
+    # persist the posted-state back to the entry so a later run can't double-post.
+    entry["posted"] = posted
+    try:
+        Path(args[0]).write_text(json.dumps(entry, ensure_ascii=False, indent=2))
+    except Exception as e:
+        c.log(f"WARN could not persist posted-state: {e}")
 
     print(json.dumps({"results": results}, ensure_ascii=False))
     # YouTube is the priority channel. FB/IG are best-effort: if their tokens are dead the
