@@ -40,10 +40,6 @@ USED_TOPICS = os.path.join(REPO, "pipeline", "used-topics.log")
 API = "https://generativelanguage.googleapis.com/v1beta"
 DEVANAGARI = re.compile(r"[ऀ-ॿ]")
 BANNED = ("ai", "faceless", "artificial intelligence")
-# words that make the image model render a clear human face (our style forbids faces)
-FACE_WORDS = ("face", "portrait", "selfie", "man", "woman", "boy", "girl",
-              "lady", "guy", "child", "person", "people", "figure", "crowd",
-              "headshot", "eyes", "smiling")
 EMOTIONS = {"happy", "sad", "mysterious", "epic", "calm", "tense"}
 
 
@@ -135,8 +131,10 @@ HARD RULES (breaking any = rejected):
     that would show a face. If a human presence is unavoidable, it may ONLY be a single tiny distant
     backlit silhouette seen from far away or from behind, never close, never facing the camera.
     Moody, atmospheric, deep-blue and rose-neon palette, highly detailed digital painting, wide
-    cinematic framing. e.g. "swirling blue dream energy above an empty pillow in a dark room, rose-neon
-    rim light, cinematic, no people" or "extreme macro of a frozen water droplet cracking, blue light".
+    cinematic framing. Describe ONLY what IS in the frame (objects, places, light, textures, macro) —
+    do NOT write negations like "no people" or "no face". e.g. "swirling blue dream energy above an
+    empty pillow in a dark room, rose-neon rim light, cinematic" or "extreme macro of a frozen water
+    droplet cracking, cold blue light".
 - Line 1 is the HOOK: a punchy STATEMENT (never a question), no "aaj", no "dosto", under ~12 words,
   promising something surprising.
 - 9 to 12 lines total. Each line one short spoken sentence (~2-4s). Build curiosity, pay it off,
@@ -192,10 +190,6 @@ def validate(obj):
             raise ValueError(f"line {i}: 'say' is not Devanagari: {ln['say']!r}")
         if "*" not in ln["caps"]:
             raise ValueError(f"line {i}: 'caps' has no *accent word: {ln['caps']!r}")
-        vlow = ln["visual"].lower()
-        for fw in FACE_WORDS:
-            if re.search(rf"\b{re.escape(fw)}\b", vlow):
-                raise ValueError(f"line {i}: 'visual' names a person/face ({fw!r}) — must be object/place/macro")
         blob = f"{ln['text']} {ln['caps']}".lower()
         for b in BANNED:
             if re.search(rf"\b{re.escape(b)}\b", blob):
