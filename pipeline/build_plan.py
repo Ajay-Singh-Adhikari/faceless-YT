@@ -55,22 +55,35 @@ def main():
     plates, shots, captions = {}, [], []
     for p in range(nplates):
         plates[f"p{p:02d}"] = {"prompt": slines[p * gsize]["visual"], "seed": 1001 + p}
+
+    # the hook headline (top) shows line 0's words on frame 1; compute its window
+    # first so the bottom caption for line 0 never duplicates it at the same instant.
+    HOOK_START = 0.25
+    hook_dur = round(min(2.6, max(1.4, float(tlines[0]["end"]))), 3)
+    hook_end = round(HOOK_START + hook_dur, 3)
+
     for i in range(n):
         name = f"p{i // gsize:02d}"
         start = 0.0 if i == 0 else round(float(tlines[i]["start"]), 3)
         end = total if i == n - 1 else round(float(tlines[i + 1]["start"]), 3)
         shots.append([f"c{i:02d}", start, end, name, KB[i % len(KB)]])
         text, hl = parse_caps(slines[i]["caps"])
-        captions.append([round(float(tlines[i]["start"]), 3),
-                         round(float(tlines[i]["end"]), 3), text, hl])
+        c_start = round(float(tlines[i]["start"]), 3)
+        c_end = round(float(tlines[i]["end"]), 3)
+        if i == 0:
+            # don't echo the headline: start the caption only once the headline has
+            # cleared; if that leaves no real window, skip it (the headline said it).
+            c_start = max(c_start, hook_end)
+            if c_end - c_start < 0.35:
+                continue
+        captions.append([c_start, c_end, text, hl])
 
     # hook headline on frame 1 (from line 0's accent caption)
     htext, hhl = parse_caps(slines[0]["caps"])
     if hhl:
         htext = htext.replace(hhl, f"<hl>{hhl}</hl>", 1)
-    hook_dur = round(min(2.6, max(1.4, float(tlines[0]["end"]))), 3)
     overlays = [
-        {"type": "headline", "id": "hook", "start": 0.25, "dur": hook_dur, "text": htext},
+        {"type": "headline", "id": "hook", "start": HOOK_START, "dur": hook_dur, "text": htext},
         {"type": "endcard", "id": "end", "start": round(max(0.0, total - 2.2), 3),
          "dur": 2.2, "q": "Aur bhi? Follow karo", "mark": "▶"},
     ]

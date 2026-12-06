@@ -1,0 +1,77 @@
+name: arm-publish
+
+# DISARMED publish leg of the cloud bridge. Takes one reviewed pending/<id>.json entry
+# (written by build.yml stage=yes) and publishes it to YouTube/Instagram/Facebook via the
+# proven uploaders. It is manual-ONLY (no schedule/cron) and refuses to run unless the
+# owner types POST in the confirm box — so it can never fire on its own. This is the ONE
+# place in the repo that posts to live accounts.
+on:
+  workflow_dispatch:
+    inputs:
+      entry:
+        description: "Pending entry filename, e.g. 20261206-101500.json"
+        required: true
+      confirm:
+        description: "Type POST to confirm publishing to LIVE accounts"
+        required: true
+        default: ""
+      schedule:
+        description: "Schedule to the next free 9am/5pm IST slot instead of now (yes/no)"
+        required: false
+        default: "yes"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arm-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # hard gate: nothing runs unless the confirmation word is typed exactly
+    if: ${{ github.event.inputs.confirm == 'POST' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: System deps (ffmpeg for integrity/thumbs)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Write pipeline/.env from secrets
+        run: |
+          cat > pipeline/.env <<'EOF'
+          YT_CLIENT_ID=${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET=${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN=${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY=public
+          IG_USER_ID=${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN=${{ secrets.IG_ACCESS_TOKEN }}
+          FB_PAGE_ID=${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN=${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          PIPELINE_ARMED=yes
+          EOF
+
+      - name: Publish the reviewed short
+        working-directory: ${{ github.workspace }}
+        run: |
+          FLAG=""
+          [ "${{ github.event.inputs.schedule }}" = "yes" ] && FLAG="--schedule"
+          python3 -u pipeline/promote_cloud.py "pending/${{ github.event.inputs.entry }}" $FLAG
+
+      - name: Archive the entry (never re-publish the same short)
+        run: |
+          git config user.name "Ajay Singh Adhikari"
+          git config user.email "ajaysinghadhikari697@gmail.com"
+          mkdir -p posted
+          git mv "pending/${{ github.event.inputs.entry }}" "posted/${{ github.event.inputs.entry }}"
+          git commit -m "Record published short (${{ github.event.inputs.entry }})"
+          ok=
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin main; then ok=1; break; fi
+            echo "push attempt $i failed; retrying..."; sleep 5
+          done
+          [ -n "$ok" ] || { echo "::error title=Archive push failed::could not record the publish"; exit 1; }

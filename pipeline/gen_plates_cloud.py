@@ -28,6 +28,12 @@ W, H = 2160, 3840           # locked 4K 9:16 output
 REQ_W, REQ_H = 896, 1600    # what we ask Pollinations for (it returns ~574x1026)
 RATIO = 9 / 16
 
+# Flux ignores "no face" negatives, so we steer it POSITIVELY toward an empty,
+# environmental frame on every plate (the channel style forbids clear faces). The
+# script's visual prompts already avoid human subjects; this is the second layer.
+STYLE_SUFFIX = (", wide environmental cinematic shot, scenery and objects only, "
+                "empty of people, no person, unoccupied, atmospheric, highly detailed")
+
 
 def fetch(prompt, seed, timeout=180):
     q = urllib.parse.urlencode({"width": REQ_W, "height": REQ_H, "seed": seed})
@@ -83,7 +89,7 @@ def main():
         if idx:
             time.sleep(25)                   # spacing between plates
         spec = plates[name]
-        prompt = spec["prompt"]
+        prompt = spec["prompt"] + STYLE_SUFFIX
         seed = int(spec.get("seed", abs(hash(name)) % 100000))
         data = None
         for attempt, wait in enumerate(BACKOFF, 1):

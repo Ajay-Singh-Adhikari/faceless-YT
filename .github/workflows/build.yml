@@ -12,9 +12,13 @@ on:
         description: "Optional exact topic (blank = pick a fresh one)"
         required: false
         default: ""
+      stage:
+        description: "Also host + stage the short as a pending review entry (yes/no). Publishes NOTHING."
+        required: false
+        default: "no"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: build-short
@@ -94,3 +98,25 @@ jobs:
           name: short-build
           path: out/
           if-no-files-found: error
+
+      # --- CLOUD BRIDGE (only when stage=yes) — hosts the short + commits a pending
+      # review entry. It PUBLISHES NOTHING to YouTube/IG/FB; promotion is a separate,
+      # confirm-gated manual step (arm-publish.yml). ---
+      - name: 8/9 Package (YouTube/Instagram/Facebook copy)
+        if: ${{ github.event.inputs.stage == 'yes' }}
+        run: python3 -u pipeline/package_cloud.py "$PROJ"
+
+      - name: 9/9 Stage for review (host on catbox + commit pending entry)
+        if: ${{ github.event.inputs.stage == 'yes' }}
+        run: |
+          python3 -u pipeline/stage_cloud.py "$PROJ"
+          git config user.name "Ajay Singh Adhikari"
+          git config user.email "ajaysinghadhikari697@gmail.com"
+          git add pending/
+          git commit -m "Stage short for review ($(date -u +%Y-%m-%d))"
+          ok=
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin main; then ok=1; break; fi
+            echo "push attempt $i failed; retrying..."; sleep 5
+          done
+          [ -n "$ok" ] || { echo "::error title=Stage push failed::could not commit the pending entry"; exit 1; }
