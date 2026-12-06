@@ -141,3 +141,52 @@ jobs:
             echo "push attempt $i failed; retrying..."; sleep 5
           done
           [ -n "$ok" ] || { echo "::error title=Stage push failed::could not commit the pending entry"; exit 1; }
+
+      # --- FULLY AUTONOMOUS PUBLISH (scheduled daily runs ONLY) ---
+      # On the daily cron, publish the short just staged: YouTube-first (fails the run if YT
+      # fails so it gets attention), Facebook + Instagram best-effort. Double-post guarded.
+      # Manual dispatches never auto-publish — they only stage, for review via arm-publish.
+      - name: 10/10 Auto-publish the staged short (scheduled runs only)
+        if: ${{ github.event_name == 'schedule' }}
+        id: autopub
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cat > pipeline/.env <<'EOF'
+          YT_CLIENT_ID=${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET=${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN=${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY=public
+          IG_USER_ID=${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN=${{ secrets.IG_ACCESS_TOKEN }}
+          FB_PAGE_ID=${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN=${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          CLOUDINARY_CLOUD_NAME=${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_UPLOAD_PRESET=${{ secrets.CLOUDINARY_UPLOAD_PRESET }}
+          PIPELINE_ARMED=yes
+          EOF
+          ENTRY="$(ls -t pending/*.json | head -1)"
+          echo "auto-publishing $ENTRY"
+          PUBRC=0
+          python3 -u pipeline/promote_cloud.py "$ENTRY" --schedule || PUBRC=$?
+          rm -f pipeline/.env
+          git config user.name "Ajay Singh Adhikari"
+          git config user.email "ajaysinghadhikari697@gmail.com"
+          BN="$(basename "$ENTRY")"
+          if [ "$PUBRC" = "0" ]; then
+            mkdir -p posted
+            git mv "$ENTRY" "posted/$BN"
+            MSG="Record published short ($BN)"
+          else
+            git add "$ENTRY"
+            MSG="Update posted-state ($BN) — YouTube failed, retry pending"
+          fi
+          git add -f pipeline/used-topics.log 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "$MSG"
+          ok=
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin main; then ok=1; break; fi
+            echo "push attempt $i failed; retrying..."; sleep 5
+          done
+          [ -n "$ok" ] || { echo "::error title=Publish push failed::could not record publish state"; exit 1; }
+          [ "$PUBRC" = "0" ] || { echo "::error title=YouTube publish failed::see log (likely token)"; exit 1; }
