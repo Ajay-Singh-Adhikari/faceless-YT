@@ -13,11 +13,13 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
 FPS, W, H = 24, 2160, 3840
-MAX_PLATES = 6   # cap network fetches: the free image tier is rate-limited
+# cap network fetches (the free image tier is rate-limited); long-form sets MAX_PLATES higher
+MAX_PLATES = int(os.environ.get("MAX_PLATES", "6"))
 KB = ["push_in_slow", "pan_right", "zoom_out", "push_in", "pan_left",
       "pan_up", "push_in_fast", "pan_down"]
 

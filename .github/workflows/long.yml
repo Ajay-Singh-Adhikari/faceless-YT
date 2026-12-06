@@ -1,0 +1,150 @@
+name: long-video
+
+# LONG-FORM lane (8-10 min Indian-mythology story, native 4K 9:16, YouTube-ONLY — owner's
+# locked /long-post spec). One per day. Heavier than a Short: ~2-2.5h wall-clock (render of an
+# 8-min 4K video on a free CPU runner is ~80-100 min), so timeout is generous. $0 (public repo).
+# Scheduled runs BUILD + PUBLISH to YouTube. Manual dispatch with publish=no only builds+stages
+# (for verification) and posts nothing.
+on:
+  schedule:
+    - cron: '0 5 * * *'     # 10:30 IST — one long video a day
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Optional exact story topic (blank = pick a mined mythology target)"
+        required: false
+        default: ""
+      publish:
+        description: "Publish to YouTube after building (yes/no). no = build+stage only."
+        required: false
+        default: "no"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: long-video
+  cancel-in-progress: false
+
+jobs:
+  long:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      PROJ: ${{ github.workspace }}/long-proj
+      FACELESS_HOME: ${{ github.workspace }}/.faceless-home
+      MAX_PLATES: '16'
+      LONGFORM: '1'
+      PENDING_DIR: pending-long
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: System deps (ffmpeg, espeak-ng, headless-browser libs)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng libespeak-ng1 \
+            libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 \
+            libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 \
+            libpango-1.0-0 libcairo2 libatspi2.0-0
+
+      - name: Python deps (CPU only)
+        run: pip install --quiet numpy scipy kokoro-onnx soundfile pillow
+
+      - name: 1/9 Long script (Gemini, chunked, mythology)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          mkdir -p "$PROJ"
+          python3 -u pipeline/gen_script_long.py --out "$PROJ/script.json" ${{ github.event.inputs.topic && format('--topic "{0}"', github.event.inputs.topic) || '' }}
+
+      - name: 2/9 Voice (Kokoro Hinglish, CPU)
+        run: python3 -u pipeline/voice_cloud.py "$PROJ"
+
+      - name: 3/9 Plan (long: more plates/shots, synced to voice)
+        run: python3 -u pipeline/build_plan.py "$PROJ"
+
+      - name: 4/9 Plates (Pollinations free tier -> 4K)
+        run: python3 -u pipeline/gen_plates_cloud.py "$PROJ/plan.json" "$PROJ/video/assets/plates"
+
+      - name: 5/9 Compose (HyperFrames)
+        run: python3 -u pipeline/hyperframes-style/build_video.py "$PROJ"
+
+      - name: 6/9 Mix (soundtrack under the voice)
+        run: |
+          python3 -u pipeline/hyperframes-style/mix.py "$PROJ"
+          cp "$PROJ/data/mix.wav" "$PROJ/video/assets/mix.wav"
+
+      - name: 7/9 Render native 4K + brightest cover
+        working-directory: ${{ env.PROJ }}/video
+        run: |
+          npx --yes hyperframes@0.9.43 render -o renders/final.mp4
+          WIDTH="$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of csv=p=0 renders/final.mp4)"
+          DUR="$(ffprobe -v error -show_entries format=duration -of csv=p=0 renders/final.mp4)"
+          echo "rendered width=$WIDTH dur=$DUR"
+          [ "$WIDTH" = "2160" ] || { echo "::error title=Not 4K::width=$WIDTH"; exit 1; }
+          best=""; bestL=-1
+          for f in 0.15 0.30 0.45 0.60 0.75; do
+            T="$(python3 -c "print(max(1.0, float('$DUR')*$f))")"
+            ffmpeg -y -ss "$T" -i renders/final.mp4 -frames:v 1 -vf scale=1080:1920 -q:v 2 "renders/c_$f.jpg" 2>/dev/null || continue
+            L="$(ffmpeg -hide_banner -nostats -i "renders/c_$f.jpg" -vf "signalstats,metadata=print:key=lavfi.signalstats.YAVG" -f null - 2>&1 | grep -Eo 'YAVG=[0-9.]+' | head -1 | cut -d= -f2)"
+            L="${L%.*}"; L="${L:-0}"
+            if [ "$L" -gt "$bestL" ]; then bestL="$L"; best="renders/c_$f.jpg"; fi
+          done
+          [ -n "$best" ] && cp "$best" renders/cover.jpg || ffmpeg -y -ss 5 -i renders/final.mp4 -frames:v 1 -vf scale=1080:1920 -q:v 2 renders/cover.jpg
+
+      - name: 8/9 QA integrity gate
+        run: bash pipeline/qa_integrity.sh "$PROJ/video/renders/final.mp4"
+
+      - name: 9/9 Package (YouTube-only) + stage
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 -u pipeline/package_cloud.py "$PROJ"
+          python3 -u pipeline/stage_cloud.py "$PROJ"
+          git config user.name "Ajay Singh Adhikari"
+          git config user.email "ajaysinghadhikari697@gmail.com"
+          git add pending-long/
+          git add -f pipeline/used-topics.log
+          git commit -m "Stage long video for review ($(date -u +%Y-%m-%d))" || echo "nothing to stage"
+          ok=
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin main; then ok=1; break; fi
+            sleep 5
+          done
+          [ -n "$ok" ] || { echo "::error title=Stage push failed"; exit 1; }
+
+      - name: Publish to YouTube (scheduled runs, or manual publish=yes)
+        if: ${{ github.event_name == 'schedule' || github.event.inputs.publish == 'yes' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cat > pipeline/.env <<'EOF'
+          YT_CLIENT_ID=${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET=${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN=${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY=public
+          PIPELINE_ARMED=yes
+          EOF
+          ENTRY="$(ls -t pending-long/*.json | head -1)"
+          echo "publishing long video (YouTube): $ENTRY"
+          PUBRC=0
+          python3 -u pipeline/promote_cloud.py "$ENTRY" || PUBRC=$?
+          rm -f pipeline/.env
+          git config user.name "Ajay Singh Adhikari"
+          git config user.email "ajaysinghadhikari697@gmail.com"
+          BN="$(basename "$ENTRY")"
+          if [ "$PUBRC" = "0" ]; then mkdir -p posted; git mv "$ENTRY" "posted/$BN"; MSG="Record published long video ($BN)"; else git add "$ENTRY"; MSG="Update long posted-state ($BN) — retry"; fi
+          git diff --cached --quiet || git commit -m "$MSG"
+          ok=
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin main; then ok=1; break; fi
+            sleep 5
+          done
+          [ -n "$ok" ] || { echo "::error title=Long publish push failed"; exit 1; }
+          [ "$PUBRC" = "0" ] || { echo "::error title=YouTube long publish failed::see log"; exit 1; }

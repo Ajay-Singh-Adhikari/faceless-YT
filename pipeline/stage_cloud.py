@@ -78,9 +78,12 @@ def main():
     cover = P / "video" / "renders" / "cover.jpg"
     if not final.exists():
         raise SystemExit(f"stage: no final render at {final}")
-    yt = json.loads((P / "youtube.json").read_text())
-    ig = json.loads((P / "instagram.json").read_text())
-    fb = json.loads((P / "facebook.json").read_text())
+    def _opt(name):
+        p = P / name
+        return json.loads(p.read_text()) if p.exists() else None
+    yt = _opt("youtube.json")
+    ig = _opt("instagram.json")   # None for long-form (YouTube-only)
+    fb = _opt("facebook.json")
 
     stamp = time.strftime("%Y%m%d-%H%M%S")
     sd = ensure_1080(final, P / "video-1080.mp4")

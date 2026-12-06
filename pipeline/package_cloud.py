@@ -11,13 +11,16 @@ Honest Hinglish copy, never the words "AI"/"faceless". No network, pure stdlib.
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
 BANNED = ("ai", "faceless", "artificial intelligence")
+LONGFORM = os.environ.get("LONGFORM") == "1"
 # niche tags every short carries (lowercase, no '#')
 FIXED_TAGS = ["shorts", "facts", "hindi", "kyahotahai", "didyouknow", "gyan", "amazingfacts"]
+LONG_TAGS = ["story", "hindi", "mythology", "kahani", "pauranik", "itihaas", "gyan", "facts"]
 
 
 def clean(s):
@@ -56,12 +59,14 @@ def main():
 
     hook = clean(lines[0]["text"]).rstrip(".!?")
     title = hook
-    if len(title) > 88:                      # leave room for " #Shorts", stay <100
+    if len(title) > 88:
         title = title[:87].rsplit(" ", 1)[0] + "…"
-    title = f"{title} #Shorts"[:100]
+    title = title if LONGFORM else f"{title} #Shorts"
+    title = title[:100]
 
+    base_tags = LONG_TAGS if LONGFORM else FIXED_TAGS
     tags = []
-    for w in accent_words(lines) + FIXED_TAGS:
+    for w in accent_words(lines) + base_tags:
         if w not in tags:
             tags.append(w)
     tags = tags[:20]
@@ -70,22 +75,24 @@ def main():
     body_hook = clean(lines[0]["text"])
     payoff = clean(lines[-1]["text"])
     description = guard(f"{body_hook}\n\n{payoff}\n\n" + " ".join(hashtags))
-    caption = guard(f"{body_hook}\n\n" + " ".join("#" + t for t in tags[:12]))
     guard(title)
 
     youtube = {"title": title, "description": description, "tags": tags,
                "privacy": "public", "category_id": "24", "language": "hi",
                "video": "video.mp4", "cover": "cover.jpg"}
-    instagram = {"caption": caption, "hashtags": ["#" + t for t in tags[:12]],
-                 "video": "video.mp4", "cover": "cover.jpg", "thumb_offset": 2000}
-    facebook = {"title": title.replace(" #Shorts", ""), "description": description,
-                "hashtags": hashtags, "video": "video.mp4", "cover": "cover.jpg"}
+    (P / "youtube.json").write_text(json.dumps(youtube, ensure_ascii=False, indent=2))
 
-    for name, data in (("youtube.json", youtube), ("instagram.json", instagram),
-                       ("facebook.json", facebook)):
-        (P / name).write_text(json.dumps(data, ensure_ascii=False, indent=2))
+    if not LONGFORM:
+        # Shorts cross-post to IG + FB; long-form is YouTube-only (owner's locked spec).
+        caption = guard(f"{body_hook}\n\n" + " ".join("#" + t for t in tags[:12]))
+        instagram = {"caption": caption, "hashtags": ["#" + t for t in tags[:12]],
+                     "video": "video.mp4", "cover": "cover.jpg", "thumb_offset": 2000}
+        facebook = {"title": title.replace(" #Shorts", ""), "description": description,
+                    "hashtags": hashtags, "video": "video.mp4", "cover": "cover.jpg"}
+        (P / "instagram.json").write_text(json.dumps(instagram, ensure_ascii=False, indent=2))
+        (P / "facebook.json").write_text(json.dumps(facebook, ensure_ascii=False, indent=2))
 
-    print(f"PACKAGE_OK title={title!r} tags={len(tags)} -> {P}", flush=True)
+    print(f"PACKAGE_OK {'LONG' if LONGFORM else 'SHORT'} title={title!r} tags={len(tags)} -> {P}", flush=True)
     return 0
 
 
