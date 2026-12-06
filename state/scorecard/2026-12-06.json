@@ -1,0 +1,69 @@
+{
+  "week": "2026-W49",
+  "generated_at": "2026-12-06T00:42:12",
+  "history": {
+    "snapshots": 2,
+    "span_weeks": 0,
+    "videos": 93,
+    "enough_for_trends": true,
+    "enough_for_experiment_verdicts": false
+  },
+  "scores": {
+    "execution_reliability": {
+      "value": null,
+      "detail": "no executions yet (1 run-record(s), all dry-run/planned) \u2014 reliability starts once skills actually run",
+      "raw": {
+        "runs": 1,
+        "attempted": 0,
+        "ok": 0
+      }
+    },
+    "prediction_accuracy": {
+      "value": null,
+      "detail": "no recommendations recorded yet \u2014 nothing to score (expected this early; content-strategy has not written predictions)",
+      "raw": {
+        "recs": 0
+      }
+    },
+    "experiment_success": {
+      "value": null,
+      "detail": "1 experiment(s), none resolved yet (all still gathering \u2014 honest)"
+    },
+    "evidence_quality": {
+      "value": 0.75,
+      "detail": "3/4 cuts have a powered leading arm (n>=10)",
+      "raw": {
+        "powered_cuts": 3,
+        "total_cuts": 4
+      }
+    },
+    "repeated_failure": {
+      "stalled_experiments": 0,
+      "detail": "0 experiment(s) stalled >= 4w"
+    },
+    "composite": {
+      "value": 0.75,
+      "detail": "mean of 1 computable score(s); null while none are computable (honest, not zero)"
+    }
+  },
+  "experiments": [
+    {
+      "experiment_id": "2026-W49-length-31-60s-vs-61-180s",
+      "status": "gathering",
+      "powered": true,
+      "samples_variant": 73,
+      "samples_control": 16,
+      "post_seed_snapshots": 0,
+      "age_weeks": 0,
+      "stalled": false,
+      "note": "needs 10 post-seed snapshots to resolve (have 0)"
+    }
+  ],
+  "experiments_resolved_this_run": [],
+  "tuning_deltas": [
+    "lean length -> '31-60s' (n=73, 1.06 views/day, medium confidence) \u2014 directional, confirm prospectively.",
+    "lean publish-day -> 'Tue' (n=12, 1.82 views/day, low confidence) \u2014 directional, confirm prospectively.",
+    "lean publish-time -> 'afternoon 12-17' (n=46, 1.05 views/day, medium confidence) \u2014 directional, confirm prospectively."
+  ],
+  "honest_note": "Composite and most scores are intentionally sparse: the system has 2 metrics snapshot(s) over 0 week(s). Trends need >= 2 snapshots; experiment verdicts need >= 2 weeks of post-seed observations. Nothing here is fabricated to fill a gap."
+}
