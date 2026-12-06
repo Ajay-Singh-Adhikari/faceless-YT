@@ -1,0 +1,49 @@
+{
+  "created": "2026-12-06T19:16:17+0000",
+  "status": "pending_review",
+  "title": "Kya Bhagwan ko bhi marna padta hai",
+  "video_url": "https://github.com/Ajay-Singh-Adhikari/faceless-YT/releases/download/staged-media/20261206-191355-4k.mp4",
+  "video_url_sd": "https://github.com/Ajay-Singh-Adhikari/faceless-YT/releases/download/staged-media/20261206-191355-1080.mp4",
+  "cover_url": "https://github.com/Ajay-Singh-Adhikari/faceless-YT/releases/download/staged-media/20261206-191355-cover.jpg",
+  "assets": {
+    "host": "gh_release",
+    "repo": "Ajay-Singh-Adhikari/faceless-YT",
+    "tag": "staged-media",
+    "a4k": "20261206-191355-4k.mp4",
+    "a1080": "20261206-191355-1080.mp4",
+    "acover": "20261206-191355-cover.jpg"
+  },
+  "youtube": {
+    "title": "Kya Bhagwan ko bhi marna padta hai",
+    "description": "Kya Bhagwan ko bhi marna padta hai?\n\nAisi aur anbataayi kahaniyon ke liye — follow karo.\n\n#bhagwan #sawal #yuddh #shrap #nahi #ne #gandhari #dharti",
+    "tags": [
+      "bhagwan",
+      "sawal",
+      "yuddh",
+      "shrap",
+      "nahi",
+      "ne",
+      "gandhari",
+      "dharti",
+      "mare",
+      "dard",
+      "krishna",
+      "krodh",
+      "mein",
+      "naash",
+      "kul",
+      "aapas",
+      "marna",
+      "sweekar",
+      "jaana",
+      "saal"
+    ],
+    "privacy": "public",
+    "category_id": "24",
+    "language": "hi",
+    "video": "video.mp4",
+    "cover": "cover.jpg"
+  },
+  "instagram": null,
+  "facebook": null
+}
