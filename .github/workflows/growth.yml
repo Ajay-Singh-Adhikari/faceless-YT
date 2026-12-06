@@ -1,0 +1,51 @@
+name: growth-intel
+
+# Trend + competitor mining (the "improving" half, $0, read-only). Twice a day it scrapes
+# recent Shorts from the niche channels (channels.json) with yt-dlp — public listings only,
+# no login — ranks them by MULTIPLE-OVER-EACH-CHANNEL'S-OWN-MEDIAN (the real outlier signal,
+# not raw views), scores the idea bank, and commits the fresh competitive intel. It PUBLISHES
+# NOTHING. The ranked winners are what the writer should mine for fresh, non-duplicate topics.
+on:
+  schedule:
+    - cron: '0 2 * * *'     # 07:30 IST
+    - cron: '0 14 * * *'    # 19:30 IST
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: growth-intel
+  cancel-in-progress: false
+
+jobs:
+  mine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install yt-dlp (free, read-only extractor)
+        run: pip install --quiet yt-dlp
+      - name: Collect + rank + score competitor Shorts
+        working-directory: pipeline/growth-engine
+        run: |
+          python3 collect.py || echo "::warning title=collect::some channels failed (region/bot block)"
+          python3 rank.py || echo "::warning title=rank::ranking skipped (no data)"
+          python3 score.py || echo "::warning title=score::scoring skipped"
+      - name: Commit the fresh competitive intel
+        run: |
+          git config user.name "Ajay Singh Adhikari"
+          git config user.email "ajaysinghadhikari697@gmail.com"
+          git add -f pipeline/growth-engine/ranked.json 2>/dev/null || true
+          git add pipeline/growth-engine/ranked-ideas.json 2>/dev/null || true
+          git diff --cached --quiet && { echo "no intel changes"; exit 0; }
+          git commit -m "chore(growth): refresh competitor outliers + scored ideas $(date -u +%F)"
+          ok=
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin main; then ok=1; break; fi
+            sleep 5
+          done
+          [ -n "$ok" ] || { echo "::error title=Push failed::could not record growth intel"; exit 1; }
