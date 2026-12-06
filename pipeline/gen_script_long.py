@@ -83,7 +83,12 @@ def gen(key, model, prompt):
     txt = "".join(p.get("text", "") for p in cands[0].get("content", {}).get("parts") or []).strip()
     if not txt:
         raise RuntimeError(f"empty (finishReason={cands[0].get('finishReason')})")
-    return json.loads(txt)
+    data = json.loads(txt)
+    if isinstance(data, list):          # some models return a bare array of lines
+        data = {"lines": data}
+    if not isinstance(data, dict):
+        raise ValueError(f"unexpected JSON shape: {type(data).__name__}")
+    return data
 
 
 def clean_lines(raw):
@@ -153,7 +158,8 @@ def main():
                 continue
             model = cand
             break
-        except (RuntimeError, json.JSONDecodeError, ValueError) as e:
+        except (RuntimeError, json.JSONDecodeError, ValueError,
+                AttributeError, TypeError, KeyError) as e:
             print(f"{cand}: {e} — next model", flush=True)
             continue
     if not model:
