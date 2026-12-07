@@ -51,6 +51,16 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          # ANTI-FLOOD: never publish if we already published in the last 5h. The two daily
+          # slots are 8h apart so this never blocks a legit publish, but it stops a burst
+          # (manual re-triggers / overlapping runs) from flooding the channel — over-posting
+          # is what throttles reach. Healthy cadence is the growth move, not volume.
+          LAST="$(git log -1 --format=%ct -- posted/ 2>/dev/null || echo 0)"
+          NOW="$(date +%s)"
+          if [ "$((NOW - ${LAST:-0}))" -lt 18000 ]; then
+            echo "A publish happened <5h ago — skipping to protect the channel from over-posting."
+            exit 0
+          fi
           ENTRY="$(ls pending/*.json 2>/dev/null | sort | head -1)"
           if [ -z "$ENTRY" ]; then
             echo "::warning title=Backlog empty::no staged short to publish this slot (production will refill)"
