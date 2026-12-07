@@ -1,10 +1,10 @@
 {
   "week": "2026-W50",
-  "generated_at": "2026-12-07T01:34:39",
+  "generated_at": "2026-12-07T14:25:30",
   "history": {
     "snapshots": 3,
     "span_weeks": 0,
-    "videos": 99,
+    "videos": 108,
     "enough_for_trends": true,
     "enough_for_experiment_verdicts": false
   },
@@ -62,7 +62,7 @@
       "experiment_id": "2026-W50-length-31-60s-vs-61-180s",
       "status": "gathering",
       "powered": true,
-      "samples_variant": 75,
+      "samples_variant": 80,
       "samples_control": 18,
       "post_seed_snapshots": 0,
       "age_weeks": 0,
@@ -72,9 +72,9 @@
   ],
   "experiments_resolved_this_run": [],
   "tuning_deltas": [
-    "lean length -> '31-60s' (n=75, 1.14 views/day, medium confidence) \u2014 directional, confirm prospectively.",
+    "lean length -> '31-60s' (n=80, 1.12 views/day, medium confidence) \u2014 directional, confirm prospectively.",
     "lean publish-day -> 'Fri' (n=13, 2.67 views/day, low confidence) \u2014 directional, confirm prospectively.",
-    "lean publish-time -> 'afternoon 12-17' (n=48, 1.05 views/day, medium confidence) \u2014 directional, confirm prospectively."
+    "lean publish-time -> 'afternoon 12-17' (n=51, 1.1 views/day, medium confidence) \u2014 directional, confirm prospectively."
   ],
   "honest_note": "Composite and most scores are intentionally sparse: the system has 3 metrics snapshot(s) over 0 week(s). Trends need >= 2 snapshots; experiment verdicts need >= 2 weeks of post-seed observations. Nothing here is fabricated to fill a gap."
 }
