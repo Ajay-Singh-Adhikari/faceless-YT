@@ -1,0 +1,80 @@
+{
+  "created": "2026-12-07T00:44:37+0000",
+  "status": "pending_review",
+  "title": "Space mein bina helmet ke saans rokna sabse badi galti hai #Shorts",
+  "video_url": "https://github.com/Ajay-Singh-Adhikari/faceless-YT/releases/download/staged-media/20261207-004403-4k.mp4",
+  "video_url_sd": "https://github.com/Ajay-Singh-Adhikari/faceless-YT/releases/download/staged-media/20261207-004403-1080.mp4",
+  "cover_url": "https://github.com/Ajay-Singh-Adhikari/faceless-YT/releases/download/staged-media/20261207-004403-cover.jpg",
+  "assets": {
+    "host": "gh_release",
+    "repo": "Ajay-Singh-Adhikari/faceless-YT",
+    "tag": "staged-media",
+    "a4k": "20261207-004403-4k.mp4",
+    "a1080": "20261207-004403-1080.mp4",
+    "acover": "20261207-004403-cover.jpg"
+  },
+  "youtube": {
+    "title": "Space mein bina helmet ke saans rokna sabse badi galti hai #Shorts",
+    "description": "Space mein bina helmet ke saans rokna sabse badi galti hai.\n\nAise hi aur hairan karne wale rahasya? Follow karo.\n\n#rokna #phat #pressure #sath #paani #ban #dugni #second",
+    "tags": [
+      "rokna",
+      "phat",
+      "pressure",
+      "sath",
+      "paani",
+      "ban",
+      "dugni",
+      "second",
+      "bhi",
+      "wale",
+      "shorts",
+      "facts",
+      "hindi",
+      "kyahotahai",
+      "didyouknow",
+      "gyan",
+      "amazingfacts"
+    ],
+    "privacy": "public",
+    "category_id": "24",
+    "language": "hi",
+    "video": "video.mp4",
+    "cover": "cover.jpg"
+  },
+  "instagram": {
+    "caption": "Space mein bina helmet ke saans rokna sabse badi galti hai.\n\n#rokna #phat #pressure #sath #paani #ban #dugni #second #bhi #wale #shorts #facts",
+    "hashtags": [
+      "#rokna",
+      "#phat",
+      "#pressure",
+      "#sath",
+      "#paani",
+      "#ban",
+      "#dugni",
+      "#second",
+      "#bhi",
+      "#wale",
+      "#shorts",
+      "#facts"
+    ],
+    "video": "video.mp4",
+    "cover": "cover.jpg",
+    "thumb_offset": 2000
+  },
+  "facebook": {
+    "title": "Space mein bina helmet ke saans rokna sabse badi galti hai",
+    "description": "Space mein bina helmet ke saans rokna sabse badi galti hai.\n\nAise hi aur hairan karne wale rahasya? Follow karo.\n\n#rokna #phat #pressure #sath #paani #ban #dugni #second",
+    "hashtags": [
+      "#rokna",
+      "#phat",
+      "#pressure",
+      "#sath",
+      "#paani",
+      "#ban",
+      "#dugni",
+      "#second"
+    ],
+    "video": "video.mp4",
+    "cover": "cover.jpg"
+  }
+}
