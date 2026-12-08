@@ -1,6 +1,6 @@
 {
   "date": "2026-12-08",
-  "pulled_at": "2026-12-08T04:43:28",
+  "pulled_at": "2026-12-08T19:52:43",
   "window_days": 28,
   "window": {
     "start": "2026-11-10",
@@ -10,7 +10,7 @@
     "title": "Addy_Creates",
     "subs": "27",
     "total_videos": "99",
-    "lifetime_views": "22267",
+    "lifetime_views": "22283",
     "window": {
       "views": 18249,
       "estimatedMinutesWatched": 3355,
@@ -1429,8 +1429,8 @@
       "content_type": "SHORTS",
       "metric_date": "2026-12-08",
       "metrics": {
-        "views": 48,
-        "estimatedMinutesWatched": 3,
+        "views": 47,
+        "estimatedMinutesWatched": 2,
         "averageViewDuration": 8,
         "averageViewPercentage": 13.69,
         "subscribersGained": 0,
@@ -1642,7 +1642,7 @@
       "content_type": "SHORTS",
       "metric_date": "2026-12-08",
       "metrics": {
-        "views": 833,
+        "views": 832,
         "estimatedMinutesWatched": 51,
         "averageViewDuration": 15,
         "averageViewPercentage": 26.340000000000003,
@@ -5598,7 +5598,7 @@
       "content_type": "SHORTS",
       "metric_date": "2026-12-08",
       "metrics": {
-        "views": 5,
+        "views": 4,
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 35,
         "averageViewPercentage": 83.49,
