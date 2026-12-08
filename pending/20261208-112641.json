@@ -1,0 +1,81 @@
+{
+  "created": "2026-12-08T11:27:16+0000",
+  "status": "pending_review",
+  "title": "Khushi aur dukh ke aansu microscope mein bilkul alag dikhte hain #Shorts",
+  "video_url": "https://github.com/Ajay-Singh-Adhikari/faceless-YT/releases/download/staged-media/20261208-112641-4k.mp4",
+  "video_url_sd": "https://github.com/Ajay-Singh-Adhikari/faceless-YT/releases/download/staged-media/20261208-112641-1080.mp4",
+  "cover_url": "https://github.com/Ajay-Singh-Adhikari/faceless-YT/releases/download/staged-media/20261208-112641-cover.jpg",
+  "assets": {
+    "host": "gh_release",
+    "repo": "Ajay-Singh-Adhikari/faceless-YT",
+    "tag": "staged-media",
+    "a4k": "20261208-112641-4k.mp4",
+    "a1080": "20261208-112641-1080.mp4",
+    "acover": "20261208-112641-cover.jpg"
+  },
+  "youtube": {
+    "title": "Khushi aur dukh ke aansu microscope mein bilkul alag dikhte hain #Shorts",
+    "description": "Khushi aur dukh ke aansu microscope mein bilkul alag dikhte hain.\n\nAise hi dilchasp facts ke liye follow karo.\n\n#microscope #chemical #paani #hormone #kam #salt #hairan #patterns",
+    "tags": [
+      "microscope",
+      "chemical",
+      "paani",
+      "hormone",
+      "kam",
+      "salt",
+      "hairan",
+      "patterns",
+      "alag",
+      "aansu",
+      "karo",
+      "shorts",
+      "facts",
+      "hindi",
+      "kyahotahai",
+      "didyouknow",
+      "gyan",
+      "amazingfacts"
+    ],
+    "privacy": "public",
+    "category_id": "24",
+    "language": "hi",
+    "video": "video.mp4",
+    "cover": "cover.jpg"
+  },
+  "instagram": {
+    "caption": "Khushi aur dukh ke aansu microscope mein bilkul alag dikhte hain.\n\n#microscope #chemical #paani #hormone #kam #salt #hairan #patterns #alag #aansu #karo #shorts",
+    "hashtags": [
+      "#microscope",
+      "#chemical",
+      "#paani",
+      "#hormone",
+      "#kam",
+      "#salt",
+      "#hairan",
+      "#patterns",
+      "#alag",
+      "#aansu",
+      "#karo",
+      "#shorts"
+    ],
+    "video": "video.mp4",
+    "cover": "cover.jpg",
+    "thumb_offset": 2000
+  },
+  "facebook": {
+    "title": "Khushi aur dukh ke aansu microscope mein bilkul alag dikhte hain",
+    "description": "Khushi aur dukh ke aansu microscope mein bilkul alag dikhte hain.\n\nAise hi dilchasp facts ke liye follow karo.\n\n#microscope #chemical #paani #hormone #kam #salt #hairan #patterns",
+    "hashtags": [
+      "#microscope",
+      "#chemical",
+      "#paani",
+      "#hormone",
+      "#kam",
+      "#salt",
+      "#hairan",
+      "#patterns"
+    ],
+    "video": "video.mp4",
+    "cover": "cover.jpg"
+  }
+}
