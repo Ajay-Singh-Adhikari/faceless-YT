@@ -1,0 +1,49 @@
+{
+  "created": "2026-12-09T09:44:28+0000",
+  "status": "pending_review",
+  "title": "Kya Ravana ke sach mein das siri the",
+  "video_url": "https://github.com/Ajay-Singh-Adhikari/faceless-YT/releases/download/staged-media/20261209-093947-4k.mp4",
+  "video_url_sd": "https://github.com/Ajay-Singh-Adhikari/faceless-YT/releases/download/staged-media/20261209-093947-1080.mp4",
+  "cover_url": "https://github.com/Ajay-Singh-Adhikari/faceless-YT/releases/download/staged-media/20261209-093947-cover.jpg",
+  "assets": {
+    "host": "gh_release",
+    "repo": "Ajay-Singh-Adhikari/faceless-YT",
+    "tag": "staged-media",
+    "a4k": "20261209-093947-4k.mp4",
+    "a1080": "20261209-093947-1080.mp4",
+    "acover": "20261209-093947-cover.jpg"
+  },
+  "youtube": {
+    "title": "Kya Ravana ke sach mein das siri the",
+    "description": "Kya Ravana ke sach mein das siri the?\n\nAisi aur anbataayi kahaniyon ke liye — follow karo.\n\n#mein #rahasya #siron #ek #gyaan #gaye #shaap #lautna",
+    "tags": [
+      "mein",
+      "rahasya",
+      "siron",
+      "ek",
+      "gyaan",
+      "gaye",
+      "shaap",
+      "lautna",
+      "rakshasa",
+      "vishrava",
+      "kaikesi",
+      "ke",
+      "prapti",
+      "vedon",
+      "adhikar",
+      "shastron",
+      "bana",
+      "vidyaon",
+      "ahankar",
+      "nishchay"
+    ],
+    "privacy": "public",
+    "category_id": "24",
+    "language": "hi",
+    "video": "video.mp4",
+    "cover": "cover.jpg"
+  },
+  "instagram": null,
+  "facebook": null
+}
