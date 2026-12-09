@@ -3,14 +3,25 @@
  "medians": {
   "DiscoverFact (HI)": 12000,
   "FACTIVE HINDI": 3200,
+  "Facti Earth (HI)": 25500,
+  "Amazing_facts_1234 (HI)": 27000,
   "Curious Shorts": 10000,
   "HINDU STORIES": 3100,
-  "Mythology Minute": 1000,
   "Mythika Yatra": 1500,
   "SupercoolFact (Alex)": 2300000,
-  "Zack D. Films (EN)": 3800000
+  "Zack D. Films (EN)": 4200000
  },
  "outliers": [
+  {
+   "lane": "mystery-science",
+   "channel": "Facti Earth (HI)",
+   "clean": true,
+   "title": "🐶Alex ने बचाया 🤣 ~ #shorts @SupercoolFact",
+   "views": 56000000,
+   "median": 25500,
+   "multiple": 2196.08,
+   "url": "https://www.youtube.com/shorts/RJUYjE5cm1s"
+  },
   {
    "lane": "mystery-science",
    "channel": "DiscoverFact (HI)",
@@ -20,6 +31,26 @@
    "median": 12000,
    "multiple": 1083.33,
    "url": "https://www.youtube.com/shorts/hybnadBv8v0"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Facti Earth (HI)",
+   "clean": true,
+   "title": "🐶Alex को पड़ गई मार 🤣 ~ #shorts @SupercoolFact",
+   "views": 6200000,
+   "median": 25500,
+   "multiple": 243.14,
+   "url": "https://www.youtube.com/shorts/HukyGBz0QDU"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Facti Earth (HI)",
+   "clean": true,
+   "title": "👩‍💼मम्मा ने मुर्गा🍗साफ कर दिया 🤣 ~ #shorts @SupercoolFact",
+   "views": 3400000,
+   "median": 25500,
+   "multiple": 133.33,
+   "url": "https://www.youtube.com/shorts/rbtcgY4zhkg"
   },
   {
    "lane": "mystery-science",
@@ -42,6 +73,26 @@
    "url": "https://www.youtube.com/shorts/hYFpqj5D6xg"
   },
   {
+   "lane": "mystery-science",
+   "channel": "Facti Earth (HI)",
+   "clean": true,
+   "title": "🐶Alex हो गया अकेला 🤣 ~ #shorts @SupercoolFact",
+   "views": 1100000,
+   "median": 25500,
+   "multiple": 43.14,
+   "url": "https://www.youtube.com/shorts/v_EoXUSVQcY"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Facti Earth (HI)",
+   "clean": true,
+   "title": "🐶Alex ने धोका दे दिया 🤣 ~ #shorts",
+   "views": 1100000,
+   "median": 25500,
+   "multiple": 43.14,
+   "url": "https://www.youtube.com/shorts/WNs2XZ9-fiI"
+  },
+  {
    "lane": "mythology",
    "channel": "Mythika Yatra",
    "clean": false,
@@ -50,6 +101,16 @@
    "median": 1500,
    "multiple": 26.0,
    "url": "https://www.youtube.com/shorts/14AKAjK5_c4"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Amazing_facts_1234 (HI)",
+   "clean": true,
+   "title": "#short #gkfact #gkquiz #paheli #upsc #ias #gd #ssc #army #navy #motivation #iasmotivation #shorts",
+   "views": 685000,
+   "median": 27000,
+   "multiple": 25.37,
+   "url": "https://www.youtube.com/shorts/dgooJ7KOhDQ"
   },
   {
    "lane": "mythology",
@@ -162,6 +223,26 @@
    "url": "https://www.youtube.com/shorts/uT8a41ZTNv4"
   },
   {
+   "lane": "mystery-science",
+   "channel": "Facti Earth (HI)",
+   "clean": true,
+   "title": "👩‍💼मम्मा ने बिट्टू😾की कुटाई कर दी 🤣 ~ #shorts @SupercoolFact",
+   "views": 297000,
+   "median": 25500,
+   "multiple": 11.65,
+   "url": "https://www.youtube.com/shorts/JMCTKqfkuk4"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Facti Earth (HI)",
+   "clean": true,
+   "title": "🐶Alex ने कलुवा😾को पीट दिया 🤣 ~ #shorts @SupercoolFact",
+   "views": 287000,
+   "median": 25500,
+   "multiple": 11.25,
+   "url": "https://www.youtube.com/shorts/Vh2JMGq-ZaY"
+  },
+  {
    "lane": "story-comedy",
    "channel": "SupercoolFact (Alex)",
    "clean": true,
@@ -192,6 +273,16 @@
    "url": "https://www.youtube.com/shorts/VG5Nzxsdg2g"
   },
   {
+   "lane": "mystery-science",
+   "channel": "Amazing_facts_1234 (HI)",
+   "clean": true,
+   "title": "#short #gkfact #gkquiz #paheli #upsc #ias #gd #ssc #army #navy #motivation #iasmotivation #shorts",
+   "views": 172000,
+   "median": 27000,
+   "multiple": 6.37,
+   "url": "https://www.youtube.com/shorts/zx44-yIXCkI"
+  },
+  {
    "lane": "mythology",
    "channel": "HINDU STORIES",
    "clean": true,
@@ -205,11 +296,21 @@
    "lane": "mystery-science",
    "channel": "DiscoverFact (HI)",
    "clean": true,
-   "title": "एक पेड़ दिन में कितनी ऑक्सीजन देता है, How Much Oxygen Does Tree Produce?",
+   "title": "How much oxygen does a tree produce in a day?",
    "views": 65000,
    "median": 12000,
    "multiple": 5.42,
    "url": "https://www.youtube.com/shorts/359yxgVF7S0"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Amazing_facts_1234 (HI)",
+   "clean": true,
+   "title": "#short #gkfact #gkquiz #paheli #upsc #ias #gd #ssc #army #navy #motivation #iasmotivation #shorts",
+   "views": 140000,
+   "median": 27000,
+   "multiple": 5.19,
+   "url": "https://www.youtube.com/shorts/n8PyK0OGdgA"
   },
   {
    "lane": "mythology",
@@ -220,6 +321,16 @@
    "median": 3100,
    "multiple": 4.84,
    "url": "https://www.youtube.com/shorts/mDFb9tz9fmE"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Facti Earth (HI)",
+   "clean": true,
+   "title": "🐶Alex को लगी ठंडी 🤣 ~ #shorts @SupercoolFact",
+   "views": 123000,
+   "median": 25500,
+   "multiple": 4.82,
+   "url": "https://www.youtube.com/shorts/Qv_0WAsEhU0"
   },
   {
    "lane": "story-comedy",
@@ -242,6 +353,16 @@
    "url": "https://www.youtube.com/shorts/ByMqzLuvUUM"
   },
   {
+   "lane": "mystery-science",
+   "channel": "Facti Earth (HI)",
+   "clean": true,
+   "title": "🐶Alex ने मम्मा👩‍💼को बनाया बेवकूफ 🤣 ~ #shorts @SupercoolFact",
+   "views": 117000,
+   "median": 25500,
+   "multiple": 4.59,
+   "url": "https://www.youtube.com/shorts/toNLAK5o4Pg"
+  },
+  {
    "lane": "story-comedy",
    "channel": "SupercoolFact (Alex)",
    "clean": true,
@@ -260,6 +381,16 @@
    "median": 12000,
    "multiple": 3.83,
    "url": "https://www.youtube.com/shorts/_7YAQwj2OL4"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Amazing_facts_1234 (HI)",
+   "clean": true,
+   "title": "#short #gkfact #gkquiz #paheli #upsc #ias #gd #ssc #army #navy #motivation #iasmotivation #shorts",
+   "views": 102000,
+   "median": 27000,
+   "multiple": 3.78,
+   "url": "https://www.youtube.com/shorts/8cjgpQ-qCA4"
   },
   {
    "lane": "story-comedy",
@@ -307,8 +438,8 @@
    "clean": true,
    "title": "The Dog That Learned To Walk Upright 😢",
    "views": 12000000,
-   "median": 3800000,
-   "multiple": 3.16,
+   "median": 4200000,
+   "multiple": 2.86,
    "url": "https://www.youtube.com/shorts/KZ3jnVo_6cE"
   },
   {
@@ -317,19 +448,9 @@
    "clean": true,
    "title": "Hornbill Gets A Custom 3D-Printed Casque 😮",
    "views": 11000000,
-   "median": 3800000,
-   "multiple": 2.89,
+   "median": 4200000,
+   "multiple": 2.62,
    "url": "https://www.youtube.com/shorts/PBNaDVsJzbI"
-  },
-  {
-   "lane": "benchmark",
-   "channel": "Zack D. Films (EN)",
-   "clean": true,
-   "title": "How Handshakes Transfer Bacteria 😨",
-   "views": 9300000,
-   "median": 3800000,
-   "multiple": 2.45,
-   "url": "https://www.youtube.com/shorts/WIJwPqxBnCc"
   },
   {
    "lane": "story-comedy",
@@ -352,16 +473,6 @@
    "url": "https://www.youtube.com/shorts/D7TiENKD6Ek"
   },
   {
-   "lane": "benchmark",
-   "channel": "Zack D. Films (EN)",
-   "clean": true,
-   "title": "Rescued Dog Gets New Front Legs 😥",
-   "views": 9000000,
-   "median": 3800000,
-   "multiple": 2.37,
-   "url": "https://www.youtube.com/shorts/1iKJElCong0"
-  },
-  {
    "lane": "mystery-science",
    "channel": "DiscoverFact (HI)",
    "clean": true,
@@ -370,6 +481,26 @@
    "median": 12000,
    "multiple": 2.33,
    "url": "https://www.youtube.com/shorts/4-GuTWQtqnE"
+  },
+  {
+   "lane": "benchmark",
+   "channel": "Zack D. Films (EN)",
+   "clean": true,
+   "title": "How Handshakes Transfer Bacteria 😨",
+   "views": 9800000,
+   "median": 4200000,
+   "multiple": 2.33,
+   "url": "https://www.youtube.com/shorts/WIJwPqxBnCc"
+  },
+  {
+   "lane": "benchmark",
+   "channel": "Zack D. Films (EN)",
+   "clean": true,
+   "title": "Rescued Dog Gets New Front Legs 😥",
+   "views": 9700000,
+   "median": 4200000,
+   "multiple": 2.31,
+   "url": "https://www.youtube.com/shorts/1iKJElCong0"
   },
   {
    "lane": "mystery-science",
@@ -442,6 +573,16 @@
    "url": "https://www.youtube.com/shorts/916YEgk0TA4"
   },
   {
+   "lane": "mystery-science",
+   "channel": "Facti Earth (HI)",
+   "clean": true,
+   "title": "🐶Alex और🐬मछली की कहानी 🤣 ~ #shorts @SupercoolFact",
+   "views": 50000,
+   "median": 25500,
+   "multiple": 1.96,
+   "url": "https://www.youtube.com/shorts/VW8RHE4NWFA"
+  },
+  {
    "lane": "story-comedy",
    "channel": "SupercoolFact (Alex)",
    "clean": true,
@@ -450,6 +591,16 @@
    "median": 2300000,
    "multiple": 1.91,
    "url": "https://www.youtube.com/shorts/CxOvx85on_4"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Amazing_facts_1234 (HI)",
+   "clean": true,
+   "title": "#short#gkfact#gkquiz#paheli#upsc#ias# gd#ssc#army#navy#motivation#iasmotivation#shorts",
+   "views": 51000,
+   "median": 27000,
+   "multiple": 1.89,
+   "url": "https://www.youtube.com/shorts/QORJo_fhGSU"
   },
   {
    "lane": "story-comedy",
@@ -473,6 +624,16 @@
   },
   {
    "lane": "mystery-science",
+   "channel": "Facti Earth (HI)",
+   "clean": true,
+   "title": "🐶Alex और Bittu😾की हुई लड़ाई 🤣 ~ #shorts @SupercoolFact",
+   "views": 47000,
+   "median": 25500,
+   "multiple": 1.84,
+   "url": "https://www.youtube.com/shorts/mPcUVJNfdu0"
+  },
+  {
+   "lane": "mystery-science",
    "channel": "Curious Shorts",
    "clean": false,
    "title": "Can You Find The Mistake  ? ! | Test Your IQ | #shorts",
@@ -480,6 +641,16 @@
    "median": 10000,
    "multiple": 1.8,
    "url": "https://www.youtube.com/shorts/F0qhXqCdp6M"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Amazing_facts_1234 (HI)",
+   "clean": true,
+   "title": "#short #gkfact #gkquiz #paheli #upsc #ias #gd #ssc #army #navy #motivation #iasmotivation #shorts",
+   "views": 46000,
+   "median": 27000,
+   "multiple": 1.7,
+   "url": "https://www.youtube.com/shorts/bs4uWDGP93M"
   },
   {
    "lane": "mythology",
@@ -512,16 +683,6 @@
    "url": "https://www.youtube.com/shorts/TVxQ-NDS6xs"
   },
   {
-   "lane": "benchmark",
-   "channel": "Zack D. Films (EN)",
-   "clean": true,
-   "title": "Why Pizza Hut Removed Salad Bars In China 🤨",
-   "views": 5900000,
-   "median": 3800000,
-   "multiple": 1.55,
-   "url": "https://www.youtube.com/shorts/vQutAh3Ld6k"
-  },
-  {
    "lane": "mythology",
    "channel": "Mythika Yatra",
    "clean": false,
@@ -532,14 +693,24 @@
    "url": "https://www.youtube.com/shorts/z8cvul8fCkM"
   },
   {
-   "lane": "benchmark",
-   "channel": "Zack D. Films (EN)",
+   "lane": "mystery-science",
+   "channel": "Amazing_facts_1234 (HI)",
    "clean": true,
-   "title": "How Ice Helped Place Heavy Stones 🤔",
-   "views": 5700000,
-   "median": 3800000,
-   "multiple": 1.5,
-   "url": "https://www.youtube.com/shorts/7WyuUxQSu6s"
+   "title": "#short#gkfact#gkquiz#paheli#upsc#ias# gd#ssc#army#navy#motivation#iasmotivation#shorts",
+   "views": 41000,
+   "median": 27000,
+   "multiple": 1.52,
+   "url": "https://www.youtube.com/shorts/12Ie4fb-QbY"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Amazing_facts_1234 (HI)",
+   "clean": true,
+   "title": "#short #gkfact #gkquiz #paheli #upsc #ias #gd #ssc #army #navy #motivation #iasmotivation #shorts",
+   "views": 41000,
+   "median": 27000,
+   "multiple": 1.52,
+   "url": "https://www.youtube.com/shorts/e969a1ZRnhg"
   },
   {
    "lane": "story-comedy",
@@ -565,21 +736,31 @@
    "lane": "benchmark",
    "channel": "Zack D. Films (EN)",
    "clean": true,
-   "title": "Why We Stay When We Should Leave 😢",
-   "views": 5500000,
-   "median": 3800000,
-   "multiple": 1.45,
-   "url": "https://www.youtube.com/shorts/v0iSrGWmJ3M"
+   "title": "Why Pizza Hut Removed Salad Bars In China 🤨",
+   "views": 6000000,
+   "median": 4200000,
+   "multiple": 1.43,
+   "url": "https://www.youtube.com/shorts/vQutAh3Ld6k"
   },
   {
-   "lane": "benchmark",
-   "channel": "Zack D. Films (EN)",
+   "lane": "mystery-science",
+   "channel": "Facti Earth (HI)",
    "clean": true,
-   "title": "Why Your Stomach Growls 🤔",
-   "views": 5400000,
-   "median": 3800000,
-   "multiple": 1.42,
-   "url": "https://www.youtube.com/shorts/dH18yh9fAWE"
+   "title": "🐶Alex ने ड्रैगन🍓फ्रूट साफ कर दिया 🤣 ~ #shorts @SupercoolFact",
+   "views": 36000,
+   "median": 25500,
+   "multiple": 1.41,
+   "url": "https://www.youtube.com/shorts/P0b4FevLJAM"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Amazing_facts_1234 (HI)",
+   "clean": true,
+   "title": "#short #gkfact #gkquiz #paheli #upsc #ias #gd #ssc #army #navy #motivation #iasmotivation #shorts",
+   "views": 38000,
+   "median": 27000,
+   "multiple": 1.41,
+   "url": "https://www.youtube.com/shorts/OFH9cIuas6E"
   },
   {
    "lane": "mystery-science",
@@ -602,34 +783,24 @@
    "url": "https://www.youtube.com/shorts/UcWMaKo5OkI"
   },
   {
-   "lane": "mythology",
-   "channel": "Mythology Minute",
+   "lane": "benchmark",
+   "channel": "Zack D. Films (EN)",
    "clean": true,
-   "title": "IMMORTAL WARRIOR Bhishma chose the moment of his death in the Mahabharata ⚔️☀️ #shorts",
-   "views": 1400,
-   "median": 1000,
+   "title": "Why We Stay When We Should Leave 😢",
+   "views": 5900000,
+   "median": 4200000,
    "multiple": 1.4,
-   "url": "https://www.youtube.com/shorts/RBxxewyf2Ac"
+   "url": "https://www.youtube.com/shorts/v0iSrGWmJ3M"
   },
   {
    "lane": "benchmark",
    "channel": "Zack D. Films (EN)",
    "clean": true,
-   "title": "How Blocks Balance Past A Table’s Edge 🤔",
-   "views": 5300000,
-   "median": 3800000,
-   "multiple": 1.39,
-   "url": "https://www.youtube.com/shorts/vHE_9gQSU1U"
-  },
-  {
-   "lane": "benchmark",
-   "channel": "Zack D. Films (EN)",
-   "clean": true,
-   "title": "Why This Morgue Left The Light On 😢",
-   "views": 5200000,
-   "median": 3800000,
-   "multiple": 1.37,
-   "url": "https://www.youtube.com/shorts/aAa8dZn0XME"
+   "title": "How Ice Helped Place Heavy Stones 🤔",
+   "views": 5700000,
+   "median": 4200000,
+   "multiple": 1.36,
+   "url": "https://www.youtube.com/shorts/7WyuUxQSu6s"
   },
   {
    "lane": "mythology",
@@ -662,14 +833,24 @@
    "url": "https://www.youtube.com/shorts/FDNOTYMNd-k"
   },
   {
+   "lane": "mystery-science",
+   "channel": "Amazing_facts_1234 (HI)",
+   "clean": true,
+   "title": "#short #gkfact #gkquiz #paheli #upsc #ias #gd #ssc #army #navy #motivation #iasmotivation #shorts",
+   "views": 36000,
+   "median": 27000,
+   "multiple": 1.33,
+   "url": "https://www.youtube.com/shorts/TC4HKD2QxJs"
+  },
+  {
    "lane": "benchmark",
    "channel": "Zack D. Films (EN)",
    "clean": true,
-   "title": "Could An Obese Goalie Block Every Shot? 🤨",
-   "views": 5000000,
-   "median": 3800000,
-   "multiple": 1.32,
-   "url": "https://www.youtube.com/shorts/2rt1Xr8uvUI"
+   "title": "How Blocks Balance Past A Table’s Edge 🤔",
+   "views": 5600000,
+   "median": 4200000,
+   "multiple": 1.33,
+   "url": "https://www.youtube.com/shorts/vHE_9gQSU1U"
   },
   {
    "lane": "mystery-science",
@@ -702,6 +883,16 @@
    "url": "https://www.youtube.com/shorts/xATrb-ynjfc"
   },
   {
+   "lane": "benchmark",
+   "channel": "Zack D. Films (EN)",
+   "clean": true,
+   "title": "Why Your Stomach Growls 🤔",
+   "views": 5500000,
+   "median": 4200000,
+   "multiple": 1.31,
+   "url": "https://www.youtube.com/shorts/dH18yh9fAWE"
+  },
+  {
    "lane": "mystery-science",
    "channel": "Curious Shorts",
    "clean": false,
@@ -722,16 +913,6 @@
    "url": "https://www.youtube.com/shorts/Nq6uD8FyWcg"
   },
   {
-   "lane": "mythology",
-   "channel": "Mythology Minute",
-   "clean": true,
-   "title": "DIVINE SECRET 🔱 Why Hanuman forgot his powers until reminded! 🐒✨ #shorts",
-   "views": 1300,
-   "median": 1000,
-   "multiple": 1.3,
-   "url": "https://www.youtube.com/shorts/WfLsyqbM_7s"
-  },
-  {
    "lane": "story-comedy",
    "channel": "SupercoolFact (Alex)",
    "clean": true,
@@ -742,14 +923,14 @@
    "url": "https://www.youtube.com/shorts/6HhEd7mQ5uE"
   },
   {
-   "lane": "benchmark",
-   "channel": "Zack D. Films (EN)",
+   "lane": "mystery-science",
+   "channel": "Facti Earth (HI)",
    "clean": true,
-   "title": "Entertainers Took Charge As The Ship Sank 😮",
-   "views": 4900000,
-   "median": 3800000,
+   "title": "🐶Alex ने लिया बदला 🤣 ~ #shorts @SupercoolFact",
+   "views": 33000,
+   "median": 25500,
    "multiple": 1.29,
-   "url": "https://www.youtube.com/shorts/HBiiZ1PJ3G0"
+   "url": "https://www.youtube.com/shorts/KZ49IQRHHjE"
   },
   {
    "lane": "mystery-science",
@@ -770,6 +951,16 @@
    "median": 1500,
    "multiple": 1.27,
    "url": "https://www.youtube.com/shorts/JS1hRMp4gI0"
+  },
+  {
+   "lane": "benchmark",
+   "channel": "Zack D. Films (EN)",
+   "clean": true,
+   "title": "Why This Morgue Left The Light On 😢",
+   "views": 5300000,
+   "median": 4200000,
+   "multiple": 1.26,
+   "url": "https://www.youtube.com/shorts/aAa8dZn0XME"
   },
   {
    "lane": "mystery-science",
@@ -812,6 +1003,16 @@
    "url": "https://www.youtube.com/shorts/gAL6LNn2L2U"
   },
   {
+   "lane": "benchmark",
+   "channel": "Zack D. Films (EN)",
+   "clean": true,
+   "title": "Could An Obese Goalie Block Every Shot? 🤨",
+   "views": 5100000,
+   "median": 4200000,
+   "multiple": 1.21,
+   "url": "https://www.youtube.com/shorts/2rt1Xr8uvUI"
+  },
+  {
    "lane": "mystery-science",
    "channel": "Curious Shorts",
    "clean": false,
@@ -830,6 +1031,16 @@
    "median": 10000,
    "multiple": 1.2,
    "url": "https://www.youtube.com/shorts/U86zCJ_tZNg"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Amazing_facts_1234 (HI)",
+   "clean": true,
+   "title": "#short #gkfact #gkquiz #paheli #upsc #ias #gd #ssc #army #navy #motivation #iasmotivation #shorts",
+   "views": 32000,
+   "median": 27000,
+   "multiple": 1.19,
+   "url": "https://www.youtube.com/shorts/aTAYoBca91I"
   },
   {
    "lane": "mythology",
@@ -862,6 +1073,16 @@
    "url": "https://www.youtube.com/shorts/cIcMQShxSAM"
   },
   {
+   "lane": "benchmark",
+   "channel": "Zack D. Films (EN)",
+   "clean": true,
+   "title": "Entertainers Took Charge As The Ship Sank 😮",
+   "views": 5000000,
+   "median": 4200000,
+   "multiple": 1.19,
+   "url": "https://www.youtube.com/shorts/HBiiZ1PJ3G0"
+  },
+  {
    "lane": "story-comedy",
    "channel": "SupercoolFact (Alex)",
    "clean": true,
@@ -892,14 +1113,24 @@
    "url": "https://www.youtube.com/shorts/uBVT7cQnW6M"
   },
   {
-   "lane": "benchmark",
-   "channel": "Zack D. Films (EN)",
+   "lane": "mystery-science",
+   "channel": "Amazing_facts_1234 (HI)",
    "clean": true,
-   "title": "How An Elephant Trunk Works 🤔",
-   "views": 4400000,
-   "median": 3800000,
-   "multiple": 1.16,
-   "url": "https://www.youtube.com/shorts/oiU8ZD-gs-o"
+   "title": "#short#gkfact#gkquiz#paheli#upsc#ias# gd#ssc#army#navy#motivation#iasmotivation#shorts",
+   "views": 31000,
+   "median": 27000,
+   "multiple": 1.15,
+   "url": "https://www.youtube.com/shorts/-VX7_YVb8Dg"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Amazing_facts_1234 (HI)",
+   "clean": true,
+   "title": "#short#gkfact#gkquiz#paheli#upsc#ias# gd#ssc#army#navy#motivation#iasmotivation#shorts",
+   "views": 31000,
+   "median": 27000,
+   "multiple": 1.15,
+   "url": "https://www.youtube.com/shorts/Ty-Kf5vAjRE"
   },
   {
    "lane": "story-comedy",
@@ -910,6 +1141,16 @@
    "median": 2300000,
    "multiple": 1.13,
    "url": "https://www.youtube.com/shorts/1jpltw5FNpI"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Facti Earth (HI)",
+   "clean": true,
+   "title": "🐶Alex ट्रैन पर🚂बैठकर किया मौज 🤣 ~ #shorts @SupercoolFact",
+   "views": 28000,
+   "median": 25500,
+   "multiple": 1.1,
+   "url": "https://www.youtube.com/shorts/THHG2Q5Y9M0"
   },
   {
    "lane": "mystery-science",
@@ -930,6 +1171,16 @@
    "median": 3100,
    "multiple": 1.1,
    "url": "https://www.youtube.com/shorts/vCVxxr-rwa0"
+  },
+  {
+   "lane": "benchmark",
+   "channel": "Zack D. Films (EN)",
+   "clean": true,
+   "title": "How An Elephant Trunk Works 🤔",
+   "views": 4600000,
+   "median": 4200000,
+   "multiple": 1.1,
+   "url": "https://www.youtube.com/shorts/oiU8ZD-gs-o"
   },
   {
    "lane": "mystery-science",
@@ -983,6 +1234,16 @@
   },
   {
    "lane": "mystery-science",
+   "channel": "Amazing_facts_1234 (HI)",
+   "clean": true,
+   "title": "#short#gkfact#gkquiz#paheli#upsc#ias# gd#ssc#army#navy#motivation#iasmotivation#shorts",
+   "views": 29000,
+   "median": 27000,
+   "multiple": 1.07,
+   "url": "https://www.youtube.com/shorts/OFpsihs8iKw"
+  },
+  {
+   "lane": "mystery-science",
    "channel": "FACTIVE HINDI",
    "clean": true,
    "title": "3 ऐसे देश जहां पर हिंदू भगवानों की जाती है 😲#Shorts",
@@ -992,14 +1253,34 @@
    "url": "https://www.youtube.com/shorts/THYNvlg0N1s"
   },
   {
+   "lane": "mystery-science",
+   "channel": "Facti Earth (HI)",
+   "clean": true,
+   "title": "👩‍💼मम्मा ने Alex को🐶बनाया बेवकूफ 🤣 ~ #shorts @SupercoolFact",
+   "views": 27000,
+   "median": 25500,
+   "multiple": 1.06,
+   "url": "https://www.youtube.com/shorts/IK-5WFnmvYA"
+  },
+  {
    "lane": "benchmark",
    "channel": "Zack D. Films (EN)",
    "clean": true,
-   "title": "Why You Might Sympathize With Thanos 🤔",
-   "views": 4000000,
-   "median": 3800000,
+   "title": "He Fell With A Collapsing Skyscraper 😱",
+   "views": 4400000,
+   "median": 4200000,
    "multiple": 1.05,
-   "url": "https://www.youtube.com/shorts/J3vs-PokgfY"
+   "url": "https://www.youtube.com/shorts/ePPFoLQn_wo"
+  },
+  {
+   "lane": "benchmark",
+   "channel": "Zack D. Films (EN)",
+   "clean": true,
+   "title": "How To Make Chalk From Eggshells 😮",
+   "views": 4400000,
+   "median": 4200000,
+   "multiple": 1.05,
+   "url": "https://www.youtube.com/shorts/yFg_CkJnUAU"
   },
   {
    "lane": "mystery-science",
@@ -1010,6 +1291,26 @@
    "median": 3200,
    "multiple": 1.03,
    "url": "https://www.youtube.com/shorts/AtAIpJ45l8I"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Amazing_facts_1234 (HI)",
+   "clean": true,
+   "title": "#short#gkfact#gkquiz#paheli#upsc#ias# gd#ssc#army#navy#motivation#iasmotivation#shorts",
+   "views": 27000,
+   "median": 27000,
+   "multiple": 1.0,
+   "url": "https://www.youtube.com/shorts/34rEPuKd6t0"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Amazing_facts_1234 (HI)",
+   "clean": true,
+   "title": "#short#gkfact#gkquiz#paheli#upsc #ias#gd#ssc#army#navy#motivation#iasmotivation#shorts",
+   "views": 27000,
+   "median": 27000,
+   "multiple": 1.0,
+   "url": "https://www.youtube.com/shorts/lTTGvjkFE64"
   },
   {
    "lane": "mystery-science",
@@ -1063,16 +1364,6 @@
   },
   {
    "lane": "mythology",
-   "channel": "Mythology Minute",
-   "clean": true,
-   "title": "RAVANA SECRET 👑 The hidden meaning behind Ravana’s 10 heads revealed! 🔥 #shorts",
-   "views": 1000,
-   "median": 1000,
-   "multiple": 1.0,
-   "url": "https://www.youtube.com/shorts/U5ZCsxqCY40"
-  },
-  {
-   "lane": "mythology",
    "channel": "Mythika Yatra",
    "clean": false,
    "title": "Class ka Sabse Senior #ai #aivideo #memes #onlinevideo #videosharing #shorts #funny",
@@ -1100,16 +1391,6 @@
    "median": 1500,
    "multiple": 1.0,
    "url": "https://www.youtube.com/shorts/-bRHbDVwYfk"
-  },
-  {
-   "lane": "benchmark",
-   "channel": "Zack D. Films (EN)",
-   "clean": true,
-   "title": "Scientists Made Food With Plastic Waste 😬",
-   "views": 3800000,
-   "median": 3800000,
-   "multiple": 1.0,
-   "url": "https://www.youtube.com/shorts/UBJl2_Q1Ek0"
   },
   {
    "lane": "mystery-science",
@@ -1142,6 +1423,26 @@
    "url": "https://www.youtube.com/shorts/xfcS9EZQKRA"
   },
   {
+   "lane": "benchmark",
+   "channel": "Zack D. Films (EN)",
+   "clean": true,
+   "title": "Scientists Made Food With Plastic Waste 😬",
+   "views": 4000000,
+   "median": 4200000,
+   "multiple": 0.95,
+   "url": "https://www.youtube.com/shorts/UBJl2_Q1Ek0"
+  },
+  {
+   "lane": "benchmark",
+   "channel": "Zack D. Films (EN)",
+   "clean": true,
+   "title": "Why You Might Sympathize With Thanos 🤔",
+   "views": 4000000,
+   "median": 4200000,
+   "multiple": 0.95,
+   "url": "https://www.youtube.com/shorts/J3vs-PokgfY"
+  },
+  {
    "lane": "mystery-science",
    "channel": "FACTIVE HINDI",
    "clean": true,
@@ -1160,6 +1461,26 @@
    "median": 3200,
    "multiple": 0.94,
    "url": "https://www.youtube.com/shorts/fYzk2wbQKZk"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Facti Earth (HI)",
+   "clean": true,
+   "title": "🕊️कबूतर की🍗बनी बिरयानी 🤣 ~ #shorts @SupercoolFact",
+   "views": 24000,
+   "median": 25500,
+   "multiple": 0.94,
+   "url": "https://www.youtube.com/shorts/VqafXsC0sp4"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Amazing_facts_1234 (HI)",
+   "clean": true,
+   "title": "#short #gkfact #gkquiz #paheli #upsc #ias #gd #ssc #army #navy #motivation #iasmotivation #shorts",
+   "views": 25000,
+   "median": 27000,
+   "multiple": 0.93,
+   "url": "https://www.youtube.com/shorts/TtI_GKen7Wk"
   },
   {
    "lane": "mythology",
@@ -1190,16 +1511,6 @@
    "median": 12000,
    "multiple": 0.92,
    "url": "https://www.youtube.com/shorts/pB-DnzllE0c"
-  },
-  {
-   "lane": "benchmark",
-   "channel": "Zack D. Films (EN)",
-   "clean": true,
-   "title": "How To Cook A Printed Recipe 🤔",
-   "views": 3500000,
-   "median": 3800000,
-   "multiple": 0.92,
-   "url": "https://www.youtube.com/shorts/3oC7Ah-stbY"
   },
   {
    "lane": "mystery-science",
@@ -1240,6 +1551,26 @@
    "median": 3100,
    "multiple": 0.9,
    "url": "https://www.youtube.com/shorts/GSs0RjC9fwI"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Amazing_facts_1234 (HI)",
+   "clean": true,
+   "title": "#short#gkfact#gkquiz#paheli#upsc#ias# gd#ssc#army#navy#motivation#iasmotivation#shorts",
+   "views": 24000,
+   "median": 27000,
+   "multiple": 0.89,
+   "url": "https://www.youtube.com/shorts/lm7-dtOIMMQ"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Amazing_facts_1234 (HI)",
+   "clean": true,
+   "title": "#short #gkfact #gkquiz #paheli #upsc #ias #gd #ssc #army #navy #motivation #iasmotivation #shorts",
+   "views": 24000,
+   "median": 27000,
+   "multiple": 0.89,
+   "url": "https://www.youtube.com/shorts/fAHC1Ab3nxs"
   },
   {
    "lane": "mythology",
@@ -1283,6 +1614,16 @@
   },
   {
    "lane": "mystery-science",
+   "channel": "Facti Earth (HI)",
+   "clean": true,
+   "title": "🐶Alex को जब नही🥯मिला बिस्किट 🤣 ~ #shorts @SupercoolFact",
+   "views": 22000,
+   "median": 25500,
+   "multiple": 0.86,
+   "url": "https://www.youtube.com/shorts/xneEwv6c668"
+  },
+  {
+   "lane": "mystery-science",
    "channel": "Curious Shorts",
    "clean": false,
    "title": "Can You Count The All INSECT ? | Test Your Eyes | #shorts",
@@ -1290,6 +1631,16 @@
    "median": 10000,
    "multiple": 0.86,
    "url": "https://www.youtube.com/shorts/ymHefRvgMyA"
+  },
+  {
+   "lane": "benchmark",
+   "channel": "Zack D. Films (EN)",
+   "clean": true,
+   "title": "How To Cook A Printed Recipe 🤔",
+   "views": 3600000,
+   "median": 4200000,
+   "multiple": 0.86,
+   "url": "https://www.youtube.com/shorts/3oC7Ah-stbY"
   },
   {
    "lane": "mystery-science",
@@ -1372,16 +1723,6 @@
    "url": "https://www.youtube.com/shorts/qJWY4q_v-0g"
   },
   {
-   "lane": "benchmark",
-   "channel": "Zack D. Films (EN)",
-   "clean": true,
-   "title": "The Stray Cat 😨 (fiction)",
-   "views": 3000000,
-   "median": 3800000,
-   "multiple": 0.79,
-   "url": "https://www.youtube.com/shorts/8DpEELuHZXQ"
-  },
-  {
    "lane": "mystery-science",
    "channel": "Curious Shorts",
    "clean": false,
@@ -1400,16 +1741,6 @@
    "median": 3100,
    "multiple": 0.77,
    "url": "https://www.youtube.com/shorts/gjSBR8qQHwM"
-  },
-  {
-   "lane": "benchmark",
-   "channel": "Zack D. Films (EN)",
-   "clean": true,
-   "title": "The Voice On The Line 😨 (murder mystery)",
-   "views": 2900000,
-   "median": 3800000,
-   "multiple": 0.76,
-   "url": "https://www.youtube.com/shorts/7MJxHk4iv5E"
   },
   {
    "lane": "mystery-science",
@@ -1435,11 +1766,11 @@
    "lane": "benchmark",
    "channel": "Zack D. Films (EN)",
    "clean": true,
-   "title": "Woman Donates A Kidney And Gets Fired 😣",
-   "views": 2800000,
-   "median": 3800000,
+   "title": "The Stray Cat 😨 (fiction)",
+   "views": 3100000,
+   "median": 4200000,
    "multiple": 0.74,
-   "url": "https://www.youtube.com/shorts/QjFtFGmUUDI"
+   "url": "https://www.youtube.com/shorts/8DpEELuHZXQ"
   },
   {
    "lane": "mythology",
@@ -1485,11 +1816,31 @@
    "lane": "benchmark",
    "channel": "Zack D. Films (EN)",
    "clean": true,
-   "title": "Why Fewer Choices Sell More 🤔",
-   "views": 2700000,
-   "median": 3800000,
+   "title": "The Voice On The Line 😨 (murder mystery)",
+   "views": 3000000,
+   "median": 4200000,
    "multiple": 0.71,
-   "url": "https://www.youtube.com/shorts/MVffsNzODCA"
+   "url": "https://www.youtube.com/shorts/7MJxHk4iv5E"
+  },
+  {
+   "lane": "benchmark",
+   "channel": "Zack D. Films (EN)",
+   "clean": true,
+   "title": "Woman Donates A Kidney And Gets Fired 😣",
+   "views": 3000000,
+   "median": 4200000,
+   "multiple": 0.71,
+   "url": "https://www.youtube.com/shorts/QjFtFGmUUDI"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Amazing_facts_1234 (HI)",
+   "clean": true,
+   "title": "#short#gkfact#gkquiz#paheli#upsc #ias#gd#ssc#army#navy#motivation#iasmotivation#shorts",
+   "views": 19000,
+   "median": 27000,
+   "multiple": 0.7,
+   "url": "https://www.youtube.com/shorts/4ndp26iw4Dw"
   },
   {
    "lane": "story-comedy",
@@ -1512,24 +1863,14 @@
    "url": "https://www.youtube.com/shorts/NSYIIQzmBhI"
   },
   {
-   "lane": "benchmark",
-   "channel": "Zack D. Films (EN)",
+   "lane": "mystery-science",
+   "channel": "Facti Earth (HI)",
    "clean": true,
-   "title": "Why People Wait Until Problems Get Worse 🤔",
-   "views": 2600000,
-   "median": 3800000,
-   "multiple": 0.68,
-   "url": "https://www.youtube.com/shorts/hJ-i8C3OSO8"
-  },
-  {
-   "lane": "benchmark",
-   "channel": "Zack D. Films (EN)",
-   "clean": true,
-   "title": "He Faked His Own Kidnapping To Party 😬",
-   "views": 2600000,
-   "median": 3800000,
-   "multiple": 0.68,
-   "url": "https://www.youtube.com/shorts/nSpKPIRVu-c"
+   "title": "🐶Alex ने बनाया उल्लू 🤣 ~ #shorts  @SupercoolFact",
+   "views": 17000,
+   "median": 25500,
+   "multiple": 0.67,
+   "url": "https://www.youtube.com/shorts/d7FEgkTARV4"
   },
   {
    "lane": "mythology",
@@ -1570,6 +1911,36 @@
    "median": 3100,
    "multiple": 0.65,
    "url": "https://www.youtube.com/shorts/0TdnKQAU1tg"
+  },
+  {
+   "lane": "benchmark",
+   "channel": "Zack D. Films (EN)",
+   "clean": true,
+   "title": "Why People Wait Until Problems Get Worse 🤔",
+   "views": 2700000,
+   "median": 4200000,
+   "multiple": 0.64,
+   "url": "https://www.youtube.com/shorts/hJ-i8C3OSO8"
+  },
+  {
+   "lane": "benchmark",
+   "channel": "Zack D. Films (EN)",
+   "clean": true,
+   "title": "He Faked His Own Kidnapping To Party 😬",
+   "views": 2700000,
+   "median": 4200000,
+   "multiple": 0.64,
+   "url": "https://www.youtube.com/shorts/nSpKPIRVu-c"
+  },
+  {
+   "lane": "benchmark",
+   "channel": "Zack D. Films (EN)",
+   "clean": true,
+   "title": "Why Fewer Choices Sell More 🤔",
+   "views": 2700000,
+   "median": 4200000,
+   "multiple": 0.64,
+   "url": "https://www.youtube.com/shorts/MVffsNzODCA"
   },
   {
    "lane": "mystery-science",
@@ -1622,6 +1993,26 @@
    "url": "https://www.youtube.com/shorts/ejULmKGNjSg"
   },
   {
+   "lane": "mystery-science",
+   "channel": "Facti Earth (HI)",
+   "clean": true,
+   "title": "🐶Alex ने पकड़ी मुर्गी 🤣 ~ #shorts",
+   "views": 15000,
+   "median": 25500,
+   "multiple": 0.59,
+   "url": "https://www.youtube.com/shorts/B6cDXccDy-A"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Amazing_facts_1234 (HI)",
+   "clean": true,
+   "title": "#short #gkfact #gkquiz #paheli #upsc #ias #gd #ssc #army #navy #motivation #iasmotivation #shorts",
+   "views": 16000,
+   "median": 27000,
+   "multiple": 0.59,
+   "url": "https://www.youtube.com/shorts/RO4myelqNfA"
+  },
+  {
    "lane": "mythology",
    "channel": "HINDU STORIES",
    "clean": true,
@@ -1642,6 +2033,16 @@
    "url": "https://www.youtube.com/shorts/INrdQhKYObQ"
   },
   {
+   "lane": "mystery-science",
+   "channel": "Amazing_facts_1234 (HI)",
+   "clean": true,
+   "title": "#short#gkfact#gkquiz#paheli#upsc #ias#gd#ssc#army#navy#motivation#iasmotivation#shorts",
+   "views": 15000,
+   "median": 27000,
+   "multiple": 0.56,
+   "url": "https://www.youtube.com/shorts/hBDuRfNt3gc"
+  },
+  {
    "lane": "mythology",
    "channel": "HINDU STORIES",
    "clean": true,
@@ -1650,6 +2051,16 @@
    "median": 3100,
    "multiple": 0.55,
    "url": "https://www.youtube.com/shorts/Uh_U-xFh3ws"
+  },
+  {
+   "lane": "benchmark",
+   "channel": "Zack D. Films (EN)",
+   "clean": true,
+   "title": "How Squirrels Were Trained For A Movie 😮",
+   "views": 2300000,
+   "median": 4200000,
+   "multiple": 0.55,
+   "url": "https://www.youtube.com/shorts/55s4jBuVNFA"
   },
   {
    "lane": "mystery-science",
@@ -1675,10 +2086,20 @@
    "lane": "benchmark",
    "channel": "Zack D. Films (EN)",
    "clean": true,
-   "title": "How The CIA Used Dead Rats 🤨",
-   "views": 1900000,
-   "median": 3800000,
+   "title": "He Was Wrongly Declared Brain Dead 😱",
+   "views": 2100000,
+   "median": 4200000,
    "multiple": 0.5,
+   "url": "https://www.youtube.com/shorts/j4-TjOXh9mU"
+  },
+  {
+   "lane": "benchmark",
+   "channel": "Zack D. Films (EN)",
+   "clean": true,
+   "title": "How The CIA Used Dead Rats 🤨",
+   "views": 2000000,
+   "median": 4200000,
+   "multiple": 0.48,
    "url": "https://www.youtube.com/shorts/hwpWAk6MxqU"
   },
   {
@@ -1686,9 +2107,9 @@
    "channel": "Zack D. Films (EN)",
    "clean": true,
    "title": "How To Free A Tractor Stuck In Mud 🤔",
-   "views": 1900000,
-   "median": 3800000,
-   "multiple": 0.5,
+   "views": 2000000,
+   "median": 4200000,
+   "multiple": 0.48,
    "url": "https://www.youtube.com/shorts/RBvYNSXb3-Y"
   },
   {
@@ -1702,14 +2123,34 @@
    "url": "https://www.youtube.com/shorts/LWWF25KQJbQ"
   },
   {
-   "lane": "benchmark",
-   "channel": "Zack D. Films (EN)",
+   "lane": "mystery-science",
+   "channel": "Facti Earth (HI)",
    "clean": true,
-   "title": "He Was Wrongly Declared Brain Dead 😱",
-   "views": 1800000,
-   "median": 3800000,
+   "title": "🐶Alex भाग निकला 🤣 ~ #shorts @SupercoolFact",
+   "views": 12000,
+   "median": 25500,
    "multiple": 0.47,
-   "url": "https://www.youtube.com/shorts/j4-TjOXh9mU"
+   "url": "https://www.youtube.com/shorts/ixpLd3jCFUE"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Facti Earth (HI)",
+   "clean": true,
+   "title": "🐱बिट्टू ने किया गड़बड़ 🤣 ~ #shorts",
+   "views": 12000,
+   "median": 25500,
+   "multiple": 0.47,
+   "url": "https://www.youtube.com/shorts/iIFSl7mLUjw"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Facti Earth (HI)",
+   "clean": true,
+   "title": "🐶Alex ने दौड़ाया 🤣 ~ #shorts",
+   "views": 12000,
+   "median": 25500,
+   "multiple": 0.47,
+   "url": "https://www.youtube.com/shorts/OM6QQwAe8sw"
   },
   {
    "lane": "mythology",
@@ -1720,16 +2161,6 @@
    "median": 3100,
    "multiple": 0.45,
    "url": "https://www.youtube.com/shorts/Dd4G75zo6UU"
-  },
-  {
-   "lane": "benchmark",
-   "channel": "Zack D. Films (EN)",
-   "clean": true,
-   "title": "How To Make Chalk From Eggshells 😮",
-   "views": 1700000,
-   "median": 3800000,
-   "multiple": 0.45,
-   "url": "https://www.youtube.com/shorts/yFg_CkJnUAU"
   },
   {
    "lane": "mystery-science",
@@ -1783,6 +2214,36 @@
   },
   {
    "lane": "mystery-science",
+   "channel": "Facti Earth (HI)",
+   "clean": true,
+   "title": "🐶Alex ने दिया🌶️मिर्ची का जूस 🤣 ~ #shorts @SupercoolFact",
+   "views": 10000,
+   "median": 25500,
+   "multiple": 0.39,
+   "url": "https://www.youtube.com/shorts/rZxQOdBXGo8"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Facti Earth (HI)",
+   "clean": true,
+   "title": "🐶Alex नही सुधरेगा 🤣 ~ #shorts",
+   "views": 10000,
+   "median": 25500,
+   "multiple": 0.39,
+   "url": "https://www.youtube.com/shorts/tKRVmeUTDkE"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Facti Earth (HI)",
+   "clean": true,
+   "title": "🐶Alex ने बनाया खाना 🤣 ~ #shorts",
+   "views": 10000,
+   "median": 25500,
+   "multiple": 0.39,
+   "url": "https://www.youtube.com/shorts/F3qXvgEqrmE"
+  },
+  {
+   "lane": "mystery-science",
    "channel": "Curious Shorts",
    "clean": false,
    "title": "I A/B Tested 500 YouTube Titles. The 'Ugly' Ones Got 300% More Clicks",
@@ -1790,6 +2251,36 @@
    "median": 10000,
    "multiple": 0.38,
    "url": "https://www.youtube.com/shorts/oYFydiYtO9k"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Facti Earth (HI)",
+   "clean": true,
+   "title": "🐶Alex ने तोड़ी हड्डी 🤣 ~ #shorts @SupercoolFact",
+   "views": 9100,
+   "median": 25500,
+   "multiple": 0.36,
+   "url": "https://www.youtube.com/shorts/npGhyjC5YUU"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Facti Earth (HI)",
+   "clean": true,
+   "title": "🐶Alex ने की बदमाशी 🤣 ~ #shorts @SupercoolFact",
+   "views": 9100,
+   "median": 25500,
+   "multiple": 0.36,
+   "url": "https://www.youtube.com/shorts/HY7sbwCEZaQ"
+  },
+  {
+   "lane": "benchmark",
+   "channel": "Zack D. Films (EN)",
+   "clean": true,
+   "title": "How Ancient China Verified Military Orders 🤔",
+   "views": 1500000,
+   "median": 4200000,
+   "multiple": 0.36,
+   "url": "https://www.youtube.com/shorts/y5AxNh-KsiE"
   },
   {
    "lane": "mystery-science",
@@ -1823,6 +2314,26 @@
   },
   {
    "lane": "mystery-science",
+   "channel": "Facti Earth (HI)",
+   "clean": true,
+   "title": "🐶Alex ने🤸गिरा दिया 🤣 ~ #shorts",
+   "views": 8300,
+   "median": 25500,
+   "multiple": 0.33,
+   "url": "https://www.youtube.com/shorts/Ej6ViHoLSIc"
+  },
+  {
+   "lane": "benchmark",
+   "channel": "Zack D. Films (EN)",
+   "clean": true,
+   "title": "The Murderer With A Fake YouTube Alibi 🤨",
+   "views": 1400000,
+   "median": 4200000,
+   "multiple": 0.33,
+   "url": "https://www.youtube.com/shorts/BOQ7bYmEjIw"
+  },
+  {
+   "lane": "mystery-science",
    "channel": "DiscoverFact (HI)",
    "clean": true,
    "title": "पृथ्वी का जन्म कैसे हुआ? | HOW WAS EARTH FORMED? #shorts",
@@ -1832,24 +2343,14 @@
    "url": "https://www.youtube.com/shorts/UU8uwKM5QiA"
   },
   {
-   "lane": "mythology",
-   "channel": "Mythology Minute",
+   "lane": "mystery-science",
+   "channel": "Amazing_facts_1234 (HI)",
    "clean": true,
-   "title": "FORBIDDEN LINE ⚡ The moment Sita crossed the Lakshmana Rekha changed everything! 🏹 #shorts",
-   "views": 320,
-   "median": 1000,
+   "title": "#short #gkfact #gkquiz #paheli #upsc #ias #gd #ssc #army #navy #motivation #iasmotivation #shorts",
+   "views": 8700,
+   "median": 27000,
    "multiple": 0.32,
-   "url": "https://www.youtube.com/shorts/i8M2lLUhN8o"
-  },
-  {
-   "lane": "benchmark",
-   "channel": "Zack D. Films (EN)",
-   "clean": true,
-   "title": "How Ancient China Verified Military Orders 🤔",
-   "views": 1200000,
-   "median": 3800000,
-   "multiple": 0.32,
-   "url": "https://www.youtube.com/shorts/y5AxNh-KsiE"
+   "url": "https://www.youtube.com/shorts/fZLwWJbfYEk"
   },
   {
    "lane": "mystery-science",
@@ -1860,6 +2361,16 @@
    "median": 3200,
    "multiple": 0.31,
    "url": "https://www.youtube.com/shorts/SHWXi6vKi-0"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Facti Earth (HI)",
+   "clean": true,
+   "title": "🐶Alex ने की बदमाशी 🤣 ~ #shorts",
+   "views": 7900,
+   "median": 25500,
+   "multiple": 0.31,
+   "url": "https://www.youtube.com/shorts/_dcptiUSyCw"
   },
   {
    "lane": "mystery-science",
@@ -1923,6 +2434,16 @@
   },
   {
    "lane": "mystery-science",
+   "channel": "Facti Earth (HI)",
+   "clean": true,
+   "title": "👩‍💼मम्मा को किया परेशान 🤣 ~ #shorts",
+   "views": 6500,
+   "median": 25500,
+   "multiple": 0.25,
+   "url": "https://www.youtube.com/shorts/a8JDCd7Sjs0"
+  },
+  {
+   "lane": "mystery-science",
    "channel": "FACTIVE HINDI",
    "clean": true,
    "title": "दुनिया के 2सबसे खतरनाक मछली 😲 MOST DANGEROUS FISH IN THE WORLD #Shorts",
@@ -1960,16 +2481,6 @@
    "median": 1500,
    "multiple": 0.21,
    "url": "https://www.youtube.com/shorts/pWo0jBddp48"
-  },
-  {
-   "lane": "benchmark",
-   "channel": "Zack D. Films (EN)",
-   "clean": true,
-   "title": "He Fell With A Collapsing Skyscraper 😱",
-   "views": 783000,
-   "median": 3800000,
-   "multiple": 0.21,
-   "url": "https://www.youtube.com/shorts/ePPFoLQn_wo"
   },
   {
    "lane": "story-comedy",
@@ -2082,6 +2593,56 @@
    "url": "https://www.youtube.com/shorts/nvJbBQ4J_HY"
   },
   {
+   "lane": "mystery-science",
+   "channel": "Amazing_facts_1234 (HI)",
+   "clean": true,
+   "title": "#short #gkfact #gkquiz #paheli #upsc #ias #gd #ssc #army #navy #motivation #iasmotivation #shorts",
+   "views": 2700,
+   "median": 27000,
+   "multiple": 0.1,
+   "url": "https://www.youtube.com/shorts/dTieg3m150M"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Amazing_facts_1234 (HI)",
+   "clean": true,
+   "title": "#short#gkfact#gkquiz#paheli#upsc#ias# gd#ssc#army#navy#motivation#iasmotivation#shorts",
+   "views": 2300,
+   "median": 27000,
+   "multiple": 0.09,
+   "url": "https://www.youtube.com/shorts/gQV8UjQvurY"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Amazing_facts_1234 (HI)",
+   "clean": true,
+   "title": "#short #gkfact #gkquiz #paheli #upsc #ias #gd #ssc #army #navy #motivation #iasmotivation #shorts",
+   "views": 2400,
+   "median": 27000,
+   "multiple": 0.09,
+   "url": "https://www.youtube.com/shorts/fVpLxeyewhI"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Amazing_facts_1234 (HI)",
+   "clean": true,
+   "title": "#short #gkfact #gkquiz #paheli #upsc #ias #gd #ssc #army #navy #motivation #iasmotivation #shorts",
+   "views": 2500,
+   "median": 27000,
+   "multiple": 0.09,
+   "url": "https://www.youtube.com/shorts/XCch738VL_4"
+  },
+  {
+   "lane": "mystery-science",
+   "channel": "Amazing_facts_1234 (HI)",
+   "clean": true,
+   "title": "#short #gkfact #gkquiz #paheli #upsc #ias #gd #ssc #army #navy #motivation #iasmotivation #shorts",
+   "views": 2500,
+   "median": 27000,
+   "multiple": 0.09,
+   "url": "https://www.youtube.com/shorts/-6neIUWsKas"
+  },
+  {
    "lane": "story-comedy",
    "channel": "SupercoolFact (Alex)",
    "clean": true,
@@ -2092,14 +2653,14 @@
    "url": "https://www.youtube.com/shorts/_Gxw_tvbI3M"
   },
   {
-   "lane": "benchmark",
-   "channel": "Zack D. Films (EN)",
+   "lane": "mystery-science",
+   "channel": "Amazing_facts_1234 (HI)",
    "clean": true,
-   "title": "How Squirrels Were Trained For A Movie 😮",
-   "views": 234000,
-   "median": 3800000,
-   "multiple": 0.06,
-   "url": "https://www.youtube.com/shorts/55s4jBuVNFA"
+   "title": "#short#gkfact#gkquiz#paheli#upsc#ias# gd#ssc#army#navy#motivation#iasmotivation#shorts",
+   "views": 2000,
+   "median": 27000,
+   "multiple": 0.07,
+   "url": "https://www.youtube.com/shorts/0h-NofE-OVQ"
   },
   {
    "lane": "story-comedy",
@@ -2112,6 +2673,16 @@
    "url": "https://www.youtube.com/shorts/tDrVv2nL3zE"
   },
   {
+   "lane": "mystery-science",
+   "channel": "Amazing_facts_1234 (HI)",
+   "clean": true,
+   "title": "#short #gkfact #gkquiz #paheli #upsc #ias #gd #ssc #army #navy #motivation #iasmotivation #shorts",
+   "views": 1200,
+   "median": 27000,
+   "multiple": 0.04,
+   "url": "https://www.youtube.com/shorts/rYEgYcf6l8E"
+  },
+  {
    "lane": "mythology",
    "channel": "Mythika Yatra",
    "clean": false,
@@ -2120,16 +2691,6 @@
    "median": 1500,
    "multiple": 0.02,
    "url": "https://www.youtube.com/shorts/LBzpmttCf4k"
-  },
-  {
-   "lane": "mythology",
-   "channel": "Mythology Minute",
-   "clean": true,
-   "title": "The moment Lord Shiva drank poison to save the universe 🔱💙 #shorts",
-   "views": 6,
-   "median": 1000,
-   "multiple": 0.01,
-   "url": "https://www.youtube.com/shorts/RbfbixnaOyM"
   }
  ],
  "skipped_thin": []
