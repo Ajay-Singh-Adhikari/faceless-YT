@@ -72,10 +72,30 @@ same style, faithful and respectful.
 Return ONLY JSON: {{"lines":[{{"text":"...","say":"...","caps":"... *...","visual":"..."}}]}}"""
 
 
+def _loads_salvage(txt):
+    """Parse the model JSON, tolerating a TRUNCATED response. A 55-line chunk can overflow the
+    token cap and cut the JSON mid-string ('Unterminated string') — rather than lose the whole
+    chunk, salvage every COMPLETE line-object and drop only the final partial one."""
+    try:
+        return json.loads(txt)
+    except json.JSONDecodeError:
+        objs = re.findall(r'\{[^{}]*"visual"\s*:\s*"[^"]*"[^{}]*\}', txt)
+        lines = []
+        for o in objs:
+            try:
+                lines.append(json.loads(o))
+            except Exception:
+                pass
+        if lines:
+            print(f"  salvaged {len(lines)} lines from truncated JSON", flush=True)
+            return {"lines": lines}
+        raise
+
+
 def gen(key, model, prompt):
     body = {"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"responseMimeType": "application/json",
-                                 "temperature": 1.0, "maxOutputTokens": 8192}}
+                                 "temperature": 1.0, "maxOutputTokens": 32768}}
     resp = _post(f"{API}/models/{model}:generateContent?key={key}", body)
     cands = resp.get("candidates") or []
     if not cands:
@@ -83,7 +103,7 @@ def gen(key, model, prompt):
     txt = "".join(p.get("text", "") for p in cands[0].get("content", {}).get("parts") or []).strip()
     if not txt:
         raise RuntimeError(f"empty (finishReason={cands[0].get('finishReason')})")
-    data = json.loads(txt)
+    data = _loads_salvage(txt)
     if isinstance(data, list):          # some models return a bare array of lines
         data = {"lines": data}
     if not isinstance(data, dict):
