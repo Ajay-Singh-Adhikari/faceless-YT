@@ -1,6 +1,6 @@
 {
   "date": "2026-12-09",
-  "pulled_at": "2026-12-09T04:26:07",
+  "pulled_at": "2026-12-09T22:53:37",
   "window_days": 28,
   "window": {
     "start": "2026-11-11",
@@ -9,30 +9,51 @@
   "channel": {
     "title": "Addy_Creates",
     "subs": "27",
-    "total_videos": "99",
-    "lifetime_views": "22361",
+    "total_videos": "101",
+    "lifetime_views": "22374",
     "window": {
-      "views": 17044,
-      "estimatedMinutesWatched": 3218,
+      "views": 17138,
+      "estimatedMinutesWatched": 3238,
       "averageViewDuration": 22,
       "subscribersGained": 19,
       "subscribersLost": 4,
-      "likes": 218,
+      "likes": 220,
       "comments": 2
     },
     "split": {
       "shorts": {
-        "views": 17044,
-        "estimated_minutes": 3218
+        "views": 17139,
+        "estimated_minutes": 3238
       }
     }
   },
   "videos": [
     {
-      "video_id": "IpectTVbtjE",
-      "title": "Space mein bina helmet ke saans rokna sabse badi galti hai #Shorts",
-      "published_at": "2026-12-07T13:56:22Z",
-      "duration_s": 42,
+      "video_id": "OtLXMebW55E",
+      "title": "Kya aapko pata hai ki agar Shiv apni jata na kholte, toh aaj poori dharti paani mein\u2026",
+      "published_at": "2026-12-09T19:36:20Z",
+      "duration_s": 302,
+      "content_type": "VIDEO_ON_DEMAND",
+      "metric_date": "2026-12-09",
+      "metrics": {
+        "views": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      "error": null,
+      "retention": [],
+      "traffic": []
+    },
+    {
+      "video_id": "k56Jpym0O-Q",
+      "title": "Sabse nidar yoddha 41 jungein jeeta \u2014 par apne pyaar ki jung haar gaya \u2694\ufe0f",
+      "published_at": "2026-12-09T11:03:24Z",
+      "duration_s": 64,
       "content_type": "SHORTS",
       "metric_date": "2026-12-09",
       "metrics": {
@@ -48,6 +69,570 @@
       "error": null,
       "retention": [],
       "traffic": []
+    },
+    {
+      "video_id": "vc7FeYiNIDY",
+      "title": "Aapka immune system nahi jaanta ki aapke paas aankhen hain #Shorts",
+      "published_at": "2026-12-09T06:24:23Z",
+      "duration_s": 58,
+      "content_type": "SHORTS",
+      "metric_date": "2026-12-09",
+      "metrics": {
+        "views": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      "error": null,
+      "retention": [],
+      "traffic": []
+    },
+    {
+      "video_id": "IpectTVbtjE",
+      "title": "Space mein bina helmet ke saans rokna sabse badi galti hai #Shorts",
+      "published_at": "2026-12-07T13:56:22Z",
+      "duration_s": 42,
+      "content_type": "SHORTS",
+      "metric_date": "2026-12-09",
+      "metrics": {
+        "views": 18,
+        "estimatedMinutesWatched": 3,
+        "averageViewDuration": 15,
+        "averageViewPercentage": 37.82,
+        "subscribersGained": 0,
+        "subscribersLost": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      "error": null,
+      "retention": [
+        {
+          "elapsed_ratio": 0.01,
+          "audience_watch_ratio": 1,
+          "relative_retention": 0.19739999999999996
+        },
+        {
+          "elapsed_ratio": 0.02,
+          "audience_watch_ratio": 1,
+          "relative_retention": 0.16304999999999997
+        },
+        {
+          "elapsed_ratio": 0.03,
+          "audience_watch_ratio": 1,
+          "relative_retention": 0.1311
+        },
+        {
+          "elapsed_ratio": 0.04,
+          "audience_watch_ratio": 1,
+          "relative_retention": 0.10564999999999997
+        },
+        {
+          "elapsed_ratio": 0.05,
+          "audience_watch_ratio": 1,
+          "relative_retention": 0.0882
+        },
+        {
+          "elapsed_ratio": 0.06,
+          "audience_watch_ratio": 1,
+          "relative_retention": 0.07765
+        },
+        {
+          "elapsed_ratio": 0.07,
+          "audience_watch_ratio": 1,
+          "relative_retention": 0.07185000000000002
+        },
+        {
+          "elapsed_ratio": 0.08,
+          "audience_watch_ratio": 1,
+          "relative_retention": 0.06865000000000004
+        },
+        {
+          "elapsed_ratio": 0.09,
+          "audience_watch_ratio": 1,
+          "relative_retention": 0.06670000000000004
+        },
+        {
+          "elapsed_ratio": 0.1,
+          "audience_watch_ratio": 1,
+          "relative_retention": 0.06530000000000002
+        },
+        {
+          "elapsed_ratio": 0.11,
+          "audience_watch_ratio": 1,
+          "relative_retention": 0.06420000000000003
+        },
+        {
+          "elapsed_ratio": 0.12,
+          "audience_watch_ratio": 1,
+          "relative_retention": 0.06340000000000001
+        },
+        {
+          "elapsed_ratio": 0.13,
+          "audience_watch_ratio": 1,
+          "relative_retention": 0.06284999999999996
+        },
+        {
+          "elapsed_ratio": 0.14,
+          "audience_watch_ratio": 0.9,
+          "relative_retention": 0.06244999999999995
+        },
+        {
+          "elapsed_ratio": 0.15,
+          "audience_watch_ratio": 0.9,
+          "relative_retention": 0.06219999999999998
+        },
+        {
+          "elapsed_ratio": 0.16,
+          "audience_watch_ratio": 0.9,
+          "relative_retention": 0.061899999999999955
+        },
+        {
+          "elapsed_ratio": 0.17,
+          "audience_watch_ratio": 0.9,
+          "relative_retention": 0.0615
+        },
+        {
+          "elapsed_ratio": 0.18,
+          "audience_watch_ratio": 0.8,
+          "relative_retention": 0.060850000000000015
+        },
+        {
+          "elapsed_ratio": 0.19,
+          "audience_watch_ratio": 0.8,
+          "relative_retention": 0.059799999999999964
+        },
+        {
+          "elapsed_ratio": 0.2,
+          "audience_watch_ratio": 0.7,
+          "relative_retention": 0.058250000000000024
+        },
+        {
+          "elapsed_ratio": 0.21,
+          "audience_watch_ratio": 0.7,
+          "relative_retention": 0.05630000000000002
+        },
+        {
+          "elapsed_ratio": 0.22,
+          "audience_watch_ratio": 0.7,
+          "relative_retention": 0.054200000000000026
+        },
+        {
+          "elapsed_ratio": 0.23,
+          "audience_watch_ratio": 0.7,
+          "relative_retention": 0.05225000000000002
+        },
+        {
+          "elapsed_ratio": 0.24,
+          "audience_watch_ratio": 0.7,
+          "relative_retention": 0.05070000000000002
+        },
+        {
+          "elapsed_ratio": 0.25,
+          "audience_watch_ratio": 0.7,
+          "relative_retention": 0.04960000000000003
+        },
+        {
+          "elapsed_ratio": 0.26,
+          "audience_watch_ratio": 0.7,
+          "relative_retention": 0.04895000000000005
+        },
+        {
+          "elapsed_ratio": 0.27,
+          "audience_watch_ratio": 0.7,
+          "relative_retention": 0.04859999999999998
+        },
+        {
+          "elapsed_ratio": 0.28,
+          "audience_watch_ratio": 0.7,
+          "relative_retention": 0.048400000000000054
+        },
+        {
+          "elapsed_ratio": 0.29,
+          "audience_watch_ratio": 0.7,
+          "relative_retention": 0.04830000000000001
+        },
+        {
+          "elapsed_ratio": 0.3,
+          "audience_watch_ratio": 0.7,
+          "relative_retention": 0.04820000000000002
+        },
+        {
+          "elapsed_ratio": 0.31,
+          "audience_watch_ratio": 0.7,
+          "relative_retention": 0.04810000000000003
+        },
+        {
+          "elapsed_ratio": 0.32,
+          "audience_watch_ratio": 0.6,
+          "relative_retention": 0.04799999999999999
+        },
+        {
+          "elapsed_ratio": 0.33,
+          "audience_watch_ratio": 0.4,
+          "relative_retention": 0.04794999999999999
+        },
+        {
+          "elapsed_ratio": 0.34,
+          "audience_watch_ratio": 0.4,
+          "relative_retention": 0.04784999999999995
+        },
+        {
+          "elapsed_ratio": 0.35,
+          "audience_watch_ratio": 0.4,
+          "relative_retention": 0.04780000000000001
+        },
+        {
+          "elapsed_ratio": 0.36,
+          "audience_watch_ratio": 0.4,
+          "relative_retention": 0.04770000000000002
+        },
+        {
+          "elapsed_ratio": 0.37,
+          "audience_watch_ratio": 0.4,
+          "relative_retention": 0.04755000000000004
+        },
+        {
+          "elapsed_ratio": 0.38,
+          "audience_watch_ratio": 0.4,
+          "relative_retention": 0.0474
+        },
+        {
+          "elapsed_ratio": 0.39,
+          "audience_watch_ratio": 0.4,
+          "relative_retention": 0.04729999999999995
+        },
+        {
+          "elapsed_ratio": 0.4,
+          "audience_watch_ratio": 0.4,
+          "relative_retention": 0.047150000000000025
+        },
+        {
+          "elapsed_ratio": 0.41,
+          "audience_watch_ratio": 0.4,
+          "relative_retention": 0.04704999999999998
+        },
+        {
+          "elapsed_ratio": 0.42,
+          "audience_watch_ratio": 0.4,
+          "relative_retention": 0.04700000000000004
+        },
+        {
+          "elapsed_ratio": 0.43,
+          "audience_watch_ratio": 0.4,
+          "relative_retention": 0.04700000000000004
+        },
+        {
+          "elapsed_ratio": 0.44,
+          "audience_watch_ratio": 0.3,
+          "relative_retention": 0.04710000000000003
+        },
+        {
+          "elapsed_ratio": 0.45,
+          "audience_watch_ratio": 0.3,
+          "relative_retention": 0.04735
+        },
+        {
+          "elapsed_ratio": 0.46,
+          "audience_watch_ratio": 0.3,
+          "relative_retention": 0.04794999999999999
+        },
+        {
+          "elapsed_ratio": 0.47,
+          "audience_watch_ratio": 0.3,
+          "relative_retention": 0.04895000000000005
+        },
+        {
+          "elapsed_ratio": 0.48,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.050449999999999995
+        },
+        {
+          "elapsed_ratio": 0.49,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.05235000000000001
+        },
+        {
+          "elapsed_ratio": 0.5,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.054400000000000004
+        },
+        {
+          "elapsed_ratio": 0.51,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.05630000000000002
+        },
+        {
+          "elapsed_ratio": 0.52,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.05774999999999997
+        },
+        {
+          "elapsed_ratio": 0.53,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.058750000000000024
+        },
+        {
+          "elapsed_ratio": 0.54,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.05930000000000002
+        },
+        {
+          "elapsed_ratio": 0.55,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.059599999999999986
+        },
+        {
+          "elapsed_ratio": 0.56,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.059799999999999964
+        },
+        {
+          "elapsed_ratio": 0.57,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.05994999999999995
+        },
+        {
+          "elapsed_ratio": 0.58,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.06005000000000005
+        },
+        {
+          "elapsed_ratio": 0.59,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.06024999999999997
+        },
+        {
+          "elapsed_ratio": 0.6,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.06040000000000001
+        },
+        {
+          "elapsed_ratio": 0.61,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.06060000000000004
+        },
+        {
+          "elapsed_ratio": 0.62,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.060799999999999965
+        },
+        {
+          "elapsed_ratio": 0.63,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.061
+        },
+        {
+          "elapsed_ratio": 0.64,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.06125000000000003
+        },
+        {
+          "elapsed_ratio": 0.65,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.06164999999999998
+        },
+        {
+          "elapsed_ratio": 0.66,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.062299999999999967
+        },
+        {
+          "elapsed_ratio": 0.67,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.06369999999999998
+        },
+        {
+          "elapsed_ratio": 0.68,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.06634999999999996
+        },
+        {
+          "elapsed_ratio": 0.69,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.07115000000000005
+        },
+        {
+          "elapsed_ratio": 0.7,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.07919999999999999
+        },
+        {
+          "elapsed_ratio": 0.71,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.09165000000000001
+        },
+        {
+          "elapsed_ratio": 0.72,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.10930000000000001
+        },
+        {
+          "elapsed_ratio": 0.73,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.1326
+        },
+        {
+          "elapsed_ratio": 0.74,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.16119999999999995
+        },
+        {
+          "elapsed_ratio": 0.75,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.19415
+        },
+        {
+          "elapsed_ratio": 0.76,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.22975
+        },
+        {
+          "elapsed_ratio": 0.77,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.2663
+        },
+        {
+          "elapsed_ratio": 0.78,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.302
+        },
+        {
+          "elapsed_ratio": 0.79,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.33565
+        },
+        {
+          "elapsed_ratio": 0.8,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.3664
+        },
+        {
+          "elapsed_ratio": 0.81,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.39395
+        },
+        {
+          "elapsed_ratio": 0.82,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.41815
+        },
+        {
+          "elapsed_ratio": 0.83,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.4391
+        },
+        {
+          "elapsed_ratio": 0.84,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.45685
+        },
+        {
+          "elapsed_ratio": 0.85,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.47165
+        },
+        {
+          "elapsed_ratio": 0.86,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.48365
+        },
+        {
+          "elapsed_ratio": 0.87,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.4931
+        },
+        {
+          "elapsed_ratio": 0.88,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.50025
+        },
+        {
+          "elapsed_ratio": 0.89,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.50535
+        },
+        {
+          "elapsed_ratio": 0.9,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.50875
+        },
+        {
+          "elapsed_ratio": 0.91,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.51085
+        },
+        {
+          "elapsed_ratio": 0.92,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.51205
+        },
+        {
+          "elapsed_ratio": 0.93,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.51265
+        },
+        {
+          "elapsed_ratio": 0.94,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.51295
+        },
+        {
+          "elapsed_ratio": 0.95,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.51315
+        },
+        {
+          "elapsed_ratio": 0.96,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.51325
+        },
+        {
+          "elapsed_ratio": 0.97,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.51335
+        },
+        {
+          "elapsed_ratio": 0.98,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.5134
+        },
+        {
+          "elapsed_ratio": 0.99,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.5135
+        },
+        {
+          "elapsed_ratio": 1,
+          "audience_watch_ratio": 0.1,
+          "relative_retention": 0.5135
+        }
+      ],
+      "traffic": [
+        {
+          "source_type": "SHORTS",
+          "views": 16,
+          "estimated_minutes": 2
+        },
+        {
+          "source_type": "YT_CHANNEL",
+          "views": 1,
+          "estimated_minutes": 0
+        },
+        {
+          "source_type": "YT_SEARCH",
+          "views": 1,
+          "estimated_minutes": 0
+        },
+        {
+          "source_type": "NO_LINK_OTHER",
+          "views": 0,
+          "estimated_minutes": 0
+        }
+      ]
     },
     {
       "video_id": "wuoD9rihUhk",
@@ -57,10 +642,10 @@
       "content_type": "SHORTS",
       "metric_date": "2026-12-09",
       "metrics": {
-        "views": 0,
+        "views": 5,
         "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
+        "averageViewDuration": 6,
+        "averageViewPercentage": 11.76,
         "subscribersGained": 0,
         "subscribersLost": 0,
         "likes": 0,
@@ -68,7 +653,18 @@
       },
       "error": null,
       "retention": [],
-      "traffic": []
+      "traffic": [
+        {
+          "source_type": "SHORTS",
+          "views": 5,
+          "estimated_minutes": 0
+        },
+        {
+          "source_type": "NO_LINK_OTHER",
+          "views": 0,
+          "estimated_minutes": 0
+        }
+      ]
     },
     {
       "video_id": "c-eqi8JakYI",
@@ -99,18 +695,535 @@
       "content_type": "SHORTS",
       "metric_date": "2026-12-09",
       "metrics": {
-        "views": 0,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
+        "views": 16,
+        "estimatedMinutesWatched": 3,
+        "averageViewDuration": 19,
+        "averageViewPercentage": 37.48,
         "subscribersGained": 0,
         "subscribersLost": 0,
-        "likes": 0,
+        "likes": 1,
         "comments": 0
       },
       "error": null,
-      "retention": [],
-      "traffic": []
+      "retention": [
+        {
+          "elapsed_ratio": 0.01,
+          "audience_watch_ratio": 1.2,
+          "relative_retention": 0.5750500000000001
+        },
+        {
+          "elapsed_ratio": 0.02,
+          "audience_watch_ratio": 1.2,
+          "relative_retention": 0.52945
+        },
+        {
+          "elapsed_ratio": 0.03,
+          "audience_watch_ratio": 1.2,
+          "relative_retention": 0.48935
+        },
+        {
+          "elapsed_ratio": 0.04,
+          "audience_watch_ratio": 1.2,
+          "relative_retention": 0.46215
+        },
+        {
+          "elapsed_ratio": 0.05,
+          "audience_watch_ratio": 1.2,
+          "relative_retention": 0.44835
+        },
+        {
+          "elapsed_ratio": 0.06,
+          "audience_watch_ratio": 1.2,
+          "relative_retention": 0.44384999999999997
+        },
+        {
+          "elapsed_ratio": 0.07,
+          "audience_watch_ratio": 1.2,
+          "relative_retention": 0.44425
+        },
+        {
+          "elapsed_ratio": 0.08,
+          "audience_watch_ratio": 1.2,
+          "relative_retention": 0.44684999999999997
+        },
+        {
+          "elapsed_ratio": 0.09,
+          "audience_watch_ratio": 1.2,
+          "relative_retention": 0.45030000000000003
+        },
+        {
+          "elapsed_ratio": 0.1,
+          "audience_watch_ratio": 1.2,
+          "relative_retention": 0.45425
+        },
+        {
+          "elapsed_ratio": 0.11,
+          "audience_watch_ratio": 1,
+          "relative_retention": 0.45845
+        },
+        {
+          "elapsed_ratio": 0.12,
+          "audience_watch_ratio": 0.9,
+          "relative_retention": 0.46275
+        },
+        {
+          "elapsed_ratio": 0.13,
+          "audience_watch_ratio": 0.9,
+          "relative_retention": 0.4668
+        },
+        {
+          "elapsed_ratio": 0.14,
+          "audience_watch_ratio": 0.7,
+          "relative_retention": 0.4703
+        },
+        {
+          "elapsed_ratio": 0.15,
+          "audience_watch_ratio": 0.7,
+          "relative_retention": 0.47295
+        },
+        {
+          "elapsed_ratio": 0.16,
+          "audience_watch_ratio": 0.7,
+          "relative_retention": 0.4746
+        },
+        {
+          "elapsed_ratio": 0.17,
+          "audience_watch_ratio": 0.5,
+          "relative_retention": 0.4752
+        },
+        {
+          "elapsed_ratio": 0.18,
+          "audience_watch_ratio": 0.5,
+          "relative_retention": 0.47475
+        },
+        {
+          "elapsed_ratio": 0.19,
+          "audience_watch_ratio": 0.5,
+          "relative_retention": 0.47335
+        },
+        {
+          "elapsed_ratio": 0.2,
+          "audience_watch_ratio": 0.4,
+          "relative_retention": 0.4714
+        },
+        {
+          "elapsed_ratio": 0.21,
+          "audience_watch_ratio": 0.4,
+          "relative_retention": 0.4693
+        },
+        {
+          "elapsed_ratio": 0.22,
+          "audience_watch_ratio": 0.4,
+          "relative_retention": 0.4677
+        },
+        {
+          "elapsed_ratio": 0.23,
+          "audience_watch_ratio": 0.4,
+          "relative_retention": 0.46705
+        },
+        {
+          "elapsed_ratio": 0.24,
+          "audience_watch_ratio": 0.4,
+          "relative_retention": 0.46765
+        },
+        {
+          "elapsed_ratio": 0.25,
+          "audience_watch_ratio": 0.4,
+          "relative_retention": 0.4694
+        },
+        {
+          "elapsed_ratio": 0.26,
+          "audience_watch_ratio": 0.4,
+          "relative_retention": 0.47205
+        },
+        {
+          "elapsed_ratio": 0.27,
+          "audience_watch_ratio": 0.4,
+          "relative_retention": 0.4752
+        },
+        {
+          "elapsed_ratio": 0.28,
+          "audience_watch_ratio": 0.4,
+          "relative_retention": 0.4786
+        },
+        {
+          "elapsed_ratio": 0.29,
+          "audience_watch_ratio": 0.3,
+          "relative_retention": 0.48205
+        },
+        {
+          "elapsed_ratio": 0.3,
+          "audience_watch_ratio": 0.3,
+          "relative_retention": 0.48545
+        },
+        {
+          "elapsed_ratio": 0.31,
+          "audience_watch_ratio": 0.3,
+          "relative_retention": 0.4887
+        },
+        {
+          "elapsed_ratio": 0.32,
+          "audience_watch_ratio": 0.3,
+          "relative_retention": 0.49165
+        },
+        {
+          "elapsed_ratio": 0.33,
+          "audience_watch_ratio": 0.3,
+          "relative_retention": 0.49405
+        },
+        {
+          "elapsed_ratio": 0.34,
+          "audience_watch_ratio": 0.3,
+          "relative_retention": 0.49585
+        },
+        {
+          "elapsed_ratio": 0.35,
+          "audience_watch_ratio": 0.3,
+          "relative_retention": 0.49695
+        },
+        {
+          "elapsed_ratio": 0.36,
+          "audience_watch_ratio": 0.3,
+          "relative_retention": 0.4976
+        },
+        {
+          "elapsed_ratio": 0.37,
+          "audience_watch_ratio": 0.3,
+          "relative_retention": 0.49795
+        },
+        {
+          "elapsed_ratio": 0.38,
+          "audience_watch_ratio": 0.3,
+          "relative_retention": 0.4981
+        },
+        {
+          "elapsed_ratio": 0.39,
+          "audience_watch_ratio": 0.3,
+          "relative_retention": 0.4982
+        },
+        {
+          "elapsed_ratio": 0.4,
+          "audience_watch_ratio": 0.3,
+          "relative_retention": 0.49825
+        },
+        {
+          "elapsed_ratio": 0.41,
+          "audience_watch_ratio": 0.3,
+          "relative_retention": 0.49835
+        },
+        {
+          "elapsed_ratio": 0.42,
+          "audience_watch_ratio": 0.3,
+          "relative_retention": 0.4984
+        },
+        {
+          "elapsed_ratio": 0.43,
+          "audience_watch_ratio": 0.3,
+          "relative_retention": 0.49845
+        },
+        {
+          "elapsed_ratio": 0.44,
+          "audience_watch_ratio": 0.3,
+          "relative_retention": 0.4985
+        },
+        {
+          "elapsed_ratio": 0.45,
+          "audience_watch_ratio": 0.3,
+          "relative_retention": 0.49855
+        },
+        {
+          "elapsed_ratio": 0.46,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.49865
+        },
+        {
+          "elapsed_ratio": 0.47,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.4987
+        },
+        {
+          "elapsed_ratio": 0.48,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.4988
+        },
+        {
+          "elapsed_ratio": 0.49,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.49895
+        },
+        {
+          "elapsed_ratio": 0.5,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.49905
+        },
+        {
+          "elapsed_ratio": 0.51,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.4992
+        },
+        {
+          "elapsed_ratio": 0.52,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.4994
+        },
+        {
+          "elapsed_ratio": 0.53,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.49965
+        },
+        {
+          "elapsed_ratio": 0.54,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.5002
+        },
+        {
+          "elapsed_ratio": 0.55,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.50145
+        },
+        {
+          "elapsed_ratio": 0.56,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.50395
+        },
+        {
+          "elapsed_ratio": 0.57,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.5085
+        },
+        {
+          "elapsed_ratio": 0.58,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.5158
+        },
+        {
+          "elapsed_ratio": 0.59,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.52645
+        },
+        {
+          "elapsed_ratio": 0.6,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.5409
+        },
+        {
+          "elapsed_ratio": 0.61,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.55965
+        },
+        {
+          "elapsed_ratio": 0.62,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.583
+        },
+        {
+          "elapsed_ratio": 0.63,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.61095
+        },
+        {
+          "elapsed_ratio": 0.64,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.64305
+        },
+        {
+          "elapsed_ratio": 0.65,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.6785
+        },
+        {
+          "elapsed_ratio": 0.66,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.7161
+        },
+        {
+          "elapsed_ratio": 0.67,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.7544
+        },
+        {
+          "elapsed_ratio": 0.68,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.7919
+        },
+        {
+          "elapsed_ratio": 0.69,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.8271
+        },
+        {
+          "elapsed_ratio": 0.7,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.85875
+        },
+        {
+          "elapsed_ratio": 0.71,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.8857999999999999
+        },
+        {
+          "elapsed_ratio": 0.72,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.9077
+        },
+        {
+          "elapsed_ratio": 0.73,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.92425
+        },
+        {
+          "elapsed_ratio": 0.74,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.9358500000000001
+        },
+        {
+          "elapsed_ratio": 0.75,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.9431499999999999
+        },
+        {
+          "elapsed_ratio": 0.76,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.9473
+        },
+        {
+          "elapsed_ratio": 0.77,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.94935
+        },
+        {
+          "elapsed_ratio": 0.78,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.9502
+        },
+        {
+          "elapsed_ratio": 0.79,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.95055
+        },
+        {
+          "elapsed_ratio": 0.8,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.9507
+        },
+        {
+          "elapsed_ratio": 0.81,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.95075
+        },
+        {
+          "elapsed_ratio": 0.82,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.9508
+        },
+        {
+          "elapsed_ratio": 0.83,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.9508
+        },
+        {
+          "elapsed_ratio": 0.84,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.9508
+        },
+        {
+          "elapsed_ratio": 0.85,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.9508
+        },
+        {
+          "elapsed_ratio": 0.86,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.9508
+        },
+        {
+          "elapsed_ratio": 0.87,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.9508
+        },
+        {
+          "elapsed_ratio": 0.88,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.9508
+        },
+        {
+          "elapsed_ratio": 0.89,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.9508
+        },
+        {
+          "elapsed_ratio": 0.9,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.9508
+        },
+        {
+          "elapsed_ratio": 0.91,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.95075
+        },
+        {
+          "elapsed_ratio": 0.92,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.95075
+        },
+        {
+          "elapsed_ratio": 0.93,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.95075
+        },
+        {
+          "elapsed_ratio": 0.94,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.95075
+        },
+        {
+          "elapsed_ratio": 0.95,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.95075
+        },
+        {
+          "elapsed_ratio": 0.96,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.95075
+        },
+        {
+          "elapsed_ratio": 0.97,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.95075
+        },
+        {
+          "elapsed_ratio": 0.98,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.9507
+        },
+        {
+          "elapsed_ratio": 0.99,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.9507
+        },
+        {
+          "elapsed_ratio": 1,
+          "audience_watch_ratio": 0.2,
+          "relative_retention": 0.9507
+        }
+      ],
+      "traffic": [
+        {
+          "source_type": "SHORTS",
+          "views": 16,
+          "estimated_minutes": 3
+        },
+        {
+          "source_type": "NO_LINK_OTHER",
+          "views": 0,
+          "estimated_minutes": 0
+        },
+        {
+          "source_type": "YT_CHANNEL",
+          "views": 0,
+          "estimated_minutes": 0
+        }
+      ]
     },
     {
       "video_id": "E3WKDn22-Io",
@@ -120,10 +1233,10 @@
       "content_type": "SHORTS",
       "metric_date": "2026-12-09",
       "metrics": {
-        "views": 86,
+        "views": 95,
         "estimatedMinutesWatched": 5,
         "averageViewDuration": 11,
-        "averageViewPercentage": 30.9,
+        "averageViewPercentage": 29.880000000000003,
         "subscribersGained": 0,
         "subscribersLost": 0,
         "likes": 0,
@@ -134,463 +1247,463 @@
         {
           "elapsed_ratio": 0.01,
           "audience_watch_ratio": 1,
-          "relative_retention": 0.18695
+          "relative_retention": 0.18680000000000002
         },
         {
           "elapsed_ratio": 0.02,
           "audience_watch_ratio": 1,
-          "relative_retention": 0.15960000000000002
+          "relative_retention": 0.15944999999999998
         },
         {
           "elapsed_ratio": 0.03,
           "audience_watch_ratio": 1,
-          "relative_retention": 0.1335
+          "relative_retention": 0.13325000000000004
         },
         {
           "elapsed_ratio": 0.04,
           "audience_watch_ratio": 1,
-          "relative_retention": 0.11064999999999997
+          "relative_retention": 0.1104
         },
         {
           "elapsed_ratio": 0.05,
           "audience_watch_ratio": 1,
-          "relative_retention": 0.09240000000000004
+          "relative_retention": 0.09215000000000001
         },
         {
           "elapsed_ratio": 0.06,
           "audience_watch_ratio": 1,
-          "relative_retention": 0.07909999999999995
+          "relative_retention": 0.07880000000000004
         },
         {
           "elapsed_ratio": 0.07,
           "audience_watch_ratio": 1,
-          "relative_retention": 0.07020000000000004
+          "relative_retention": 0.06990000000000002
         },
         {
           "elapsed_ratio": 0.08,
           "audience_watch_ratio": 1,
-          "relative_retention": 0.06479999999999997
+          "relative_retention": 0.0645
         },
         {
           "elapsed_ratio": 0.09,
           "audience_watch_ratio": 1,
-          "relative_retention": 0.06174999999999997
+          "relative_retention": 0.061450000000000005
         },
         {
           "elapsed_ratio": 0.1,
           "audience_watch_ratio": 1,
-          "relative_retention": 0.06024999999999997
+          "relative_retention": 0.05990000000000001
         },
         {
           "elapsed_ratio": 0.11,
           "audience_watch_ratio": 1,
-          "relative_retention": 0.05950000000000005
+          "relative_retention": 0.05920000000000003
         },
         {
           "elapsed_ratio": 0.12,
           "audience_watch_ratio": 1,
-          "relative_retention": 0.05920000000000003
+          "relative_retention": 0.05890000000000001
         },
         {
           "elapsed_ratio": 0.13,
-          "audience_watch_ratio": 0.9375,
-          "relative_retention": 0.05904999999999999
+          "audience_watch_ratio": 0.9412,
+          "relative_retention": 0.058750000000000024
         },
         {
           "elapsed_ratio": 0.14,
-          "audience_watch_ratio": 0.6875,
-          "relative_retention": 0.059
-        },
-        {
-          "elapsed_ratio": 0.15,
-          "audience_watch_ratio": 0.625,
-          "relative_retention": 0.059
-        },
-        {
-          "elapsed_ratio": 0.16,
-          "audience_watch_ratio": 0.625,
-          "relative_retention": 0.05895000000000006
-        },
-        {
-          "elapsed_ratio": 0.17,
-          "audience_watch_ratio": 0.5625,
-          "relative_retention": 0.05884999999999996
-        },
-        {
-          "elapsed_ratio": 0.18,
-          "audience_watch_ratio": 0.5625,
+          "audience_watch_ratio": 0.7059000000000001,
           "relative_retention": 0.058699999999999974
         },
         {
-          "elapsed_ratio": 0.19,
-          "audience_watch_ratio": 0.5,
+          "elapsed_ratio": 0.15,
+          "audience_watch_ratio": 0.5882000000000001,
+          "relative_retention": 0.058699999999999974
+        },
+        {
+          "elapsed_ratio": 0.16,
+          "audience_watch_ratio": 0.5882000000000001,
+          "relative_retention": 0.058650000000000035
+        },
+        {
+          "elapsed_ratio": 0.17,
+          "audience_watch_ratio": 0.5294,
+          "relative_retention": 0.05854999999999999
+        },
+        {
+          "elapsed_ratio": 0.18,
+          "audience_watch_ratio": 0.5294,
           "relative_retention": 0.05840000000000001
         },
         {
+          "elapsed_ratio": 0.19,
+          "audience_watch_ratio": 0.4706,
+          "relative_retention": 0.05814999999999998
+        },
+        {
           "elapsed_ratio": 0.2,
-          "audience_watch_ratio": 0.375,
-          "relative_retention": 0.05795
+          "audience_watch_ratio": 0.3529,
+          "relative_retention": 0.05764999999999998
         },
         {
           "elapsed_ratio": 0.21,
-          "audience_watch_ratio": 0.375,
-          "relative_retention": 0.05719999999999997
+          "audience_watch_ratio": 0.3529,
+          "relative_retention": 0.05695
         },
         {
           "elapsed_ratio": 0.22,
-          "audience_watch_ratio": 0.375,
-          "relative_retention": 0.05625000000000002
+          "audience_watch_ratio": 0.3529,
+          "relative_retention": 0.05595
         },
         {
           "elapsed_ratio": 0.23,
-          "audience_watch_ratio": 0.375,
-          "relative_retention": 0.05499999999999999
+          "audience_watch_ratio": 0.3529,
+          "relative_retention": 0.05475000000000002
         },
         {
           "elapsed_ratio": 0.24,
-          "audience_watch_ratio": 0.375,
-          "relative_retention": 0.05359999999999998
+          "audience_watch_ratio": 0.3529,
+          "relative_retention": 0.05335000000000001
         },
         {
           "elapsed_ratio": 0.25,
-          "audience_watch_ratio": 0.375,
-          "relative_retention": 0.052100000000000035
+          "audience_watch_ratio": 0.3529,
+          "relative_retention": 0.05185000000000001
         },
         {
           "elapsed_ratio": 0.26,
-          "audience_watch_ratio": 0.375,
-          "relative_retention": 0.05070000000000002
+          "audience_watch_ratio": 0.3529,
+          "relative_retention": 0.050449999999999995
         },
         {
           "elapsed_ratio": 0.27,
-          "audience_watch_ratio": 0.375,
-          "relative_retention": 0.049500000000000044
+          "audience_watch_ratio": 0.3529,
+          "relative_retention": 0.04924999999999996
         },
         {
           "elapsed_ratio": 0.28,
-          "audience_watch_ratio": 0.375,
-          "relative_retention": 0.04849999999999999
+          "audience_watch_ratio": 0.3529,
+          "relative_retention": 0.048250000000000015
         },
         {
           "elapsed_ratio": 0.29,
-          "audience_watch_ratio": 0.375,
-          "relative_retention": 0.04780000000000001
+          "audience_watch_ratio": 0.3529,
+          "relative_retention": 0.04755000000000004
         },
         {
           "elapsed_ratio": 0.3,
-          "audience_watch_ratio": 0.375,
-          "relative_retention": 0.04735
+          "audience_watch_ratio": 0.3529,
+          "relative_retention": 0.04710000000000003
         },
         {
           "elapsed_ratio": 0.31,
-          "audience_watch_ratio": 0.375,
-          "relative_retention": 0.04710000000000003
+          "audience_watch_ratio": 0.3529,
+          "relative_retention": 0.04685
         },
         {
           "elapsed_ratio": 0.32,
-          "audience_watch_ratio": 0.375,
-          "relative_retention": 0.04694999999999999
+          "audience_watch_ratio": 0.3529,
+          "relative_retention": 0.04674999999999996
         },
         {
           "elapsed_ratio": 0.33,
-          "audience_watch_ratio": 0.375,
-          "relative_retention": 0.0469
+          "audience_watch_ratio": 0.3529,
+          "relative_retention": 0.04670000000000002
         },
         {
           "elapsed_ratio": 0.34,
-          "audience_watch_ratio": 0.375,
-          "relative_retention": 0.0469
+          "audience_watch_ratio": 0.3529,
+          "relative_retention": 0.04670000000000002
         },
         {
           "elapsed_ratio": 0.35,
-          "audience_watch_ratio": 0.375,
-          "relative_retention": 0.04694999999999999
+          "audience_watch_ratio": 0.3529,
+          "relative_retention": 0.04674999999999996
         },
         {
           "elapsed_ratio": 0.36,
-          "audience_watch_ratio": 0.3125,
-          "relative_retention": 0.04694999999999999
+          "audience_watch_ratio": 0.29410000000000003,
+          "relative_retention": 0.04680000000000001
         },
         {
           "elapsed_ratio": 0.37,
-          "audience_watch_ratio": 0.3125,
-          "relative_retention": 0.04700000000000004
+          "audience_watch_ratio": 0.29410000000000003,
+          "relative_retention": 0.04685
         },
         {
           "elapsed_ratio": 0.38,
-          "audience_watch_ratio": 0.3125,
-          "relative_retention": 0.04704999999999998
+          "audience_watch_ratio": 0.29410000000000003,
+          "relative_retention": 0.0469
         },
         {
           "elapsed_ratio": 0.39,
-          "audience_watch_ratio": 0.3125,
-          "relative_retention": 0.04710000000000003
+          "audience_watch_ratio": 0.29410000000000003,
+          "relative_retention": 0.04694999999999999
         },
         {
           "elapsed_ratio": 0.4,
-          "audience_watch_ratio": 0.3125,
-          "relative_retention": 0.047150000000000025
+          "audience_watch_ratio": 0.29410000000000003,
+          "relative_retention": 0.04700000000000004
         },
         {
           "elapsed_ratio": 0.41,
-          "audience_watch_ratio": 0.3125,
-          "relative_retention": 0.047199999999999964
+          "audience_watch_ratio": 0.29410000000000003,
+          "relative_retention": 0.04704999999999998
         },
         {
           "elapsed_ratio": 0.42,
-          "audience_watch_ratio": 0.3125,
-          "relative_retention": 0.047250000000000014
+          "audience_watch_ratio": 0.29410000000000003,
+          "relative_retention": 0.04710000000000003
         },
         {
           "elapsed_ratio": 0.43,
-          "audience_watch_ratio": 0.3125,
-          "relative_retention": 0.04729999999999995
+          "audience_watch_ratio": 0.29410000000000003,
+          "relative_retention": 0.047150000000000025
         },
         {
           "elapsed_ratio": 0.44,
-          "audience_watch_ratio": 0.3125,
-          "relative_retention": 0.04735
+          "audience_watch_ratio": 0.29410000000000003,
+          "relative_retention": 0.047199999999999964
         },
         {
           "elapsed_ratio": 0.45,
-          "audience_watch_ratio": 0.25,
-          "relative_retention": 0.0474
+          "audience_watch_ratio": 0.2353,
+          "relative_retention": 0.047250000000000014
         },
         {
           "elapsed_ratio": 0.46,
-          "audience_watch_ratio": 0.1875,
-          "relative_retention": 0.0474
+          "audience_watch_ratio": 0.1765,
+          "relative_retention": 0.04729999999999995
         },
         {
           "elapsed_ratio": 0.47,
-          "audience_watch_ratio": 0.1875,
-          "relative_retention": 0.04744999999999999
+          "audience_watch_ratio": 0.1765,
+          "relative_retention": 0.04735
         },
         {
           "elapsed_ratio": 0.48,
-          "audience_watch_ratio": 0.125,
-          "relative_retention": 0.04749999999999999
+          "audience_watch_ratio": 0.1176,
+          "relative_retention": 0.04735
         },
         {
           "elapsed_ratio": 0.49,
-          "audience_watch_ratio": 0.125,
-          "relative_retention": 0.04749999999999999
+          "audience_watch_ratio": 0.1176,
+          "relative_retention": 0.0474
         },
         {
           "elapsed_ratio": 0.5,
-          "audience_watch_ratio": 0.125,
-          "relative_retention": 0.04749999999999999
+          "audience_watch_ratio": 0.1176,
+          "relative_retention": 0.0474
         },
         {
           "elapsed_ratio": 0.51,
-          "audience_watch_ratio": 0.125,
-          "relative_retention": 0.04755000000000004
+          "audience_watch_ratio": 0.1176,
+          "relative_retention": 0.04744999999999999
         },
         {
           "elapsed_ratio": 0.52,
-          "audience_watch_ratio": 0.125,
-          "relative_retention": 0.04755000000000004
+          "audience_watch_ratio": 0.1176,
+          "relative_retention": 0.04744999999999999
         },
         {
           "elapsed_ratio": 0.53,
-          "audience_watch_ratio": 0.125,
-          "relative_retention": 0.047599999999999976
+          "audience_watch_ratio": 0.1176,
+          "relative_retention": 0.04749999999999999
         },
         {
           "elapsed_ratio": 0.54,
-          "audience_watch_ratio": 0.125,
-          "relative_retention": 0.047599999999999976
+          "audience_watch_ratio": 0.1176,
+          "relative_retention": 0.04749999999999999
         },
         {
           "elapsed_ratio": 0.55,
-          "audience_watch_ratio": 0.125,
-          "relative_retention": 0.047650000000000026
+          "audience_watch_ratio": 0.1176,
+          "relative_retention": 0.04755000000000004
         },
         {
           "elapsed_ratio": 0.56,
-          "audience_watch_ratio": 0.125,
-          "relative_retention": 0.047650000000000026
+          "audience_watch_ratio": 0.1176,
+          "relative_retention": 0.047599999999999976
         },
         {
           "elapsed_ratio": 0.57,
-          "audience_watch_ratio": 0.125,
-          "relative_retention": 0.04770000000000002
+          "audience_watch_ratio": 0.1176,
+          "relative_retention": 0.047599999999999976
         },
         {
           "elapsed_ratio": 0.58,
-          "audience_watch_ratio": 0.125,
-          "relative_retention": 0.04770000000000002
+          "audience_watch_ratio": 0.1176,
+          "relative_retention": 0.047650000000000026
         },
         {
           "elapsed_ratio": 0.59,
-          "audience_watch_ratio": 0.125,
-          "relative_retention": 0.04774999999999996
+          "audience_watch_ratio": 0.1176,
+          "relative_retention": 0.04770000000000002
         },
         {
           "elapsed_ratio": 0.6,
-          "audience_watch_ratio": 0.125,
-          "relative_retention": 0.04774999999999996
+          "audience_watch_ratio": 0.1176,
+          "relative_retention": 0.04770000000000002
         },
         {
           "elapsed_ratio": 0.61,
-          "audience_watch_ratio": 0.125,
-          "relative_retention": 0.04780000000000001
+          "audience_watch_ratio": 0.1176,
+          "relative_retention": 0.04774999999999996
         },
         {
           "elapsed_ratio": 0.62,
-          "audience_watch_ratio": 0.125,
-          "relative_retention": 0.04780000000000001
+          "audience_watch_ratio": 0.1176,
+          "relative_retention": 0.04774999999999996
         },
         {
           "elapsed_ratio": 0.63,
-          "audience_watch_ratio": 0.125,
-          "relative_retention": 0.04780000000000001
+          "audience_watch_ratio": 0.1176,
+          "relative_retention": 0.04774999999999996
         },
         {
           "elapsed_ratio": 0.64,
-          "audience_watch_ratio": 0.125,
-          "relative_retention": 0.04784999999999995
+          "audience_watch_ratio": 0.1176,
+          "relative_retention": 0.04780000000000001
         },
         {
           "elapsed_ratio": 0.65,
-          "audience_watch_ratio": 0.125,
-          "relative_retention": 0.04784999999999995
+          "audience_watch_ratio": 0.1176,
+          "relative_retention": 0.04780000000000001
         },
         {
           "elapsed_ratio": 0.66,
-          "audience_watch_ratio": 0.125,
-          "relative_retention": 0.04784999999999995
+          "audience_watch_ratio": 0.1176,
+          "relative_retention": 0.04780000000000001
         },
         {
           "elapsed_ratio": 0.67,
-          "audience_watch_ratio": 0.125,
-          "relative_retention": 0.04784999999999995
+          "audience_watch_ratio": 0.1176,
+          "relative_retention": 0.04780000000000001
         },
         {
           "elapsed_ratio": 0.68,
-          "audience_watch_ratio": 0.125,
-          "relative_retention": 0.04784999999999995
+          "audience_watch_ratio": 0.1176,
+          "relative_retention": 0.04780000000000001
         },
         {
           "elapsed_ratio": 0.69,
-          "audience_watch_ratio": 0.125,
-          "relative_retention": 0.04784999999999995
+          "audience_watch_ratio": 0.1176,
+          "relative_retention": 0.04780000000000001
         },
         {
           "elapsed_ratio": 0.7,
-          "audience_watch_ratio": 0.125,
-          "relative_retention": 0.04784999999999995
+          "audience_watch_ratio": 0.1176,
+          "relative_retention": 0.04780000000000001
         },
         {
           "elapsed_ratio": 0.71,
-          "audience_watch_ratio": 0.125,
-          "relative_retention": 0.04784999999999995
+          "audience_watch_ratio": 0.1176,
+          "relative_retention": 0.04780000000000001
         },
         {
           "elapsed_ratio": 0.72,
-          "audience_watch_ratio": 0.125,
-          "relative_retention": 0.04784999999999995
+          "audience_watch_ratio": 0.1176,
+          "relative_retention": 0.04780000000000001
         },
         {
           "elapsed_ratio": 0.73,
-          "audience_watch_ratio": 0.125,
-          "relative_retention": 0.04784999999999995
+          "audience_watch_ratio": 0.1176,
+          "relative_retention": 0.04780000000000001
         },
         {
           "elapsed_ratio": 0.74,
-          "audience_watch_ratio": 0.125,
-          "relative_retention": 0.04784999999999995
+          "audience_watch_ratio": 0.1176,
+          "relative_retention": 0.04780000000000001
         },
         {
           "elapsed_ratio": 0.75,
-          "audience_watch_ratio": 0.125,
+          "audience_watch_ratio": 0.1176,
           "relative_retention": 0.04784999999999995
         },
         {
           "elapsed_ratio": 0.76,
-          "audience_watch_ratio": 0.125,
+          "audience_watch_ratio": 0.1176,
           "relative_retention": 0.04784999999999995
         },
         {
           "elapsed_ratio": 0.77,
-          "audience_watch_ratio": 0.125,
+          "audience_watch_ratio": 0.1176,
           "relative_retention": 0.04784999999999995
         },
         {
           "elapsed_ratio": 0.78,
-          "audience_watch_ratio": 0.125,
-          "relative_retention": 0.0479
+          "audience_watch_ratio": 0.1176,
+          "relative_retention": 0.04784999999999995
         },
         {
           "elapsed_ratio": 0.79,
-          "audience_watch_ratio": 0.125,
+          "audience_watch_ratio": 0.1176,
           "relative_retention": 0.0479
         },
         {
           "elapsed_ratio": 0.8,
-          "audience_watch_ratio": 0.125,
+          "audience_watch_ratio": 0.1176,
           "relative_retention": 0.0479
         },
         {
           "elapsed_ratio": 0.81,
-          "audience_watch_ratio": 0.125,
-          "relative_retention": 0.04794999999999999
+          "audience_watch_ratio": 0.1176,
+          "relative_retention": 0.0479
         },
         {
           "elapsed_ratio": 0.82,
-          "audience_watch_ratio": 0.125,
+          "audience_watch_ratio": 0.1176,
           "relative_retention": 0.04794999999999999
         },
         {
           "elapsed_ratio": 0.83,
-          "audience_watch_ratio": 0.125,
+          "audience_watch_ratio": 0.1176,
           "relative_retention": 0.04794999999999999
         },
         {
           "elapsed_ratio": 0.84,
-          "audience_watch_ratio": 0.125,
+          "audience_watch_ratio": 0.1176,
           "relative_retention": 0.04794999999999999
         },
         {
           "elapsed_ratio": 0.85,
-          "audience_watch_ratio": 0.125,
+          "audience_watch_ratio": 0.1176,
           "relative_retention": 0.04794999999999999
         },
         {
           "elapsed_ratio": 0.86,
-          "audience_watch_ratio": 0.125,
+          "audience_watch_ratio": 0.1176,
           "relative_retention": 0.04799999999999999
         },
         {
           "elapsed_ratio": 0.87,
-          "audience_watch_ratio": 0.125,
+          "audience_watch_ratio": 0.1176,
           "relative_retention": 0.04799999999999999
         },
         {
           "elapsed_ratio": 0.88,
-          "audience_watch_ratio": 0.125,
+          "audience_watch_ratio": 0.1176,
           "relative_retention": 0.04799999999999999
         },
         {
           "elapsed_ratio": 0.89,
-          "audience_watch_ratio": 0.0625,
+          "audience_watch_ratio": 0.0588,
           "relative_retention": 0.04799999999999999
         },
         {
           "elapsed_ratio": 0.9,
-          "audience_watch_ratio": 0.0625,
+          "audience_watch_ratio": 0.0588,
           "relative_retention": 0.04799999999999999
         },
         {
           "elapsed_ratio": 0.91,
-          "audience_watch_ratio": 0.0625,
+          "audience_watch_ratio": 0.0588,
           "relative_retention": 0.04799999999999999
         }
       ],
       "traffic": [
         {
           "source_type": "SHORTS",
-          "views": 82,
+          "views": 91,
           "estimated_minutes": 4
         },
         {
@@ -618,10 +1731,10 @@
       "content_type": "SHORTS",
       "metric_date": "2026-12-09",
       "metrics": {
-        "views": 26,
+        "views": 28,
         "estimatedMinutesWatched": 2,
-        "averageViewDuration": 15,
-        "averageViewPercentage": 26.47,
+        "averageViewDuration": 14,
+        "averageViewPercentage": 24.42,
         "subscribersGained": 0,
         "subscribersLost": 0,
         "likes": 0,
@@ -632,12 +1745,12 @@
       "traffic": [
         {
           "source_type": "SHORTS",
-          "views": 22,
+          "views": 23,
           "estimated_minutes": 2
         },
         {
           "source_type": "YT_SEARCH",
-          "views": 4,
+          "views": 5,
           "estimated_minutes": 0
         },
         {
@@ -655,528 +1768,528 @@
       "content_type": "SHORTS",
       "metric_date": "2026-12-09",
       "metrics": {
-        "views": 1394,
-        "estimatedMinutesWatched": 452,
+        "views": 1436,
+        "estimatedMinutesWatched": 464,
         "averageViewDuration": 34,
-        "averageViewPercentage": 39.19,
+        "averageViewPercentage": 39.01,
         "subscribersGained": 1,
         "subscribersLost": 0,
-        "likes": 16,
+        "likes": 17,
         "comments": 1
       },
       "error": null,
       "retention": [
         {
           "elapsed_ratio": 0.01,
-          "audience_watch_ratio": 1.0286,
-          "relative_retention": 0.3437
+          "audience_watch_ratio": 1.0321,
+          "relative_retention": 0.34604999999999997
         },
         {
           "elapsed_ratio": 0.02,
-          "audience_watch_ratio": 1.0226,
-          "relative_retention": 0.30874999999999997
+          "audience_watch_ratio": 1.0248,
+          "relative_retention": 0.30855
         },
         {
           "elapsed_ratio": 0.03,
-          "audience_watch_ratio": 1.012,
-          "relative_retention": 0.2791
+          "audience_watch_ratio": 1.0131000000000001,
+          "relative_retention": 0.2768
         },
         {
           "elapsed_ratio": 0.04,
-          "audience_watch_ratio": 1.006,
-          "relative_retention": 0.26175000000000004
+          "audience_watch_ratio": 1.0073,
+          "relative_retention": 0.2582
         },
         {
           "elapsed_ratio": 0.05,
-          "audience_watch_ratio": 1.0045,
-          "relative_retention": 0.25185
+          "audience_watch_ratio": 1.0044,
+          "relative_retention": 0.24769999999999998
         },
         {
           "elapsed_ratio": 0.06,
-          "audience_watch_ratio": 0.988,
-          "relative_retention": 0.24530000000000002
-        },
-        {
-          "elapsed_ratio": 0.07,
-          "audience_watch_ratio": 0.9549,
+          "audience_watch_ratio": 0.9854,
           "relative_retention": 0.24085
         },
         {
+          "elapsed_ratio": 0.07,
+          "audience_watch_ratio": 0.9519,
+          "relative_retention": 0.23614999999999997
+        },
+        {
           "elapsed_ratio": 0.08,
-          "audience_watch_ratio": 0.9323,
-          "relative_retention": 0.23765000000000003
+          "audience_watch_ratio": 0.93,
+          "relative_retention": 0.2328
         },
         {
           "elapsed_ratio": 0.09,
-          "audience_watch_ratio": 0.9098,
-          "relative_retention": 0.23469999999999996
+          "audience_watch_ratio": 0.9067000000000001,
+          "relative_retention": 0.22975
         },
         {
           "elapsed_ratio": 0.1,
-          "audience_watch_ratio": 0.8556,
-          "relative_retention": 0.23100000000000004
+          "audience_watch_ratio": 0.8542000000000001,
+          "relative_retention": 0.2263
         },
         {
           "elapsed_ratio": 0.11,
-          "audience_watch_ratio": 0.8345999999999999,
-          "relative_retention": 0.22660000000000002
+          "audience_watch_ratio": 0.8338,
+          "relative_retention": 0.22225
         },
         {
           "elapsed_ratio": 0.12,
-          "audience_watch_ratio": 0.8195,
-          "relative_retention": 0.2218
+          "audience_watch_ratio": 0.8178,
+          "relative_retention": 0.21775
         },
         {
           "elapsed_ratio": 0.13,
-          "audience_watch_ratio": 0.8015000000000001,
-          "relative_retention": 0.21685
+          "audience_watch_ratio": 0.7974,
+          "relative_retention": 0.21300000000000002
         },
         {
           "elapsed_ratio": 0.14,
-          "audience_watch_ratio": 0.7729,
-          "relative_retention": 0.2118
+          "audience_watch_ratio": 0.7681999999999999,
+          "relative_retention": 0.2081
         },
         {
           "elapsed_ratio": 0.15,
-          "audience_watch_ratio": 0.7519,
-          "relative_retention": 0.20645000000000002
+          "audience_watch_ratio": 0.7448999999999999,
+          "relative_retention": 0.20305
         },
         {
           "elapsed_ratio": 0.16,
-          "audience_watch_ratio": 0.7353000000000001,
-          "relative_retention": 0.2007
+          "audience_watch_ratio": 0.7289,
+          "relative_retention": 0.19765
         },
         {
           "elapsed_ratio": 0.17,
-          "audience_watch_ratio": 0.7293000000000001,
-          "relative_retention": 0.19455
+          "audience_watch_ratio": 0.723,
+          "relative_retention": 0.19179999999999997
         },
         {
           "elapsed_ratio": 0.18,
-          "audience_watch_ratio": 0.7232999999999999,
-          "relative_retention": 0.18815000000000004
-        },
-        {
-          "elapsed_ratio": 0.19,
-          "audience_watch_ratio": 0.7068000000000001,
-          "relative_retention": 0.18175000000000002
-        },
-        {
-          "elapsed_ratio": 0.2,
-          "audience_watch_ratio": 0.6827,
-          "relative_retention": 0.17560000000000003
-        },
-        {
-          "elapsed_ratio": 0.21,
-          "audience_watch_ratio": 0.6707,
-          "relative_retention": 0.16965000000000002
-        },
-        {
-          "elapsed_ratio": 0.22,
-          "audience_watch_ratio": 0.6677,
-          "relative_retention": 0.16375
-        },
-        {
-          "elapsed_ratio": 0.23,
-          "audience_watch_ratio": 0.6526000000000001,
-          "relative_retention": 0.15825
-        },
-        {
-          "elapsed_ratio": 0.24,
-          "audience_watch_ratio": 0.6420999999999999,
-          "relative_retention": 0.15344999999999998
-        },
-        {
-          "elapsed_ratio": 0.25,
-          "audience_watch_ratio": 0.6301,
-          "relative_retention": 0.14925
-        },
-        {
-          "elapsed_ratio": 0.26,
-          "audience_watch_ratio": 0.6195,
-          "relative_retention": 0.14529999999999998
-        },
-        {
-          "elapsed_ratio": 0.27,
-          "audience_watch_ratio": 0.6104999999999999,
-          "relative_retention": 0.14125
-        },
-        {
-          "elapsed_ratio": 0.28,
-          "audience_watch_ratio": 0.5954999999999999,
-          "relative_retention": 0.13734999999999997
-        },
-        {
-          "elapsed_ratio": 0.29,
-          "audience_watch_ratio": 0.5805,
-          "relative_retention": 0.13439999999999996
-        },
-        {
-          "elapsed_ratio": 0.3,
-          "audience_watch_ratio": 0.5639,
-          "relative_retention": 0.13280000000000003
-        },
-        {
-          "elapsed_ratio": 0.31,
-          "audience_watch_ratio": 0.5307999999999999,
-          "relative_retention": 0.13234999999999997
-        },
-        {
-          "elapsed_ratio": 0.32,
-          "audience_watch_ratio": 0.5158,
-          "relative_retention": 0.1325
-        },
-        {
-          "elapsed_ratio": 0.33,
-          "audience_watch_ratio": 0.48719999999999997,
-          "relative_retention": 0.13299999999999995
-        },
-        {
-          "elapsed_ratio": 0.34,
-          "audience_watch_ratio": 0.4316,
-          "relative_retention": 0.13384999999999997
-        },
-        {
-          "elapsed_ratio": 0.35,
-          "audience_watch_ratio": 0.41200000000000003,
-          "relative_retention": 0.13534999999999997
-        },
-        {
-          "elapsed_ratio": 0.36,
-          "audience_watch_ratio": 0.4,
-          "relative_retention": 0.13789999999999997
-        },
-        {
-          "elapsed_ratio": 0.37,
-          "audience_watch_ratio": 0.39549999999999996,
-          "relative_retention": 0.14175
-        },
-        {
-          "elapsed_ratio": 0.38,
-          "audience_watch_ratio": 0.3895,
-          "relative_retention": 0.14634999999999998
-        },
-        {
-          "elapsed_ratio": 0.39,
-          "audience_watch_ratio": 0.3835,
-          "relative_retention": 0.1507
-        },
-        {
-          "elapsed_ratio": 0.4,
-          "audience_watch_ratio": 0.3624,
-          "relative_retention": 0.15385
-        },
-        {
-          "elapsed_ratio": 0.41,
-          "audience_watch_ratio": 0.34740000000000004,
-          "relative_retention": 0.15555000000000002
-        },
-        {
-          "elapsed_ratio": 0.42,
-          "audience_watch_ratio": 0.3353,
-          "relative_retention": 0.15619999999999995
-        },
-        {
-          "elapsed_ratio": 0.43,
-          "audience_watch_ratio": 0.3323,
-          "relative_retention": 0.15615
-        },
-        {
-          "elapsed_ratio": 0.44,
-          "audience_watch_ratio": 0.32780000000000004,
-          "relative_retention": 0.1558
-        },
-        {
-          "elapsed_ratio": 0.45,
-          "audience_watch_ratio": 0.3188,
-          "relative_retention": 0.1553
-        },
-        {
-          "elapsed_ratio": 0.46,
-          "audience_watch_ratio": 0.3143,
-          "relative_retention": 0.15500000000000003
-        },
-        {
-          "elapsed_ratio": 0.47,
-          "audience_watch_ratio": 0.31129999999999997,
-          "relative_retention": 0.1553
-        },
-        {
-          "elapsed_ratio": 0.48,
-          "audience_watch_ratio": 0.31129999999999997,
-          "relative_retention": 0.15704999999999997
-        },
-        {
-          "elapsed_ratio": 0.49,
-          "audience_watch_ratio": 0.31129999999999997,
-          "relative_retention": 0.16090000000000004
-        },
-        {
-          "elapsed_ratio": 0.5,
-          "audience_watch_ratio": 0.3098,
-          "relative_retention": 0.16655000000000003
-        },
-        {
-          "elapsed_ratio": 0.51,
-          "audience_watch_ratio": 0.3053,
-          "relative_retention": 0.17295
-        },
-        {
-          "elapsed_ratio": 0.52,
-          "audience_watch_ratio": 0.30079999999999996,
-          "relative_retention": 0.17950000000000005
-        },
-        {
-          "elapsed_ratio": 0.53,
-          "audience_watch_ratio": 0.2932,
-          "relative_retention": 0.186
-        },
-        {
-          "elapsed_ratio": 0.54,
-          "audience_watch_ratio": 0.2887,
-          "relative_retention": 0.19230000000000003
-        },
-        {
-          "elapsed_ratio": 0.55,
-          "audience_watch_ratio": 0.2752,
-          "relative_retention": 0.19795000000000001
-        },
-        {
-          "elapsed_ratio": 0.56,
-          "audience_watch_ratio": 0.26170000000000004,
-          "relative_retention": 0.20255
-        },
-        {
-          "elapsed_ratio": 0.57,
-          "audience_watch_ratio": 0.2481,
-          "relative_retention": 0.20605
-        },
-        {
-          "elapsed_ratio": 0.58,
-          "audience_watch_ratio": 0.2421,
-          "relative_retention": 0.20844999999999997
-        },
-        {
-          "elapsed_ratio": 0.59,
-          "audience_watch_ratio": 0.24059999999999998,
-          "relative_retention": 0.2098
-        },
-        {
-          "elapsed_ratio": 0.6,
-          "audience_watch_ratio": 0.24059999999999998,
-          "relative_retention": 0.2101
-        },
-        {
-          "elapsed_ratio": 0.61,
-          "audience_watch_ratio": 0.23309999999999997,
-          "relative_retention": 0.20940000000000003
-        },
-        {
-          "elapsed_ratio": 0.62,
-          "audience_watch_ratio": 0.2286,
-          "relative_retention": 0.20795000000000002
-        },
-        {
-          "elapsed_ratio": 0.63,
-          "audience_watch_ratio": 0.2271,
-          "relative_retention": 0.20585000000000003
-        },
-        {
-          "elapsed_ratio": 0.64,
-          "audience_watch_ratio": 0.2271,
-          "relative_retention": 0.20295000000000002
-        },
-        {
-          "elapsed_ratio": 0.65,
-          "audience_watch_ratio": 0.2241,
-          "relative_retention": 0.19929999999999998
-        },
-        {
-          "elapsed_ratio": 0.66,
-          "audience_watch_ratio": 0.22260000000000002,
-          "relative_retention": 0.1951
-        },
-        {
-          "elapsed_ratio": 0.67,
-          "audience_watch_ratio": 0.2211,
-          "relative_retention": 0.19085000000000002
-        },
-        {
-          "elapsed_ratio": 0.68,
-          "audience_watch_ratio": 0.21050000000000002,
-          "relative_retention": 0.18695
-        },
-        {
-          "elapsed_ratio": 0.69,
-          "audience_watch_ratio": 0.209,
-          "relative_retention": 0.18375000000000002
-        },
-        {
-          "elapsed_ratio": 0.7,
-          "audience_watch_ratio": 0.2,
-          "relative_retention": 0.18114999999999998
-        },
-        {
-          "elapsed_ratio": 0.71,
-          "audience_watch_ratio": 0.1925,
-          "relative_retention": 0.17895000000000005
-        },
-        {
-          "elapsed_ratio": 0.72,
-          "audience_watch_ratio": 0.1895,
-          "relative_retention": 0.17715000000000003
-        },
-        {
-          "elapsed_ratio": 0.73,
-          "audience_watch_ratio": 0.18350000000000002,
-          "relative_retention": 0.17590000000000006
-        },
-        {
-          "elapsed_ratio": 0.74,
-          "audience_watch_ratio": 0.1714,
-          "relative_retention": 0.17524999999999996
-        },
-        {
-          "elapsed_ratio": 0.75,
-          "audience_watch_ratio": 0.1609,
-          "relative_retention": 0.1753
-        },
-        {
-          "elapsed_ratio": 0.76,
-          "audience_watch_ratio": 0.15789999999999998,
-          "relative_retention": 0.17619999999999997
-        },
-        {
-          "elapsed_ratio": 0.77,
-          "audience_watch_ratio": 0.15789999999999998,
-          "relative_retention": 0.17759999999999998
-        },
-        {
-          "elapsed_ratio": 0.78,
-          "audience_watch_ratio": 0.1564,
-          "relative_retention": 0.1794
-        },
-        {
-          "elapsed_ratio": 0.79,
-          "audience_watch_ratio": 0.1534,
-          "relative_retention": 0.1814
-        },
-        {
-          "elapsed_ratio": 0.8,
-          "audience_watch_ratio": 0.1534,
-          "relative_retention": 0.18359999999999999
-        },
-        {
-          "elapsed_ratio": 0.81,
-          "audience_watch_ratio": 0.1534,
+          "audience_watch_ratio": 0.7172,
           "relative_retention": 0.18565000000000004
         },
         {
+          "elapsed_ratio": 0.19,
+          "audience_watch_ratio": 0.7012,
+          "relative_retention": 0.17955
+        },
+        {
+          "elapsed_ratio": 0.2,
+          "audience_watch_ratio": 0.6778,
+          "relative_retention": 0.17375000000000002
+        },
+        {
+          "elapsed_ratio": 0.21,
+          "audience_watch_ratio": 0.6662,
+          "relative_retention": 0.16810000000000003
+        },
+        {
+          "elapsed_ratio": 0.22,
+          "audience_watch_ratio": 0.6633,
+          "relative_retention": 0.16244999999999998
+        },
+        {
+          "elapsed_ratio": 0.23,
+          "audience_watch_ratio": 0.6487,
+          "relative_retention": 0.1572
+        },
+        {
+          "elapsed_ratio": 0.24,
+          "audience_watch_ratio": 0.6385000000000001,
+          "relative_retention": 0.15270000000000006
+        },
+        {
+          "elapsed_ratio": 0.25,
+          "audience_watch_ratio": 0.6268,
+          "relative_retention": 0.14875
+        },
+        {
+          "elapsed_ratio": 0.26,
+          "audience_watch_ratio": 0.6152000000000001,
+          "relative_retention": 0.14500000000000002
+        },
+        {
+          "elapsed_ratio": 0.27,
+          "audience_watch_ratio": 0.605,
+          "relative_retention": 0.1411
+        },
+        {
+          "elapsed_ratio": 0.28,
+          "audience_watch_ratio": 0.5889,
+          "relative_retention": 0.13725000000000004
+        },
+        {
+          "elapsed_ratio": 0.29,
+          "audience_watch_ratio": 0.5743,
+          "relative_retention": 0.13424999999999998
+        },
+        {
+          "elapsed_ratio": 0.3,
+          "audience_watch_ratio": 0.5569,
+          "relative_retention": 0.13265
+        },
+        {
+          "elapsed_ratio": 0.31,
+          "audience_watch_ratio": 0.5247999999999999,
+          "relative_retention": 0.13215000000000005
+        },
+        {
+          "elapsed_ratio": 0.32,
+          "audience_watch_ratio": 0.5102,
+          "relative_retention": 0.13234999999999997
+        },
+        {
+          "elapsed_ratio": 0.33,
+          "audience_watch_ratio": 0.4825,
+          "relative_retention": 0.13284999999999997
+        },
+        {
+          "elapsed_ratio": 0.34,
+          "audience_watch_ratio": 0.4286,
+          "relative_retention": 0.13365000000000005
+        },
+        {
+          "elapsed_ratio": 0.35,
+          "audience_watch_ratio": 0.4096,
+          "relative_retention": 0.1351
+        },
+        {
+          "elapsed_ratio": 0.36,
+          "audience_watch_ratio": 0.39799999999999996,
+          "relative_retention": 0.1376
+        },
+        {
+          "elapsed_ratio": 0.37,
+          "audience_watch_ratio": 0.3936,
+          "relative_retention": 0.14134999999999998
+        },
+        {
+          "elapsed_ratio": 0.38,
+          "audience_watch_ratio": 0.3892,
+          "relative_retention": 0.14594999999999997
+        },
+        {
+          "elapsed_ratio": 0.39,
+          "audience_watch_ratio": 0.3834,
+          "relative_retention": 0.1503
+        },
+        {
+          "elapsed_ratio": 0.4,
+          "audience_watch_ratio": 0.363,
+          "relative_retention": 0.15350000000000003
+        },
+        {
+          "elapsed_ratio": 0.41,
+          "audience_watch_ratio": 0.34840000000000004,
+          "relative_retention": 0.15525
+        },
+        {
+          "elapsed_ratio": 0.42,
+          "audience_watch_ratio": 0.3367,
+          "relative_retention": 0.15590000000000004
+        },
+        {
+          "elapsed_ratio": 0.43,
+          "audience_watch_ratio": 0.33380000000000004,
+          "relative_retention": 0.15590000000000004
+        },
+        {
+          "elapsed_ratio": 0.44,
+          "audience_watch_ratio": 0.32939999999999997,
+          "relative_retention": 0.15555000000000002
+        },
+        {
+          "elapsed_ratio": 0.45,
+          "audience_watch_ratio": 0.31920000000000004,
+          "relative_retention": 0.15509999999999996
+        },
+        {
+          "elapsed_ratio": 0.46,
+          "audience_watch_ratio": 0.31489999999999996,
+          "relative_retention": 0.15475
+        },
+        {
+          "elapsed_ratio": 0.47,
+          "audience_watch_ratio": 0.312,
+          "relative_retention": 0.15509999999999996
+        },
+        {
+          "elapsed_ratio": 0.48,
+          "audience_watch_ratio": 0.312,
+          "relative_retention": 0.15689999999999998
+        },
+        {
+          "elapsed_ratio": 0.49,
+          "audience_watch_ratio": 0.312,
+          "relative_retention": 0.1607
+        },
+        {
+          "elapsed_ratio": 0.5,
+          "audience_watch_ratio": 0.3105,
+          "relative_retention": 0.16615000000000002
+        },
+        {
+          "elapsed_ratio": 0.51,
+          "audience_watch_ratio": 0.3061,
+          "relative_retention": 0.17219999999999996
+        },
+        {
+          "elapsed_ratio": 0.52,
+          "audience_watch_ratio": 0.3017,
+          "relative_retention": 0.17825000000000002
+        },
+        {
+          "elapsed_ratio": 0.53,
+          "audience_watch_ratio": 0.2945,
+          "relative_retention": 0.18420000000000003
+        },
+        {
+          "elapsed_ratio": 0.54,
+          "audience_watch_ratio": 0.2901,
+          "relative_retention": 0.18995
+        },
+        {
+          "elapsed_ratio": 0.55,
+          "audience_watch_ratio": 0.27699999999999997,
+          "relative_retention": 0.19515
+        },
+        {
+          "elapsed_ratio": 0.56,
+          "audience_watch_ratio": 0.2638,
+          "relative_retention": 0.19945000000000002
+        },
+        {
+          "elapsed_ratio": 0.57,
+          "audience_watch_ratio": 0.24780000000000002,
+          "relative_retention": 0.20255
+        },
+        {
+          "elapsed_ratio": 0.58,
+          "audience_watch_ratio": 0.242,
+          "relative_retention": 0.20465
+        },
+        {
+          "elapsed_ratio": 0.59,
+          "audience_watch_ratio": 0.2391,
+          "relative_retention": 0.20565
+        },
+        {
+          "elapsed_ratio": 0.6,
+          "audience_watch_ratio": 0.2391,
+          "relative_retention": 0.20579999999999998
+        },
+        {
+          "elapsed_ratio": 0.61,
+          "audience_watch_ratio": 0.2318,
+          "relative_retention": 0.20515
+        },
+        {
+          "elapsed_ratio": 0.62,
+          "audience_watch_ratio": 0.2274,
+          "relative_retention": 0.20375
+        },
+        {
+          "elapsed_ratio": 0.63,
+          "audience_watch_ratio": 0.2259,
+          "relative_retention": 0.20165
+        },
+        {
+          "elapsed_ratio": 0.64,
+          "audience_watch_ratio": 0.2245,
+          "relative_retention": 0.19874999999999998
+        },
+        {
+          "elapsed_ratio": 0.65,
+          "audience_watch_ratio": 0.2216,
+          "relative_retention": 0.19515
+        },
+        {
+          "elapsed_ratio": 0.66,
+          "audience_watch_ratio": 0.22010000000000002,
+          "relative_retention": 0.19115
+        },
+        {
+          "elapsed_ratio": 0.67,
+          "audience_watch_ratio": 0.2187,
+          "relative_retention": 0.18735000000000002
+        },
+        {
+          "elapsed_ratio": 0.68,
+          "audience_watch_ratio": 0.20850000000000002,
+          "relative_retention": 0.18405
+        },
+        {
+          "elapsed_ratio": 0.69,
+          "audience_watch_ratio": 0.207,
+          "relative_retention": 0.18135
+        },
+        {
+          "elapsed_ratio": 0.7,
+          "audience_watch_ratio": 0.19829999999999998,
+          "relative_retention": 0.17895000000000005
+        },
+        {
+          "elapsed_ratio": 0.71,
+          "audience_watch_ratio": 0.191,
+          "relative_retention": 0.1769
+        },
+        {
+          "elapsed_ratio": 0.72,
+          "audience_watch_ratio": 0.1866,
+          "relative_retention": 0.1753
+        },
+        {
+          "elapsed_ratio": 0.73,
+          "audience_watch_ratio": 0.1808,
+          "relative_retention": 0.17414999999999997
+        },
+        {
+          "elapsed_ratio": 0.74,
+          "audience_watch_ratio": 0.1691,
+          "relative_retention": 0.17365000000000003
+        },
+        {
+          "elapsed_ratio": 0.75,
+          "audience_watch_ratio": 0.1589,
+          "relative_retention": 0.17395000000000005
+        },
+        {
+          "elapsed_ratio": 0.76,
+          "audience_watch_ratio": 0.156,
+          "relative_retention": 0.175
+        },
+        {
+          "elapsed_ratio": 0.77,
+          "audience_watch_ratio": 0.156,
+          "relative_retention": 0.17659999999999998
+        },
+        {
+          "elapsed_ratio": 0.78,
+          "audience_watch_ratio": 0.1545,
+          "relative_retention": 0.17855
+        },
+        {
+          "elapsed_ratio": 0.79,
+          "audience_watch_ratio": 0.1516,
+          "relative_retention": 0.18074999999999997
+        },
+        {
+          "elapsed_ratio": 0.8,
+          "audience_watch_ratio": 0.1516,
+          "relative_retention": 0.18305
+        },
+        {
+          "elapsed_ratio": 0.81,
+          "audience_watch_ratio": 0.1516,
+          "relative_retention": 0.18524999999999997
+        },
+        {
           "elapsed_ratio": 0.82,
-          "audience_watch_ratio": 0.1519,
-          "relative_retention": 0.1874
+          "audience_watch_ratio": 0.1501,
+          "relative_retention": 0.1871
         },
         {
           "elapsed_ratio": 0.83,
-          "audience_watch_ratio": 0.1489,
-          "relative_retention": 0.18864999999999998
+          "audience_watch_ratio": 0.1472,
+          "relative_retention": 0.18845
         },
         {
           "elapsed_ratio": 0.84,
-          "audience_watch_ratio": 0.1474,
-          "relative_retention": 0.18934999999999996
+          "audience_watch_ratio": 0.1458,
+          "relative_retention": 0.18930000000000002
         },
         {
           "elapsed_ratio": 0.85,
-          "audience_watch_ratio": 0.1459,
-          "relative_retention": 0.18934999999999996
+          "audience_watch_ratio": 0.14429999999999998,
+          "relative_retention": 0.18945
         },
         {
           "elapsed_ratio": 0.86,
-          "audience_watch_ratio": 0.1444,
-          "relative_retention": 0.18895
+          "audience_watch_ratio": 0.1429,
+          "relative_retention": 0.18914999999999998
         },
         {
           "elapsed_ratio": 0.87,
-          "audience_watch_ratio": 0.1429,
-          "relative_retention": 0.18829999999999997
+          "audience_watch_ratio": 0.1414,
+          "relative_retention": 0.18864999999999998
         },
         {
           "elapsed_ratio": 0.88,
-          "audience_watch_ratio": 0.1414,
-          "relative_retention": 0.1876
+          "audience_watch_ratio": 0.1399,
+          "relative_retention": 0.1881
         },
         {
           "elapsed_ratio": 0.89,
-          "audience_watch_ratio": 0.1383,
-          "relative_retention": 0.18714999999999998
+          "audience_watch_ratio": 0.13699999999999998,
+          "relative_retention": 0.18780000000000002
         },
         {
           "elapsed_ratio": 0.9,
-          "audience_watch_ratio": 0.1383,
-          "relative_retention": 0.18745
+          "audience_watch_ratio": 0.13699999999999998,
+          "relative_retention": 0.18824999999999997
         },
         {
           "elapsed_ratio": 0.91,
-          "audience_watch_ratio": 0.1398,
-          "relative_retention": 0.189
+          "audience_watch_ratio": 0.13849999999999998,
+          "relative_retention": 0.18989999999999996
         },
         {
           "elapsed_ratio": 0.92,
-          "audience_watch_ratio": 0.1368,
-          "relative_retention": 0.19205
+          "audience_watch_ratio": 0.1356,
+          "relative_retention": 0.19305
         },
         {
           "elapsed_ratio": 0.93,
-          "audience_watch_ratio": 0.1338,
-          "relative_retention": 0.19655
+          "audience_watch_ratio": 0.13269999999999998,
+          "relative_retention": 0.1976
         },
         {
           "elapsed_ratio": 0.94,
-          "audience_watch_ratio": 0.12179999999999999,
-          "relative_retention": 0.20190000000000002
+          "audience_watch_ratio": 0.1195,
+          "relative_retention": 0.20295000000000002
         },
         {
           "elapsed_ratio": 0.95,
-          "audience_watch_ratio": 0.10679999999999999,
-          "relative_retention": 0.2076
+          "audience_watch_ratio": 0.105,
+          "relative_retention": 0.2086
         },
         {
           "elapsed_ratio": 0.96,
-          "audience_watch_ratio": 0.0872,
-          "relative_retention": 0.21394999999999997
+          "audience_watch_ratio": 0.086,
+          "relative_retention": 0.21475
         },
         {
           "elapsed_ratio": 0.97,
-          "audience_watch_ratio": 0.0812,
-          "relative_retention": 0.22245000000000004
+          "audience_watch_ratio": 0.0802,
+          "relative_retention": 0.2229
         },
         {
           "elapsed_ratio": 0.98,
-          "audience_watch_ratio": 0.0722,
+          "audience_watch_ratio": 0.07139999999999999,
           "relative_retention": 0.23485
         },
         {
           "elapsed_ratio": 0.99,
-          "audience_watch_ratio": 0.0526,
-          "relative_retention": 0.25070000000000003
+          "audience_watch_ratio": 0.0525,
+          "relative_retention": 0.2502
         },
         {
           "elapsed_ratio": 1,
-          "audience_watch_ratio": 0.0271,
-          "relative_retention": 0.2652
+          "audience_watch_ratio": 0.0277,
+          "relative_retention": 0.2643
         }
       ],
       "traffic": [
         {
           "source_type": "SHORTS",
-          "views": 1332,
-          "estimated_minutes": 428
+          "views": 1363,
+          "estimated_minutes": 437
         },
         {
           "source_type": "YT_SEARCH",
-          "views": 57,
-          "estimated_minutes": 20
+          "views": 65,
+          "estimated_minutes": 22
         },
         {
           "source_type": "NO_LINK_OTHER",
@@ -1187,6 +2300,11 @@
           "source_type": "YT_CHANNEL",
           "views": 2,
           "estimated_minutes": 0
+        },
+        {
+          "source_type": "NOTIFICATION",
+          "views": 2,
+          "estimated_minutes": 1
         }
       ]
     },
@@ -1906,10 +3024,10 @@
       "content_type": "SHORTS",
       "metric_date": "2026-12-09",
       "metrics": {
-        "views": 47,
+        "views": 48,
         "estimatedMinutesWatched": 2,
-        "averageViewDuration": 8,
-        "averageViewPercentage": 14.08,
+        "averageViewDuration": 7,
+        "averageViewPercentage": 13.140000000000002,
         "subscribersGained": 0,
         "subscribersLost": 0,
         "likes": 1,
@@ -2102,6 +3220,11 @@
         {
           "source_type": "SHORTS",
           "views": 10,
+          "estimated_minutes": 0
+        },
+        {
+          "source_type": "SUBSCRIBER",
+          "views": 1,
           "estimated_minutes": 0
         },
         {
@@ -4265,25 +5388,6 @@
       "error": null
     },
     {
-      "video_id": "k56Jpym0O-Q",
-      "title": "Sabse nidar yoddha 41 jungein jeeta \u2014 par apne pyaar ki jung haar gaya \u2694\ufe0f",
-      "published_at": "2026-11-18T13:23:12Z",
-      "duration_s": 64,
-      "content_type": "SHORTS",
-      "metric_date": "2026-12-09",
-      "metrics": {
-        "views": 0,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      "error": null
-    },
-    {
       "video_id": "iVXAPCNmZj0",
       "title": "Ek ladki ko zinda deewar mein chunwa diya gaya \u2014 sirf ek shehzaade se mohabbat ki saza \ud83d\udd6f\ufe0f",
       "published_at": "2026-11-18T12:57:11Z",
@@ -4379,44 +5483,6 @@
       "error": null
     },
     {
-      "video_id": "yPqldOWZ3Es",
-      "title": "Garib sant ne bhagwan ke naam 'hundi' likh di \u2014 aur Krishna khud chukane aa gaye \ud83d\ude4f",
-      "published_at": "2026-11-18T11:26:42Z",
-      "duration_s": 71,
-      "content_type": "SHORTS",
-      "metric_date": "2026-12-09",
-      "metrics": {
-        "views": 0,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      "error": null
-    },
-    {
-      "video_id": "CQ7fsdjnqBE",
-      "title": "Use kaha 'pita ki god ka haq nahi' \u2014 woh aasmaan ka achal taara ban gaya \ud83c\udf1f",
-      "published_at": "2026-11-18T10:51:46Z",
-      "duration_s": 77,
-      "content_type": "SHORTS",
-      "metric_date": "2026-12-09",
-      "metrics": {
-        "views": 0,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      "error": null
-    },
-    {
       "video_id": "tKJZt1YvDZc",
       "title": "Apne putra ko girte dekh Vayu-dev kupit ho gaye | Ramayan Part 29",
       "published_at": "2026-11-18T06:30:35Z",
@@ -4424,7 +5490,7 @@
       "content_type": "SHORTS",
       "metric_date": "2026-12-09",
       "metrics": {
-        "views": 16,
+        "views": 17,
         "estimatedMinutesWatched": 2,
         "averageViewDuration": 15,
         "averageViewPercentage": 26.99,
@@ -4488,6 +5554,44 @@
         "subscribersGained": 0,
         "subscribersLost": 0,
         "likes": 0,
+        "comments": 0
+      },
+      "error": null
+    },
+    {
+      "video_id": "1rQZOHTCayI",
+      "title": "Barbarik: 3 Baan, Poori Jang 1 Pal Mein",
+      "published_at": "2026-11-17T09:37:49Z",
+      "duration_s": 57,
+      "content_type": "SHORTS",
+      "metric_date": "2026-12-09",
+      "metrics": {
+        "views": 1,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 4,
+        "averageViewPercentage": 8.6,
+        "subscribersGained": 0,
+        "subscribersLost": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      "error": null
+    },
+    {
+      "video_id": "Y9UJns0MqvQ",
+      "title": "Karna Ke 3 Shraap \u2014 Teeno Ek Hi Din Sach Hue",
+      "published_at": "2026-11-17T09:18:56Z",
+      "duration_s": 49,
+      "content_type": "SHORTS",
+      "metric_date": "2026-12-09",
+      "metrics": {
+        "views": 30,
+        "estimatedMinutesWatched": 3,
+        "averageViewDuration": 16,
+        "averageViewPercentage": 33.02,
+        "subscribersGained": 0,
+        "subscribersLost": 0,
+        "likes": 1,
         "comments": 0
       },
       "error": null
@@ -4778,44 +5882,6 @@
       "error": null
     },
     {
-      "video_id": "Ib2Wtm4EreI",
-      "title": "Coffee Duniya Mein Kaise Aayi? (Asli Kahani) \u2615",
-      "published_at": "2026-11-14T07:35:22Z",
-      "duration_s": 77,
-      "content_type": "SHORTS",
-      "metric_date": "2026-12-09",
-      "metrics": {
-        "views": 8,
-        "estimatedMinutesWatched": 3,
-        "averageViewDuration": 73,
-        "averageViewPercentage": 94.94,
-        "subscribersGained": 0,
-        "subscribersLost": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      "error": null
-    },
-    {
-      "video_id": "9W3T76ZiMiw",
-      "title": "Jab Ghar Pe Mehmaan Aane Wale Hon \ud83d\ude05",
-      "published_at": "2026-11-14T07:31:04Z",
-      "duration_s": 112,
-      "content_type": "SHORTS",
-      "metric_date": "2026-12-09",
-      "metrics": {
-        "views": 0,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      "error": null
-    },
-    {
       "video_id": "QSJ4eygoefI",
       "title": "Kevat ne Ram ke charan dhokar hi Ganga paar karwai \ud83d\ude4f | Ramayan Part 13",
       "published_at": "2026-11-14T06:30:17Z",
@@ -4842,10 +5908,10 @@
       "content_type": "SHORTS",
       "metric_date": "2026-12-09",
       "metrics": {
-        "views": 48,
+        "views": 49,
         "estimatedMinutesWatched": 2,
         "averageViewDuration": 13,
-        "averageViewPercentage": 20.69,
+        "averageViewPercentage": 20.18,
         "subscribersGained": 0,
         "subscribersLost": 0,
         "likes": 0,
@@ -5008,6 +6074,44 @@
     {
       "video_id": "QQkdC28RyYA",
       "title": "Jo ek baar meri sharan mein aa jaaye, use main nahi tyaagta | Ramayan Part 41",
+      "published_at": "2026-11-11T18:12:10Z",
+      "duration_s": null,
+      "content_type": null,
+      "metric_date": "2026-12-09",
+      "metrics": {
+        "views": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      "error": null
+    },
+    {
+      "video_id": "Tqd9tsCXdsY",
+      "title": "Paanch din mein samundar par sau yojan lamba setu ban gaya | Ramayan Part 42",
+      "published_at": "2026-11-11T18:12:10Z",
+      "duration_s": null,
+      "content_type": null,
+      "metric_date": "2026-12-09",
+      "metrics": {
+        "views": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      "error": null
+    },
+    {
+      "video_id": "VdkWOEpm6qY",
+      "title": "Ravan ne Hanuman ki poonch mein aag lagwa di | Ramayan Part 38",
       "published_at": "2026-11-11T18:12:10Z",
       "duration_s": null,
       "content_type": null,
