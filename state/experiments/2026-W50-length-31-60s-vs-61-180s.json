@@ -5,7 +5,7 @@
   "variant": "31-60s",
   "control": "61-180s",
   "metric": "views_per_day",
-  "started_on": "2026-12-08",
+  "started_on": "2026-12-09",
   "min_samples": 10,
   "samples_variant": 80,
   "samples_control": 18,
