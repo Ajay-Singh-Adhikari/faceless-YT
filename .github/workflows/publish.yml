@@ -24,6 +24,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -51,14 +53,16 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # ANTI-FLOOD: never publish if we already published in the last 5h. The two daily
-          # slots are 8h apart so this never blocks a legit publish, but it stops a burst
-          # (manual re-triggers / overlapping runs) from flooding the channel — over-posting
-          # is what throttles reach. Healthy cadence is the growth move, not volume.
-          LAST="$(git log -1 --format=%ct -- posted/ 2>/dev/null || echo 0)"
-          NOW="$(date +%s)"
-          if [ "$((NOW - ${LAST:-0}))" -lt 18000 ]; then
-            echo "A publish happened <5h ago — skipping to protect the channel from over-posting."
+          # HARD 1/DAY CAP (deterministic). Publish at most ONE short per UTC calendar day.
+          # Keyed on a COMMITTED marker file, not on git history: the old git-log guard was
+          # unreliable on a shallow checkout and silently stalled publishing for ~2 days.
+          # Over-posting throttles a small channel (11-17 lesson) — cadence is the growth move.
+          TODAY="$(date -u +%Y-%m-%d)"
+          LAST_DAY="$(cat state/last_publish_day 2>/dev/null || echo none)"
+          BACKLOG="$(ls pending/*.json 2>/dev/null | wc -l | tr -d ' ')"
+          echo "DIAG: today=$TODAY last_publish_day=$LAST_DAY backlog=$BACKLOG"
+          if [ "$LAST_DAY" = "$TODAY" ]; then
+            echo "Already published today ($TODAY) — 1 short/day cap, skipping to protect reach."
             exit 0
           fi
           ENTRY="$(ls pending/*.json 2>/dev/null | sort | head -1)"
@@ -71,11 +75,13 @@ jobs:
           python3 -u pipeline/promote_cloud.py "$ENTRY" || PUBRC=$?
           rm -f pipeline/.env
           git config user.name "Ajay Singh Adhikari"
-          git config user.email "ajaysinghadhikari697@gmail.com"
+          git config user.email "181949270+Ajay-Singh-Adhikari@users.noreply.github.com"
           BN="$(basename "$ENTRY")"
           if [ "$PUBRC" = "0" ]; then
-            mkdir -p posted
+            mkdir -p posted state
             git mv "$ENTRY" "posted/$BN"
+            echo "$TODAY" > state/last_publish_day
+            git add state/last_publish_day
             MSG="Record published short ($BN)"
           else
             git add "$ENTRY"
