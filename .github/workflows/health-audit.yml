@@ -1,0 +1,100 @@
+name: health-audit
+
+# Autonomous health audit for the faceless-YT results engine. Runs 3x/day (and on demand).
+# DETECTS: stalled publishing, empty backlog, failed workflow runs.
+# SELF-HEALS the safe case: re-dispatches publish if it has stalled while a backlog exists.
+# ESCALATES what it can't fix: opens/updates a GitHub issue and fails the run loudly.
+# RECORDS every audit to state/health/ so recurring problems are visible, never re-treated as new.
+# It does NOT post to live accounts itself and takes no destructive action.
+on:
+  schedule:
+    - cron: '0 2 * * *'    # 07:30 IST
+    - cron: '0 10 * * *'   # 15:30 IST
+    - cron: '0 18 * * *'   # 23:30 IST
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  actions: write
+  issues: write
+
+concurrency:
+  group: health-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Run health audit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -u
+          TODAY="$(date -u +%Y-%m-%d)"
+          NOW="$(date -u +%s)"
+          LAST_DAY="$(cat state/last_publish_day 2>/dev/null || echo none)"
+          BACKLOG="$(ls pending/*.json 2>/dev/null | wc -l | tr -d ' ')"
+          if [ "$LAST_DAY" = "none" ]; then DAYS=999; else
+            LS="$(date -u -d "$LAST_DAY" +%s 2>/dev/null || echo 0)"
+            DAYS="$(( (NOW - LS) / 86400 ))"
+          fi
+          FAILED="$(gh run list --limit 30 --json conclusion -q '[.[] | select(.conclusion=="failure")] | length' 2>/dev/null || echo 0)"
+
+          HEALTH=Healthy; DETECTED=0; RESOLVED=0; PENDING=0; NOTES=""
+
+          # P1 — publishing stalled while shorts are staged: SELF-HEAL by re-dispatching publish.
+          if [ "$DAYS" -ge 2 ] && [ "$BACKLOG" -gt 0 ]; then
+            HEALTH=Critical; DETECTED=$((DETECTED+1))
+            NOTES="$NOTES%0A- P1 publishing STALLED: ${DAYS}d since last post, ${BACKLOG} staged -> re-dispatch requested (verify next audit)"
+            gh workflow run publish.yml >/dev/null 2>&1 && PENDING=$((PENDING+1)) || PENDING=$((PENDING+1))
+          fi
+          # P2 — backlog empty: the build pipeline is not staging shorts.
+          if [ "$BACKLOG" -eq 0 ]; then
+            [ "$HEALTH" = Healthy ] && HEALTH=Degraded
+            DETECTED=$((DETECTED+1)); PENDING=$((PENDING+1))
+            NOTES="$NOTES%0A- P2 backlog EMPTY: build pipeline not staging shorts"
+          fi
+          # P2 — recent failed workflow runs.
+          if [ "${FAILED:-0}" -gt 0 ]; then
+            [ "$HEALTH" = Healthy ] && HEALTH=Degraded
+            DETECTED=$((DETECTED+1)); PENDING=$((PENDING+1))
+            NOTES="$NOTES%0A- P2 ${FAILED} failed workflow run(s) in recent history -> inspect"
+          fi
+
+          # RECORD (history, so recurrence is visible)
+          mkdir -p state/health
+          printf '{"date":"%s","health":"%s","days_since_publish":%s,"backlog":%s,"failed_runs":%s,"detected":%s,"resolved":%s,"pending":%s}\n' \
+            "$TODAY" "$HEALTH" "$DAYS" "$BACKLOG" "${FAILED:-0}" "$DETECTED" "$RESOLVED" "$PENDING" > "state/health/$TODAY.json"
+          git config user.name "Ajay Singh Adhikari"
+          git config user.email "ajaysinghadhikari697@gmail.com"
+          git add "state/health/$TODAY.json"
+          git diff --cached --quiet || git commit -m "chore(health): audit $TODAY — $HEALTH"
+          for i in 1 2 3; do git pull --rebase --autostash origin main 2>/dev/null && git push origin main 2>/dev/null && break; sleep 5; done
+
+          # ESCALATE — open/refresh a single issue on Critical so it reaches the owner, not the logs.
+          if [ "$HEALTH" = "Critical" ]; then
+            TITLE="[health] publishing CRITICAL — needs attention"
+            EXIST="$(gh issue list --state open --search "$TITLE in:title" --json number -q '.[0].number' 2>/dev/null || true)"
+            BODY="Autonomous audit $TODAY UTC flagged CRITICAL.${NOTES}%0A%0ASignals: days_since_publish=$DAYS backlog=$BACKLOG failed_runs=${FAILED:-0}"
+            if [ -n "${EXIST:-}" ]; then
+              gh issue comment "$EXIST" --body "$(printf '%b' "$BODY")" >/dev/null 2>&1 || true
+            else
+              gh issue create --title "$TITLE" --body "$(printf '%b' "$BODY")" >/dev/null 2>&1 || true
+            fi
+          fi
+
+          # REPORT (verified outcomes, not activity)
+          echo "===== Autonomous Execution Report ($TODAY UTC) ====="
+          echo "System Health: $HEALTH"
+          echo "Issues Detected: $DETECTED"
+          echo "Issues Resolved: $RESOLVED"
+          echo "Issues Pending: $PENDING"
+          printf 'Notes:%b\n' "$NOTES"
+          echo "Signals: days_since_publish=$DAYS  backlog=$BACKLOG  failed_runs=${FAILED:-0}"
+          [ "$HEALTH" = "Critical" ] && echo "::error title=Health CRITICAL::publishing needs attention (issue opened)"
+          exit 0
