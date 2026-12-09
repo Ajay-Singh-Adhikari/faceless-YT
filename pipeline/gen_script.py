@@ -164,6 +164,18 @@ science/body/nature, and counterintuitive facts. Write ONE complete short script
 {topic_line}
 {targets_block}{signal_block}
 
+DISTRIBUTION MODEL — build to these, they DECIDE reach (from the channel's validated algorithm model):
+- RETENTION IS #1. Shorts reach is gated by viewed-vs-swiped and average % viewed. Win the swipe bet
+  in the first second (line 1 + its visual) and HOLD every second after — any slack line is a swipe.
+- ONE OPEN LOOP. Line 1 opens a curiosity gap that is paid off ONLY in the final line, so viewers must
+  watch to the end (and rewatch to catch it). Never resolve the mystery early.
+- ESCALATE, ZERO FILLER. Every line raises the stakes or adds a new turn; cut anything that merely restates.
+- ONE SHARE TRIGGER. Include exactly one beat so surprising or useful that a viewer SENDS it to a friend
+  (shares/sends amplify reach hardest). Make that one line quotable on its own.
+- TRUE PAYOFF. The hook's promise MUST be delivered — a fake/clickbait hook earns swipe-aways and
+  "not interested", which SUPPRESS future reach. Honest and faithful, always.
+- 100% ORIGINAL words and visuals (originality gates recommendation eligibility) — adapt ideas, never copy phrasing.
+
 HARD RULES (breaking any = rejected):
 - Hinglish, spoken casual Delhi style. For EACH line give FOUR fields:
   - "text": the line in Roman Hinglish (what it sounds like), e.g. "Neend mein dimaag safai karta hai."
