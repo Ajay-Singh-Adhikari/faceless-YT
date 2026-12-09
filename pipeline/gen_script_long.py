@@ -49,6 +49,16 @@ Write PART 1 of 2 — about {LINES_PER_CHUNK} lines: a scroll-stopping opening h
 curse / a hidden reason the viewer must know), then the setup and rising action. End mid-story;
 Part 2 will finish it. Keep every line one short spoken sentence (~3-5s), vivid and emotional.
 
+DISTRIBUTION MODEL — build to these, they decide reach (validated algorithm model):
+- RETENTION-FIRST: the first 3 lines must make leaving feel like a loss; sustain tension so average
+  view duration stays high across the whole runtime — the single biggest driver of long-form reach.
+- ONE BIG OPEN LOOP opened in line 1 (a question the viewer needs answered) that only resolves at the
+  very end; seed smaller loops between beats so no stretch goes flat. Never satisfy the main loop early.
+- ZERO FILLER: every line advances the story or raises stakes; cut anything that merely restates.
+- ONE SHARE-WORTHY REVELATION mid-story — a fact/twist so striking a viewer wants to send it on.
+- TRUE PAYOFF: the opening promise must be delivered faithfully (a fake hook earns drop-off that
+  suppresses future reach). 100% original wording.
+
 {_schema_note()}
 
 Never use the words "AI", "artificial intelligence", or "faceless". Devanagari must be correct.
