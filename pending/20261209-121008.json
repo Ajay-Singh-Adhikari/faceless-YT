@@ -1,0 +1,79 @@
+{
+  "created": "2026-12-09T12:10:55+0000",
+  "status": "pending_review",
+  "title": "Pyaaz kaatate hi aankhon se aansoo kyun nikalne lagte hain #Shorts",
+  "video_url": "https://github.com/Ajay-Singh-Adhikari/faceless-YT/releases/download/staged-media/20261209-121008-4k.mp4",
+  "video_url_sd": "https://github.com/Ajay-Singh-Adhikari/faceless-YT/releases/download/staged-media/20261209-121008-1080.mp4",
+  "cover_url": "https://github.com/Ajay-Singh-Adhikari/faceless-YT/releases/download/staged-media/20261209-121008-cover.jpg",
+  "assets": {
+    "host": "gh_release",
+    "repo": "Ajay-Singh-Adhikari/faceless-YT",
+    "tag": "staged-media",
+    "a4k": "20261209-121008-4k.mp4",
+    "a1080": "20261209-121008-1080.mp4",
+    "acover": "20261209-121008-cover.jpg"
+  },
+  "youtube": {
+    "title": "Pyaaz kaatate hi aankhon se aansoo kyun nikalne lagte hain #Shorts",
+    "description": "Pyaaz kaatate hi aankhon se aansoo kyun nikalne lagte hain?\n\nAise hi aur bhi hairan karne wale facts ke liye follow karo.\n\n#aankhon #jhanjhat #phat #amino #gas #udkar #acid #glands",
+    "tags": [
+      "aankhon",
+      "jhanjhat",
+      "phat",
+      "amino",
+      "gas",
+      "udkar",
+      "acid",
+      "glands",
+      "defense",
+      "facts",
+      "shorts",
+      "hindi",
+      "kyahotahai",
+      "didyouknow",
+      "gyan",
+      "amazingfacts"
+    ],
+    "privacy": "public",
+    "category_id": "24",
+    "language": "hi",
+    "video": "video.mp4",
+    "cover": "cover.jpg"
+  },
+  "instagram": {
+    "caption": "Pyaaz kaatate hi aankhon se aansoo kyun nikalne lagte hain?\n\n#aankhon #jhanjhat #phat #amino #gas #udkar #acid #glands #defense #facts #shorts #hindi",
+    "hashtags": [
+      "#aankhon",
+      "#jhanjhat",
+      "#phat",
+      "#amino",
+      "#gas",
+      "#udkar",
+      "#acid",
+      "#glands",
+      "#defense",
+      "#facts",
+      "#shorts",
+      "#hindi"
+    ],
+    "video": "video.mp4",
+    "cover": "cover.jpg",
+    "thumb_offset": 2000
+  },
+  "facebook": {
+    "title": "Pyaaz kaatate hi aankhon se aansoo kyun nikalne lagte hain",
+    "description": "Pyaaz kaatate hi aankhon se aansoo kyun nikalne lagte hain?\n\nAise hi aur bhi hairan karne wale facts ke liye follow karo.\n\n#aankhon #jhanjhat #phat #amino #gas #udkar #acid #glands",
+    "hashtags": [
+      "#aankhon",
+      "#jhanjhat",
+      "#phat",
+      "#amino",
+      "#gas",
+      "#udkar",
+      "#acid",
+      "#glands"
+    ],
+    "video": "video.mp4",
+    "cover": "cover.jpg"
+  }
+}
