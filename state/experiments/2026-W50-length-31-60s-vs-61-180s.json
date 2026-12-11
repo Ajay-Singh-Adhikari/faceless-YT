@@ -5,10 +5,10 @@
   "variant": "31-60s",
   "control": "61-180s",
   "metric": "views_per_day",
-  "started_on": "2026-12-10",
+  "started_on": "2026-12-11",
   "min_samples": 10,
-  "samples_variant": 85,
-  "samples_control": 18,
+  "samples_variant": 86,
+  "samples_control": 19,
   "status": "gathering",
   "confidence": "low",
   "notes": "seeded cross-sectionally; confirm prospectively by publishing matched pairs."
