@@ -120,3 +120,12 @@ Do not judge by views alone.
   - lean publish-day -> 'Sat' (n=12, 2.07 views/day, low confidence) — directional, confirm prospectively.
   - lean publish-time -> 'afternoon 12-17' (n=54, 1.15 views/day, medium confidence) — directional, confirm prospectively.
 - Note: Composite and most scores are intentionally sparse: the system has 7 metrics snapshot(s) over 0 week(s). Trends need >= 2 snapshots; experiment verdicts need >= 2 weeks of post-seed observations. Nothing here is fabricated to fill a gap.
+
+### Learning loop — 2026-W50 (2026-12-12)
+- History: 8 snapshot(s) over 1w, 122 videos. Trends-ready: True; experiment-verdict-ready: False.
+- Scores — execution_reliability=None · prediction_accuracy=None · experiment_success=None · evidence_quality=0.75 · composite=0.75.
+- Tuning deltas:
+  - lean length -> '31-60s' (n=87, 1.0 views/day, medium confidence) — directional, confirm prospectively.
+  - lean publish-day -> 'Sat' (n=13, 1.75 views/day, low confidence) — directional, confirm prospectively.
+  - lean publish-time -> 'afternoon 12-17' (n=54, 1.1 views/day, medium confidence) — directional, confirm prospectively.
+- Note: Composite and most scores are intentionally sparse: the system has 8 metrics snapshot(s) over 1 week(s). Trends need >= 2 snapshots; experiment verdicts need >= 2 weeks of post-seed observations. Nothing here is fabricated to fill a gap.
