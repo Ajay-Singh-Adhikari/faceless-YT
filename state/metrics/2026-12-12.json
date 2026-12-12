@@ -1,6 +1,6 @@
 {
   "date": "2026-12-12",
-  "pulled_at": "2026-12-12T00:57:55",
+  "pulled_at": "2026-12-12T19:05:21",
   "window_days": 28,
   "window": {
     "start": "2026-11-14",
@@ -9,8 +9,8 @@
   "channel": {
     "title": "Addy_Creates",
     "subs": "27",
-    "total_videos": "106",
-    "lifetime_views": "22426",
+    "total_videos": "107",
+    "lifetime_views": "22436",
     "window": {
       "views": 5571,
       "estimatedMinutesWatched": 1034,
@@ -22,7 +22,7 @@
     },
     "split": {
       "shorts": {
-        "views": 5571,
+        "views": 5569,
         "estimated_minutes": 1031
       },
       "videoOnDemand": {
@@ -32,6 +32,27 @@
     }
   },
   "videos": [
+    {
+      "video_id": "u4GnXpVb0ng",
+      "title": "Pyaaz kaatate hi aankhon se aansoo kyun nikalne lagte hain #Shorts",
+      "published_at": "2026-12-12T04:25:27Z",
+      "duration_s": 52,
+      "content_type": "SHORTS",
+      "metric_date": "2026-12-12",
+      "metrics": {
+        "views": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      "error": null,
+      "retention": [],
+      "traffic": []
+    },
     {
       "video_id": "1YScqzIissE",
       "title": "Kya aap jaante hain ki Agni Dev Bhagwan Shri Krishna ke ek hisse ko kabhi jala nahi\u2026",
@@ -5462,7 +5483,6 @@
         "views": 26,
         "estimatedMinutesWatched": 4,
         "averageViewDuration": 21,
-        "averageViewPercentage": 43.2,
         "subscribersGained": 0,
         "subscribersLost": 0,
         "likes": 0,
@@ -5498,25 +5518,6 @@
       "metric_date": "2026-12-12",
       "metrics": {
         "views": 2,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      "error": null
-    },
-    {
-      "video_id": "iVXAPCNmZj0",
-      "title": "Ek ladki ko zinda deewar mein chunwa diya gaya \u2014 sirf ek shehzaade se mohabbat ki saza \ud83d\udd6f\ufe0f",
-      "published_at": "2026-11-18T12:57:11Z",
-      "duration_s": 65,
-      "content_type": "SHORTS",
-      "metric_date": "2026-12-12",
-      "metrics": {
-        "views": 0,
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 0,
         "averageViewPercentage": 0,
@@ -5577,6 +5578,25 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 17,
         "averageViewPercentage": 32.7,
+        "subscribersGained": 0,
+        "subscribersLost": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      "error": null
+    },
+    {
+      "video_id": "V7xsceDFuHA",
+      "title": "Parashuram Amar Kyun Hain? \ud83e\ude93 Kalki Ka Intezaar | 8 Chiranjeevi",
+      "published_at": "2026-11-17T18:28:07Z",
+      "duration_s": 72,
+      "content_type": "SHORTS",
+      "metric_date": "2026-12-12",
+      "metrics": {
+        "views": 2,
+        "estimatedMinutesWatched": 1,
+        "averageViewDuration": 72,
+        "averageViewPercentage": 101.10999999999999,
         "subscribersGained": 0,
         "subscribersLost": 0,
         "likes": 0,
