@@ -1,0 +1,81 @@
+{
+  "created": "2026-12-13T05:10:06+0000",
+  "status": "pending_review",
+  "title": "Krishna ne Mahabharat mein apni sabse badi pratigya khud tod di thi #Shorts",
+  "video_url": "https://github.com/Ajay-Singh-Adhikari/faceless-YT/releases/download/staged-media/20261213-050905-4k.mp4",
+  "video_url_sd": "https://github.com/Ajay-Singh-Adhikari/faceless-YT/releases/download/staged-media/20261213-050905-1080.mp4",
+  "cover_url": "https://github.com/Ajay-Singh-Adhikari/faceless-YT/releases/download/staged-media/20261213-050905-cover.jpg",
+  "assets": {
+    "host": "gh_release",
+    "repo": "Ajay-Singh-Adhikari/faceless-YT",
+    "tag": "staged-media",
+    "a4k": "20261213-050905-4k.mp4",
+    "a1080": "20261213-050905-1080.mp4",
+    "acover": "20261213-050905-cover.jpg"
+  },
+  "youtube": {
+    "title": "Krishna ne Mahabharat mein apni sabse badi pratigya khud tod di thi #Shorts",
+    "description": "Krishna ne Mahabharat mein apni sabse badi pratigya khud tod di thi.\n\nAisi hi anokhi pauranik kathaon ke liye follow zaroor karein.\n\n#pratigya #nahi #tabaahi #pran #jhijhak #kood #pahiya #chakra",
+    "tags": [
+      "pratigya",
+      "nahi",
+      "tabaahi",
+      "pran",
+      "jhijhak",
+      "kood",
+      "pahiya",
+      "chakra",
+      "haar",
+      "prem",
+      "karein",
+      "shorts",
+      "facts",
+      "hindi",
+      "kyahotahai",
+      "didyouknow",
+      "gyan",
+      "amazingfacts"
+    ],
+    "privacy": "public",
+    "category_id": "24",
+    "language": "hi",
+    "video": "video.mp4",
+    "cover": "cover.jpg"
+  },
+  "instagram": {
+    "caption": "Krishna ne Mahabharat mein apni sabse badi pratigya khud tod di thi.\n\n#pratigya #nahi #tabaahi #pran #jhijhak #kood #pahiya #chakra #haar #prem #karein #shorts",
+    "hashtags": [
+      "#pratigya",
+      "#nahi",
+      "#tabaahi",
+      "#pran",
+      "#jhijhak",
+      "#kood",
+      "#pahiya",
+      "#chakra",
+      "#haar",
+      "#prem",
+      "#karein",
+      "#shorts"
+    ],
+    "video": "video.mp4",
+    "cover": "cover.jpg",
+    "thumb_offset": 2000
+  },
+  "facebook": {
+    "title": "Krishna ne Mahabharat mein apni sabse badi pratigya khud tod di thi",
+    "description": "Krishna ne Mahabharat mein apni sabse badi pratigya khud tod di thi.\n\nAisi hi anokhi pauranik kathaon ke liye follow zaroor karein.\n\n#pratigya #nahi #tabaahi #pran #jhijhak #kood #pahiya #chakra",
+    "hashtags": [
+      "#pratigya",
+      "#nahi",
+      "#tabaahi",
+      "#pran",
+      "#jhijhak",
+      "#kood",
+      "#pahiya",
+      "#chakra"
+    ],
+    "video": "video.mp4",
+    "cover": "cover.jpg"
+  }
+}
