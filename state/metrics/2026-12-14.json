@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "pulled_at": "2026-12-14T02:50:57",
+  "pulled_at": "2026-12-14T20:11:21",
   "window_days": 28,
   "window": {
     "start": "2026-11-16",
@@ -10,10 +10,10 @@
     "title": "Addy_Creates",
     "subs": "27",
     "total_videos": "111",
-    "lifetime_views": "22449",
+    "lifetime_views": "22454",
     "window": {
-      "views": 4413,
-      "estimatedMinutesWatched": 784,
+      "views": 4425,
+      "estimatedMinutesWatched": 789,
       "averageViewDuration": 25,
       "subscribersGained": 4,
       "subscribersLost": 3,
@@ -22,12 +22,12 @@
     },
     "split": {
       "shorts": {
-        "views": 4409,
-        "estimated_minutes": 781
+        "views": 4415,
+        "estimated_minutes": 783
       },
       "videoOnDemand": {
-        "views": 4,
-        "estimated_minutes": 3
+        "views": 10,
+        "estimated_minutes": 6
       }
     }
   },
@@ -103,10 +103,10 @@
       "content_type": "VIDEO_ON_DEMAND",
       "metric_date": "2026-12-14",
       "metrics": {
-        "views": 0,
+        "views": 3,
         "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
+        "averageViewDuration": 2,
+        "averageViewPercentage": 0.38,
         "subscribersGained": 0,
         "subscribersLost": 0,
         "likes": 0,
@@ -114,7 +114,13 @@
       },
       "error": null,
       "retention": [],
-      "traffic": []
+      "traffic": [
+        {
+          "source_type": "RELATED_VIDEO",
+          "views": 3,
+          "estimated_minutes": 0
+        }
+      ]
     },
     {
       "video_id": "u4GnXpVb0ng",
@@ -124,10 +130,10 @@
       "content_type": "SHORTS",
       "metric_date": "2026-12-14",
       "metrics": {
-        "views": 0,
+        "views": 1,
         "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
+        "averageViewDuration": 15,
+        "averageViewPercentage": 30.380000000000003,
         "subscribersGained": 0,
         "subscribersLost": 0,
         "likes": 0,
@@ -135,7 +141,13 @@
       },
       "error": null,
       "retention": [],
-      "traffic": []
+      "traffic": [
+        {
+          "source_type": "SHORTS",
+          "views": 1,
+          "estimated_minutes": 0
+        }
+      ]
     },
     {
       "video_id": "1YScqzIissE",
@@ -193,10 +205,10 @@
       "content_type": "VIDEO_ON_DEMAND",
       "metric_date": "2026-12-14",
       "metrics": {
-        "views": 0,
+        "views": 1,
         "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
+        "averageViewDuration": 4,
+        "averageViewPercentage": 0.8699999999999999,
         "subscribersGained": 0,
         "subscribersLost": 0,
         "likes": 0,
@@ -204,7 +216,13 @@
       },
       "error": null,
       "retention": [],
-      "traffic": []
+      "traffic": [
+        {
+          "source_type": "RELATED_VIDEO",
+          "views": 1,
+          "estimated_minutes": 0
+        }
+      ]
     },
     {
       "video_id": "OZxlXh4qn24",
@@ -241,10 +259,10 @@
       "content_type": "VIDEO_ON_DEMAND",
       "metric_date": "2026-12-14",
       "metrics": {
-        "views": 4,
-        "estimatedMinutesWatched": 3,
-        "averageViewDuration": 48,
-        "averageViewPercentage": 16.09,
+        "views": 6,
+        "estimatedMinutesWatched": 5,
+        "averageViewDuration": 55,
+        "averageViewPercentage": 18.35,
         "subscribersGained": 0,
         "subscribersLost": 0,
         "likes": 0,
@@ -255,8 +273,8 @@
       "traffic": [
         {
           "source_type": "RELATED_VIDEO",
-          "views": 3,
-          "estimated_minutes": 2
+          "views": 5,
+          "estimated_minutes": 5
         },
         {
           "source_type": "YT_OTHER_PAGE",
