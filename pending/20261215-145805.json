@@ -1,0 +1,79 @@
+{
+  "created": "2026-12-15T14:58:43+0000",
+  "status": "pending_review",
+  "title": "Aapka dimaag aapke jabde ki asli taqat ko lock karke rakhta hai #Shorts",
+  "video_url": "https://github.com/Ajay-Singh-Adhikari/faceless-YT/releases/download/staged-media/20261215-145805-4k.mp4",
+  "video_url_sd": "https://github.com/Ajay-Singh-Adhikari/faceless-YT/releases/download/staged-media/20261215-145805-1080.mp4",
+  "cover_url": "https://github.com/Ajay-Singh-Adhikari/faceless-YT/releases/download/staged-media/20261215-145805-cover.jpg",
+  "assets": {
+    "host": "gh_release",
+    "repo": "Ajay-Singh-Adhikari/faceless-YT",
+    "tag": "staged-media",
+    "a4k": "20261215-145805-4k.mp4",
+    "a1080": "20261215-145805-1080.mp4",
+    "acover": "20261215-145805-cover.jpg"
+  },
+  "youtube": {
+    "title": "Aapka dimaag aapke jabde ki asli taqat ko lock karke rakhta hai #Shorts",
+    "description": "Aapka dimaag aapke jabde ki asli taqat ko lock karke rakhta hai.\n\nAise aur hairan karne wale secrets ke liye follow kar lo.\n\n#taqat #percent #majboot #kilo #daant #fuse #limit #bacha",
+    "tags": [
+      "taqat",
+      "percent",
+      "majboot",
+      "kilo",
+      "daant",
+      "fuse",
+      "limit",
+      "bacha",
+      "karo",
+      "shorts",
+      "facts",
+      "hindi",
+      "kyahotahai",
+      "didyouknow",
+      "gyan",
+      "amazingfacts"
+    ],
+    "privacy": "public",
+    "category_id": "24",
+    "language": "hi",
+    "video": "video.mp4",
+    "cover": "cover.jpg"
+  },
+  "instagram": {
+    "caption": "Aapka dimaag aapke jabde ki asli taqat ko lock karke rakhta hai.\n\n#taqat #percent #majboot #kilo #daant #fuse #limit #bacha #karo #shorts #facts #hindi",
+    "hashtags": [
+      "#taqat",
+      "#percent",
+      "#majboot",
+      "#kilo",
+      "#daant",
+      "#fuse",
+      "#limit",
+      "#bacha",
+      "#karo",
+      "#shorts",
+      "#facts",
+      "#hindi"
+    ],
+    "video": "video.mp4",
+    "cover": "cover.jpg",
+    "thumb_offset": 2000
+  },
+  "facebook": {
+    "title": "Aapka dimaag aapke jabde ki asli taqat ko lock karke rakhta hai",
+    "description": "Aapka dimaag aapke jabde ki asli taqat ko lock karke rakhta hai.\n\nAise aur hairan karne wale secrets ke liye follow kar lo.\n\n#taqat #percent #majboot #kilo #daant #fuse #limit #bacha",
+    "hashtags": [
+      "#taqat",
+      "#percent",
+      "#majboot",
+      "#kilo",
+      "#daant",
+      "#fuse",
+      "#limit",
+      "#bacha"
+    ],
+    "video": "video.mp4",
+    "cover": "cover.jpg"
+  }
+}
