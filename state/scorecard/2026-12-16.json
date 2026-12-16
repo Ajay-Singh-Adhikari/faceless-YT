@@ -1,10 +1,10 @@
 {
   "week": "2026-W51",
-  "generated_at": "2026-12-16T09:02:27",
+  "generated_at": "2026-12-16T20:31:47",
   "history": {
     "snapshots": 12,
     "span_weeks": 1,
-    "videos": 140,
+    "videos": 142,
     "enough_for_trends": true,
     "enough_for_experiment_verdicts": false
   },
@@ -74,18 +74,16 @@
       "status": "gathering",
       "powered": true,
       "samples_variant": 92,
-      "samples_control": 23,
+      "samples_control": 24,
       "post_seed_snapshots": 0,
       "age_weeks": 0,
       "stalled": false,
       "note": "needs 10 post-seed snapshots to resolve (have 0)"
     }
   ],
-  "experiments_resolved_this_run": [
-    "state/experiments/2026-W49-length-31-60s-vs-61-180s.json"
-  ],
+  "experiments_resolved_this_run": [],
   "tuning_deltas": [
-    "lean length -> '31-60s' (n=92, 0.81 views/day, medium confidence) \u2014 directional, confirm prospectively.",
+    "lean length -> '31-60s' (n=92, 0.86 views/day, medium confidence) \u2014 directional, confirm prospectively.",
     "lean publish-day -> 'Sat' (n=14, 1.18 views/day, low confidence) \u2014 directional, confirm prospectively.",
     "lean publish-time -> 'afternoon 12-17' (n=55, 0.93 views/day, medium confidence) \u2014 directional, confirm prospectively."
   ],

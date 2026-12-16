@@ -1,6 +1,6 @@
 {
   "date": "2026-12-16",
-  "pulled_at": "2026-12-16T09:02:27",
+  "pulled_at": "2026-12-16T20:31:47",
   "window_days": 28,
   "window": {
     "start": "2026-11-18",
@@ -9,11 +9,11 @@
   "channel": {
     "title": "Addy_Creates",
     "subs": "27",
-    "total_videos": "115",
-    "lifetime_views": "22465",
+    "total_videos": "116",
+    "lifetime_views": "22469",
     "window": {
-      "views": 4012,
-      "estimatedMinutesWatched": 725,
+      "views": 4017,
+      "estimatedMinutesWatched": 726,
       "averageViewDuration": 26,
       "subscribersGained": 2,
       "subscribersLost": 2,
@@ -22,16 +22,37 @@
     },
     "split": {
       "shorts": {
-        "views": 4000,
+        "views": 4004,
         "estimated_minutes": 714
       },
       "videoOnDemand": {
-        "views": 12,
+        "views": 13,
         "estimated_minutes": 11
       }
     }
   },
   "videos": [
+    {
+      "video_id": "7dOHmuzdUeU",
+      "title": "Kya aap jaante hain Bhagwan Krishna ne yudh bhoomi se bhagkar ek aisa raaz chhupaya\u2026",
+      "published_at": "2026-12-16T17:39:09Z",
+      "duration_s": 677,
+      "content_type": "VIDEO_ON_DEMAND",
+      "metric_date": "2026-12-16",
+      "metrics": {
+        "views": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      "error": null,
+      "retention": [],
+      "traffic": []
+    },
     {
       "video_id": "2XQkB4A1QXg",
       "title": "Krishna ne Mahabharat mein apni sabse badi pratigya khud tod di thi #Shorts",
@@ -103,10 +124,10 @@
       "content_type": "VIDEO_ON_DEMAND",
       "metric_date": "2026-12-16",
       "metrics": {
-        "views": 0,
+        "views": 1,
         "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
+        "averageViewDuration": 18,
+        "averageViewPercentage": 3.18,
         "subscribersGained": 0,
         "subscribersLost": 0,
         "likes": 0,
@@ -114,7 +135,13 @@
       },
       "error": null,
       "retention": [],
-      "traffic": []
+      "traffic": [
+        {
+          "source_type": "RELATED_VIDEO",
+          "views": 1,
+          "estimated_minutes": 0
+        }
+      ]
     },
     {
       "video_id": "e_zkX4abSos",
@@ -124,10 +151,10 @@
       "content_type": "SHORTS",
       "metric_date": "2026-12-16",
       "metrics": {
-        "views": 0,
+        "views": 3,
         "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
+        "averageViewDuration": 7,
+        "averageViewPercentage": 13.209999999999999,
         "subscribersGained": 0,
         "subscribersLost": 0,
         "likes": 0,
@@ -135,7 +162,18 @@
       },
       "error": null,
       "retention": [],
-      "traffic": []
+      "traffic": [
+        {
+          "source_type": "SHORTS",
+          "views": 2,
+          "estimated_minutes": 0
+        },
+        {
+          "source_type": "YT_SEARCH",
+          "views": 1,
+          "estimated_minutes": 0
+        }
+      ]
     },
     {
       "video_id": "eFuHFC__oqU",
@@ -6153,6 +6191,25 @@
         "estimatedMinutesWatched": 2,
         "averageViewDuration": 15,
         "averageViewPercentage": 26.99,
+        "subscribersGained": 0,
+        "subscribersLost": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      "error": null
+    },
+    {
+      "video_id": "ekMSuo5rIvo",
+      "title": "Mahabali \u2014 Jiske Aage Bhagwan Khud Bhikhari Bane \ud83d\ude4f | 8 Chiranjeevi",
+      "published_at": "2026-11-18T05:50:29Z",
+      "duration_s": 67,
+      "content_type": "SHORTS",
+      "metric_date": "2026-12-16",
+      "metrics": {
+        "views": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
         "subscribersGained": 0,
         "subscribersLost": 0,
         "likes": 0,

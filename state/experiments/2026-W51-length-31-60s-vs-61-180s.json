@@ -8,7 +8,7 @@
   "started_on": "2026-12-16",
   "min_samples": 10,
   "samples_variant": 92,
-  "samples_control": 23,
+  "samples_control": 24,
   "status": "gathering",
   "confidence": "low",
   "notes": "seeded cross-sectionally; confirm prospectively by publishing matched pairs."
