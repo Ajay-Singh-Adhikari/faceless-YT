@@ -9,7 +9,9 @@
   "min_samples": 10,
   "samples_variant": 73,
   "samples_control": 16,
-  "status": "gathering",
+  "status": "resolved",
   "confidence": "low",
-  "notes": "seeded cross-sectionally; confirm prospectively by publishing matched pairs."
+  "notes": "seeded cross-sectionally; confirm prospectively by publishing matched pairs.",
+  "resolved_on": "2026-12-16",
+  "outcome": "see weekly analysis for the arm comparison"
 }
