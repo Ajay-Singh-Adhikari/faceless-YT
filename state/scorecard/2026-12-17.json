@@ -1,10 +1,10 @@
 {
   "week": "2026-W51",
-  "generated_at": "2026-12-17T10:40:58",
+  "generated_at": "2026-12-17T17:25:18",
   "history": {
     "snapshots": 13,
     "span_weeks": 1,
-    "videos": 143,
+    "videos": 144,
     "enough_for_trends": true,
     "enough_for_experiment_verdicts": false
   },

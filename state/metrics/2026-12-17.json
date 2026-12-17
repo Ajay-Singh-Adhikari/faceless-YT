@@ -1,6 +1,6 @@
 {
   "date": "2026-12-17",
-  "pulled_at": "2026-12-17T10:40:58",
+  "pulled_at": "2026-12-17T17:25:17",
   "window_days": 28,
   "window": {
     "start": "2026-11-19",
@@ -9,7 +9,7 @@
   "channel": {
     "title": "Addy_Creates",
     "subs": "27",
-    "total_videos": "117",
+    "total_videos": "118",
     "lifetime_views": "22475",
     "window": {
       "views": 3915,
@@ -32,6 +32,27 @@
     }
   },
   "videos": [
+    {
+      "video_id": "gelRGnDzR6I",
+      "title": "Kya aapko pata hai Kurukshetra ka yuddh asal mein Mahabharat se laakhon saal pehle\u2026",
+      "published_at": "2026-12-17T13:04:59Z",
+      "duration_s": 521,
+      "content_type": "VIDEO_ON_DEMAND",
+      "metric_date": "2026-12-17",
+      "metrics": {
+        "views": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      "error": null,
+      "retention": [],
+      "traffic": []
+    },
     {
       "video_id": "-snQokfnkwc",
       "title": "Pyaaz kaatate hi aankhon se aasu kyun nikal aate hain #Shorts",
@@ -76,7 +97,7 @@
     },
     {
       "video_id": "2XQkB4A1QXg",
-      "title": "Krishna ne Mahabharat mein apni sabse badi pratigya khud tod di thi #Shorts",
+      "title": "Deleted video",
       "published_at": "2026-12-16T05:08:58Z",
       "duration_s": 68,
       "content_type": "SHORTS",
@@ -166,7 +187,7 @@
     },
     {
       "video_id": "e_zkX4abSos",
-      "title": "Kaatne par pyaaz aansu kyun nikalwati hai #Shorts",
+      "title": "Deleted video",
       "published_at": "2026-12-14T02:36:50Z",
       "duration_s": 53,
       "content_type": "SHORTS",
@@ -198,7 +219,7 @@
     },
     {
       "video_id": "eFuHFC__oqU",
-      "title": "Kya aap jaante hain ki brahmaand me ek aisa baalak bhi hua, jiske aage Shani Dev ko\u2026",
+      "title": "Deleted video",
       "published_at": "2026-12-13T21:16:04Z",
       "duration_s": 571,
       "content_type": "VIDEO_ON_DEMAND",
@@ -219,7 +240,7 @@
     },
     {
       "video_id": "RSDdYd6jfT4",
-      "title": "Bistar par achanak girne ka jhatka aapka dimaag jaan-boojh kar deta hai #Shorts",
+      "title": "Deleted video",
       "published_at": "2026-12-13T03:06:15Z",
       "duration_s": 70,
       "content_type": "SHORTS",
@@ -240,7 +261,7 @@
     },
     {
       "video_id": "9zLqSTDOdM4",
-      "title": "Kya aap jaante hain ki ek baar swayam Mahadev ne brahmand ke sabse krodhit rishi ko\u2026",
+      "title": "Deleted video",
       "published_at": "2026-12-12T21:54:40Z",
       "duration_s": 645,
       "content_type": "VIDEO_ON_DEMAND",
@@ -272,7 +293,7 @@
     },
     {
       "video_id": "u4GnXpVb0ng",
-      "title": "Pyaaz kaatate hi aankhon se aansoo kyun nikalne lagte hain #Shorts",
+      "title": "Deleted video",
       "published_at": "2026-12-12T04:25:27Z",
       "duration_s": 52,
       "content_type": "SHORTS",
@@ -299,7 +320,7 @@
     },
     {
       "video_id": "1YScqzIissE",
-      "title": "Kya aap jaante hain ki Agni Dev Bhagwan Shri Krishna ke ek hisse ko kabhi jala nahi\u2026",
+      "title": "Deleted video",
       "published_at": "2026-12-11T22:53:41Z",
       "duration_s": 536,
       "content_type": "VIDEO_ON_DEMAND",
@@ -320,7 +341,7 @@
     },
     {
       "video_id": "SRPdB-71myM",
-      "title": "Khujli mitane ke liye dimaag sharir ko jaan-boojh kar dard deta hai #Shorts",
+      "title": "Deleted video",
       "published_at": "2026-12-11T04:35:22Z",
       "duration_s": 60,
       "content_type": "SHORTS",
@@ -347,7 +368,7 @@
     },
     {
       "video_id": "u0s7bxKv3DY",
-      "title": "Kya aapne kabhi socha hai ki Bhagwan Vishnu ka Sudarshana Chakra ek mahan rishi ke\u2026",
+      "title": "Deleted video",
       "published_at": "2026-12-10T22:09:13Z",
       "duration_s": 561,
       "content_type": "VIDEO_ON_DEMAND",
@@ -374,7 +395,7 @@
     },
     {
       "video_id": "OZxlXh4qn24",
-      "title": "Khushi aur dukh ke aansu microscope mein bilkul alag dikhte hain #Shorts",
+      "title": "Deleted video",
       "published_at": "2026-12-10T01:43:32Z",
       "duration_s": 60,
       "content_type": "SHORTS",
@@ -383,6 +404,7 @@
         "views": 6,
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 0,
+        "averageViewPercentage": 0,
         "subscribersGained": 0,
         "subscribersLost": 0,
         "likes": 0,
@@ -400,7 +422,7 @@
     },
     {
       "video_id": "OtLXMebW55E",
-      "title": "Kya aapko pata hai ki agar Shiv apni jata na kholte, toh aaj poori dharti paani mein\u2026",
+      "title": "Deleted video",
       "published_at": "2026-12-09T19:36:20Z",
       "duration_s": 302,
       "content_type": "VIDEO_ON_DEMAND",
@@ -432,7 +454,7 @@
     },
     {
       "video_id": "k56Jpym0O-Q",
-      "title": "Sabse nidar yoddha 41 jungein jeeta \u2014 par apne pyaar ki jung haar gaya \u2694\ufe0f",
+      "title": "Deleted video",
       "published_at": "2026-12-09T11:03:24Z",
       "duration_s": 64,
       "content_type": "SHORTS",
@@ -501,7 +523,7 @@
     },
     {
       "video_id": "IpectTVbtjE",
-      "title": "Space mein bina helmet ke saans rokna sabse badi galti hai #Shorts",
+      "title": "Deleted video",
       "published_at": "2026-12-07T13:56:22Z",
       "duration_s": 42,
       "content_type": "SHORTS",
@@ -1044,7 +1066,7 @@
     },
     {
       "video_id": "wuoD9rihUhk",
-      "title": "Ice cream jaldi khane par dimaag achanak jamne lagta hai #Shorts",
+      "title": "Deleted video",
       "published_at": "2026-12-07T11:30:16Z",
       "duration_s": 54,
       "content_type": "SHORTS",
@@ -1076,7 +1098,7 @@
     },
     {
       "video_id": "c-eqi8JakYI",
-      "title": "Kya Bhagwan ko bhi marna padta hai",
+      "title": "Deleted video",
       "published_at": "2026-12-07T05:59:54Z",
       "duration_s": 241,
       "content_type": "VIDEO_ON_DEMAND",
@@ -1097,7 +1119,7 @@
     },
     {
       "video_id": "WZmXkAVH5wY",
-      "title": "Samundar ke andar chhipe Ram Setu ne science ko bhi hairan kar diya #Shorts",
+      "title": "Deleted video",
       "published_at": "2026-12-07T05:58:15Z",
       "duration_s": 52,
       "content_type": "SHORTS",
@@ -1635,7 +1657,7 @@
     },
     {
       "video_id": "E3WKDn22-Io",
-      "title": "Thandi cheez khaate hi achanak sir kyun phatne lagta hai #Shorts",
+      "title": "Deleted video",
       "published_at": "2026-12-06T15:04:44Z",
       "duration_s": 37,
       "content_type": "SHORTS",
@@ -2133,7 +2155,7 @@
     },
     {
       "video_id": "_JII01rdgO0",
-      "title": "Agnidev ne Sita ko bina kharonch ke agni se bahar nikaala | Ramayan Part 47",
+      "title": "Deleted video",
       "published_at": "2026-12-05T11:30:37Z",
       "duration_s": 59,
       "content_type": "SHORTS",
@@ -2671,7 +2693,7 @@
     },
     {
       "video_id": "Z7tyyUvmST0",
-      "title": "Jab Teacher Class Se Bahar Jaati Thi \ud83d\ude02 | School Memories",
+      "title": "Deleted video",
       "published_at": "2026-12-05T10:47:15Z",
       "duration_s": 89,
       "content_type": "SHORTS",
@@ -3219,7 +3241,7 @@
     },
     {
       "video_id": "EVLG9IEQfCs",
-      "title": "Dharti Ruk Jaaye Toh? Aap 1600 km/h Se Udd Jaoge",
+      "title": "Deleted video",
       "published_at": "2026-12-05T07:02:52Z",
       "duration_s": 57,
       "content_type": "SHORTS",
@@ -3762,7 +3784,7 @@
     },
     {
       "video_id": "jSNTvyukEBI",
-      "title": "Usne apni mari hui patni ke liye Taj Mahal bana diya \u2014 aur aakhri saal kaid mein use dekhte guzaare",
+      "title": "Deleted video",
       "published_at": "2026-12-05T04:44:21Z",
       "duration_s": 61,
       "content_type": "SHORTS",
@@ -3794,7 +3816,7 @@
     },
     {
       "video_id": "rJgcsRZacDc",
-      "title": "Ravan mit gaya, aur poori Lanka mein maatam chha gaya | Ramayan Part 46",
+      "title": "Deleted video",
       "published_at": "2026-12-05T03:30:30Z",
       "duration_s": 59,
       "content_type": "SHORTS",
@@ -3821,7 +3843,7 @@
     },
     {
       "video_id": "zMZznqBxUns",
-      "title": "Ram ne Ravan ke sar kaate, par har sar phir se ug aaya | Ramayan Part 45",
+      "title": "Deleted video",
       "published_at": "2026-12-04T11:30:13Z",
       "duration_s": 59,
       "content_type": "SHORTS",
@@ -3863,7 +3885,7 @@
     },
     {
       "video_id": "CD9jIizagDw",
-      "title": "Bermuda Triangle: 5 Plane Gayab, Asli Wajah Kya?",
+      "title": "Deleted video",
       "published_at": "2026-12-04T11:21:56Z",
       "duration_s": 49,
       "content_type": "SHORTS",
@@ -3895,7 +3917,7 @@
     },
     {
       "video_id": "rtu2IrPZ1_8",
-      "title": "Vibhishan ne Indrajit ke gupt yagya ka raaz khol diya | Ramayan Part 44",
+      "title": "Deleted video",
       "published_at": "2026-12-04T03:30:28Z",
       "duration_s": 58,
       "content_type": "SHORTS",
@@ -3927,7 +3949,7 @@
     },
     {
       "video_id": "RgDr1vjRdsI",
-      "title": "Maayavi Indrajit ke astra ne Lakshman ko gira diya | Ramayan Part 43",
+      "title": "Deleted video",
       "published_at": "2026-12-03T11:30:31Z",
       "duration_s": 60,
       "content_type": "SHORTS",
@@ -4145,7 +4167,7 @@
     },
     {
       "video_id": "fPzsJ7IT5Ik",
-      "title": "Paanch din mein samundar par sau yojan lamba setu ban gaya | Ramayan Part 42",
+      "title": "Deleted video",
       "published_at": "2026-12-03T03:30:05Z",
       "duration_s": 59,
       "content_type": "SHORTS",
@@ -4688,7 +4710,7 @@
     },
     {
       "video_id": "LxwHz1ttSaw",
-      "title": "Jo ek baar meri sharan mein aa jaaye, use main nahi tyaagta | Ramayan Part 41",
+      "title": "Deleted video",
       "published_at": "2026-12-02T11:30:11Z",
       "duration_s": 55,
       "content_type": "SHORTS",
@@ -4707,7 +4729,7 @@
     },
     {
       "video_id": "V9_oZYkYn5k",
-      "title": "Ram ne pran liya \u2014 Ravan ka ghamand choor karunga | Ramayan Part 40",
+      "title": "Deleted video",
       "published_at": "2026-12-02T03:30:00Z",
       "duration_s": 59,
       "content_type": "SHORTS",
@@ -4726,7 +4748,7 @@
     },
     {
       "video_id": "gY2VWOhgi-M",
-      "title": "Hanuman laut aaye \u2014 maine Sita maata ko dekh liya hai | Ramayan Part 39",
+      "title": "Deleted video",
       "published_at": "2026-12-01T11:30:38Z",
       "duration_s": 58,
       "content_type": "SHORTS",
@@ -4745,7 +4767,7 @@
     },
     {
       "video_id": "46FFZW5brBg",
-      "title": "Ravan ne Hanuman ki poonch mein aag lagwa di | Ramayan Part 38",
+      "title": "Deleted video",
       "published_at": "2026-12-01T03:30:16Z",
       "duration_s": 54,
       "content_type": "SHORTS",
@@ -4764,7 +4786,7 @@
     },
     {
       "video_id": "0ge71xB6yk4",
-      "title": "Ashok Vatika mein Hanuman ne aakhir maata Sita ko dekh liya | Ramayan Part 35",
+      "title": "Deleted video",
       "published_at": "2026-11-29T11:30:24Z",
       "duration_s": 57,
       "content_type": "SHORTS",
@@ -4783,7 +4805,7 @@
     },
     {
       "video_id": "ocExf9IX7X0",
-      "title": "Dharti khul gayi aur Bhumi Devi ne Sita ko godd mein le liya | Ramayan Part 54",
+      "title": "Deleted video",
       "published_at": "2026-11-24T11:30:02Z",
       "duration_s": 43,
       "content_type": "SHORTS",
@@ -4802,7 +4824,7 @@
     },
     {
       "video_id": "TTkJEUYmZzw",
-      "title": "Un do bachchon mein Ram ko apna hi aks dikhai diya | Ramayan Part 53",
+      "title": "Deleted video",
       "published_at": "2026-11-24T06:30:33Z",
       "duration_s": 52,
       "content_type": "SHORTS",
@@ -4821,7 +4843,7 @@
     },
     {
       "video_id": "tVy86wzfK-0",
-      "title": "Do baalak poori Ramayan gaa kar sunaane lage | Ramayan Part 52",
+      "title": "Deleted video",
       "published_at": "2026-11-24T02:30:39Z",
       "duration_s": 58,
       "content_type": "SHORTS",
@@ -4840,7 +4862,7 @@
     },
     {
       "video_id": "HNawqO15bJ8",
-      "title": "Maharishi Valmiki ne Sita ko ek pita ki tarah sharan di | Ramayan Part 51",
+      "title": "Deleted video",
       "published_at": "2026-11-23T16:30:11Z",
       "duration_s": 58,
       "content_type": "SHORTS",
@@ -4859,7 +4881,7 @@
     },
     {
       "video_id": "2RvaivxGy4c",
-      "title": "Ram ne apne jeevan ka sabse mushkil faisla liya | Ramayan Part 50",
+      "title": "Deleted video",
       "published_at": "2026-11-23T11:30:33Z",
       "duration_s": 58,
       "content_type": "SHORTS",
@@ -4878,7 +4900,7 @@
     },
     {
       "video_id": "q0mQEh5T420",
-      "title": "Ayodhya ke ek dhobi ki baat Ram ko teer ki tarah chubh gayi | Ramayan Part 49",
+      "title": "Deleted video",
       "published_at": "2026-11-23T06:30:05Z",
       "duration_s": 50,
       "content_type": "SHORTS",
@@ -4897,7 +4919,7 @@
     },
     {
       "video_id": "cnqaTmfhVsI",
-      "title": "Barson baad Ram ka rajya-abhishek \u2014 woh Ayodhya ke raja bane | Ramayan Part 48",
+      "title": "Deleted video",
       "published_at": "2026-11-23T02:30:05Z",
       "duration_s": 57,
       "content_type": "SHORTS",
@@ -4916,7 +4938,7 @@
     },
     {
       "video_id": "zmSy0JeLaiA",
-      "title": "Neutron Star Ka 1 Chammach Kitna Bhaari Hai?",
+      "title": "Deleted video",
       "published_at": "2026-11-20T14:30:36Z",
       "duration_s": 49,
       "content_type": "SHORTS",
@@ -4935,7 +4957,7 @@
     },
     {
       "video_id": "gyBN83NcVgM",
-      "title": "Hanuman ne poori Ashok Vatika ukhaadni shuru kar di | Ramayan Part 37",
+      "title": "Deleted video",
       "published_at": "2026-11-20T06:30:12Z",
       "duration_s": 60,
       "content_type": "SHORTS",
@@ -4954,7 +4976,7 @@
     },
     {
       "video_id": "GplBsuqIGV0",
-      "title": "Tumhara Dil Ek Din Mein Kitna Khoon Pump Karta Hai? \u2764\ufe0f",
+      "title": "Deleted video",
       "published_at": "2026-11-20T03:30:09Z",
       "duration_s": 45,
       "content_type": "SHORTS",
@@ -4973,7 +4995,7 @@
     },
     {
       "video_id": "tja5KnaTy9A",
-      "title": "Hanuman ne Ram ki angoothi Sita ke saamne gira di | Ramayan Part 36",
+      "title": "Deleted video",
       "published_at": "2026-11-20T02:30:33Z",
       "duration_s": 56,
       "content_type": "SHORTS",
@@ -4983,25 +5005,6 @@
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 11,
         "averageViewPercentage": 19.91,
-        "subscribersGained": 0,
-        "subscribersLost": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      "error": null
-    },
-    {
-      "video_id": "DbH5KEevzRE",
-      "title": "11,000 Dinosaur Aaj Bhi Zinda Hain?",
-      "published_at": "2026-11-19T14:30:39Z",
-      "duration_s": 48,
-      "content_type": "SHORTS",
-      "metric_date": "2026-12-17",
-      "metrics": {
-        "views": 5,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 45,
-        "averageViewPercentage": 95.63,
         "subscribersGained": 0,
         "subscribersLost": 0,
         "likes": 0,
