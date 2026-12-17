@@ -1,6 +1,6 @@
 {
   "date": "2026-12-17",
-  "pulled_at": "2026-12-17T17:25:17",
+  "pulled_at": "2026-12-17T23:15:06",
   "window_days": 28,
   "window": {
     "start": "2026-11-19",
@@ -12,7 +12,7 @@
     "total_videos": "118",
     "lifetime_views": "22475",
     "window": {
-      "views": 3915,
+      "views": 3924,
       "estimatedMinutesWatched": 714,
       "averageViewDuration": 26,
       "subscribersGained": 2,
@@ -22,11 +22,11 @@
     },
     "split": {
       "shorts": {
-        "views": 3902,
-        "estimated_minutes": 702
+        "views": 3909,
+        "estimated_minutes": 703
       },
       "videoOnDemand": {
-        "views": 13,
+        "views": 15,
         "estimated_minutes": 11
       }
     }
@@ -97,7 +97,7 @@
     },
     {
       "video_id": "2XQkB4A1QXg",
-      "title": "Deleted video",
+      "title": "Krishna ne Mahabharat mein apni sabse badi pratigya khud tod di thi #Shorts",
       "published_at": "2026-12-16T05:08:58Z",
       "duration_s": 68,
       "content_type": "SHORTS",
@@ -145,7 +145,7 @@
       "content_type": "SHORTS",
       "metric_date": "2026-12-17",
       "metrics": {
-        "views": 0,
+        "views": 2,
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 0,
         "averageViewPercentage": 0,
@@ -156,7 +156,13 @@
       },
       "error": null,
       "retention": [],
-      "traffic": []
+      "traffic": [
+        {
+          "source_type": "YT_SEARCH",
+          "views": 2,
+          "estimated_minutes": 0
+        }
+      ]
     },
     {
       "video_id": "VT1jIaD91d0",
@@ -187,7 +193,7 @@
     },
     {
       "video_id": "e_zkX4abSos",
-      "title": "Deleted video",
+      "title": "Kaatne par pyaaz aansu kyun nikalwati hai #Shorts",
       "published_at": "2026-12-14T02:36:50Z",
       "duration_s": 53,
       "content_type": "SHORTS",
@@ -219,7 +225,7 @@
     },
     {
       "video_id": "eFuHFC__oqU",
-      "title": "Deleted video",
+      "title": "Kya aap jaante hain ki brahmaand me ek aisa baalak bhi hua, jiske aage Shani Dev ko\u2026",
       "published_at": "2026-12-13T21:16:04Z",
       "duration_s": 571,
       "content_type": "VIDEO_ON_DEMAND",
@@ -240,7 +246,7 @@
     },
     {
       "video_id": "RSDdYd6jfT4",
-      "title": "Deleted video",
+      "title": "Bistar par achanak girne ka jhatka aapka dimaag jaan-boojh kar deta hai #Shorts",
       "published_at": "2026-12-13T03:06:15Z",
       "duration_s": 70,
       "content_type": "SHORTS",
@@ -261,7 +267,7 @@
     },
     {
       "video_id": "9zLqSTDOdM4",
-      "title": "Deleted video",
+      "title": "Kya aap jaante hain ki ek baar swayam Mahadev ne brahmand ke sabse krodhit rishi ko\u2026",
       "published_at": "2026-12-12T21:54:40Z",
       "duration_s": 645,
       "content_type": "VIDEO_ON_DEMAND",
@@ -293,7 +299,7 @@
     },
     {
       "video_id": "u4GnXpVb0ng",
-      "title": "Deleted video",
+      "title": "Pyaaz kaatate hi aankhon se aansoo kyun nikalne lagte hain #Shorts",
       "published_at": "2026-12-12T04:25:27Z",
       "duration_s": 52,
       "content_type": "SHORTS",
@@ -320,7 +326,7 @@
     },
     {
       "video_id": "1YScqzIissE",
-      "title": "Deleted video",
+      "title": "Kya aap jaante hain ki Agni Dev Bhagwan Shri Krishna ke ek hisse ko kabhi jala nahi\u2026",
       "published_at": "2026-12-11T22:53:41Z",
       "duration_s": 536,
       "content_type": "VIDEO_ON_DEMAND",
@@ -341,7 +347,7 @@
     },
     {
       "video_id": "SRPdB-71myM",
-      "title": "Deleted video",
+      "title": "Khujli mitane ke liye dimaag sharir ko jaan-boojh kar dard deta hai #Shorts",
       "published_at": "2026-12-11T04:35:22Z",
       "duration_s": 60,
       "content_type": "SHORTS",
@@ -368,7 +374,7 @@
     },
     {
       "video_id": "u0s7bxKv3DY",
-      "title": "Deleted video",
+      "title": "Kya aapne kabhi socha hai ki Bhagwan Vishnu ka Sudarshana Chakra ek mahan rishi ke\u2026",
       "published_at": "2026-12-10T22:09:13Z",
       "duration_s": 561,
       "content_type": "VIDEO_ON_DEMAND",
@@ -395,7 +401,7 @@
     },
     {
       "video_id": "OZxlXh4qn24",
-      "title": "Deleted video",
+      "title": "Khushi aur dukh ke aansu microscope mein bilkul alag dikhte hain #Shorts",
       "published_at": "2026-12-10T01:43:32Z",
       "duration_s": 60,
       "content_type": "SHORTS",
@@ -422,16 +428,16 @@
     },
     {
       "video_id": "OtLXMebW55E",
-      "title": "Deleted video",
+      "title": "Kya aapko pata hai ki agar Shiv apni jata na kholte, toh aaj poori dharti paani mein\u2026",
       "published_at": "2026-12-09T19:36:20Z",
       "duration_s": 302,
       "content_type": "VIDEO_ON_DEMAND",
       "metric_date": "2026-12-17",
       "metrics": {
-        "views": 7,
+        "views": 8,
         "estimatedMinutesWatched": 11,
-        "averageViewDuration": 96,
-        "averageViewPercentage": 31.929999999999996,
+        "averageViewDuration": 82,
+        "averageViewPercentage": 27.41,
         "subscribersGained": 0,
         "subscribersLost": 0,
         "likes": 0,
@@ -442,7 +448,7 @@
       "traffic": [
         {
           "source_type": "RELATED_VIDEO",
-          "views": 6,
+          "views": 7,
           "estimated_minutes": 10
         },
         {
@@ -454,7 +460,7 @@
     },
     {
       "video_id": "k56Jpym0O-Q",
-      "title": "Deleted video",
+      "title": "Sabse nidar yoddha 41 jungein jeeta \u2014 par apne pyaar ki jung haar gaya \u2694\ufe0f",
       "published_at": "2026-12-09T11:03:24Z",
       "duration_s": 64,
       "content_type": "SHORTS",
@@ -523,7 +529,7 @@
     },
     {
       "video_id": "IpectTVbtjE",
-      "title": "Deleted video",
+      "title": "Space mein bina helmet ke saans rokna sabse badi galti hai #Shorts",
       "published_at": "2026-12-07T13:56:22Z",
       "duration_s": 42,
       "content_type": "SHORTS",
@@ -1066,7 +1072,7 @@
     },
     {
       "video_id": "wuoD9rihUhk",
-      "title": "Deleted video",
+      "title": "Ice cream jaldi khane par dimaag achanak jamne lagta hai #Shorts",
       "published_at": "2026-12-07T11:30:16Z",
       "duration_s": 54,
       "content_type": "SHORTS",
@@ -1098,7 +1104,7 @@
     },
     {
       "video_id": "c-eqi8JakYI",
-      "title": "Deleted video",
+      "title": "Kya Bhagwan ko bhi marna padta hai",
       "published_at": "2026-12-07T05:59:54Z",
       "duration_s": 241,
       "content_type": "VIDEO_ON_DEMAND",
@@ -1119,7 +1125,7 @@
     },
     {
       "video_id": "WZmXkAVH5wY",
-      "title": "Deleted video",
+      "title": "Samundar ke andar chhipe Ram Setu ne science ko bhi hairan kar diya #Shorts",
       "published_at": "2026-12-07T05:58:15Z",
       "duration_s": 52,
       "content_type": "SHORTS",
@@ -1657,7 +1663,7 @@
     },
     {
       "video_id": "E3WKDn22-Io",
-      "title": "Deleted video",
+      "title": "Thandi cheez khaate hi achanak sir kyun phatne lagta hai #Shorts",
       "published_at": "2026-12-06T15:04:44Z",
       "duration_s": 37,
       "content_type": "SHORTS",
@@ -2155,7 +2161,7 @@
     },
     {
       "video_id": "_JII01rdgO0",
-      "title": "Deleted video",
+      "title": "Agnidev ne Sita ko bina kharonch ke agni se bahar nikaala | Ramayan Part 47",
       "published_at": "2026-12-05T11:30:37Z",
       "duration_s": 59,
       "content_type": "SHORTS",
@@ -2693,16 +2699,16 @@
     },
     {
       "video_id": "Z7tyyUvmST0",
-      "title": "Deleted video",
+      "title": "Jab Teacher Class Se Bahar Jaati Thi \ud83d\ude02 | School Memories",
       "published_at": "2026-12-05T10:47:15Z",
       "duration_s": 89,
       "content_type": "SHORTS",
       "metric_date": "2026-12-17",
       "metrics": {
-        "views": 1526,
+        "views": 1527,
         "estimatedMinutesWatched": 497,
         "averageViewDuration": 34,
-        "averageViewPercentage": 38.56,
+        "averageViewPercentage": 38.55,
         "subscribersGained": 1,
         "subscribersLost": 0,
         "likes": 18,
@@ -2712,492 +2718,492 @@
       "retention": [
         {
           "elapsed_ratio": 0.01,
-          "audience_watch_ratio": 1.0299,
-          "relative_retention": 0.33845000000000003
+          "audience_watch_ratio": 1.0298,
+          "relative_retention": 0.3385
         },
         {
           "elapsed_ratio": 0.02,
-          "audience_watch_ratio": 1.0231000000000001,
-          "relative_retention": 0.29855
+          "audience_watch_ratio": 1.023,
+          "relative_retention": 0.29874999999999996
         },
         {
           "elapsed_ratio": 0.03,
           "audience_watch_ratio": 1.0122,
-          "relative_retention": 0.26525
+          "relative_retention": 0.2655
         },
         {
           "elapsed_ratio": 0.04,
           "audience_watch_ratio": 1.0068000000000001,
-          "relative_retention": 0.24629999999999996
+          "relative_retention": 0.24659999999999999
         },
         {
           "elapsed_ratio": 0.05,
           "audience_watch_ratio": 1.0041,
-          "relative_retention": 0.23604999999999998
+          "relative_retention": 0.2364
         },
         {
           "elapsed_ratio": 0.06,
           "audience_watch_ratio": 0.9837,
-          "relative_retention": 0.22945
+          "relative_retention": 0.2298
         },
         {
           "elapsed_ratio": 0.07,
-          "audience_watch_ratio": 0.9484,
-          "relative_retention": 0.22494999999999998
+          "audience_watch_ratio": 0.9484999999999999,
+          "relative_retention": 0.2253
         },
         {
           "elapsed_ratio": 0.08,
-          "audience_watch_ratio": 0.924,
-          "relative_retention": 0.2218
+          "audience_watch_ratio": 0.9240999999999999,
+          "relative_retention": 0.22210000000000002
         },
         {
           "elapsed_ratio": 0.09,
-          "audience_watch_ratio": 0.8996,
-          "relative_retention": 0.2192
+          "audience_watch_ratio": 0.8996999999999999,
+          "relative_retention": 0.21949999999999997
         },
         {
           "elapsed_ratio": 0.1,
-          "audience_watch_ratio": 0.8467,
-          "relative_retention": 0.21644999999999998
+          "audience_watch_ratio": 0.8469,
+          "relative_retention": 0.2167
         },
         {
           "elapsed_ratio": 0.11,
-          "audience_watch_ratio": 0.8262999999999999,
-          "relative_retention": 0.21305000000000002
+          "audience_watch_ratio": 0.8266,
+          "relative_retention": 0.2133
         },
         {
           "elapsed_ratio": 0.12,
-          "audience_watch_ratio": 0.81,
-          "relative_retention": 0.2091
+          "audience_watch_ratio": 0.8103,
+          "relative_retention": 0.20940000000000003
         },
         {
           "elapsed_ratio": 0.13,
-          "audience_watch_ratio": 0.7883,
-          "relative_retention": 0.20500000000000002
+          "audience_watch_ratio": 0.7886,
+          "relative_retention": 0.20525
         },
         {
           "elapsed_ratio": 0.14,
-          "audience_watch_ratio": 0.7544,
-          "relative_retention": 0.20090000000000002
+          "audience_watch_ratio": 0.7547,
+          "relative_retention": 0.20115
         },
         {
           "elapsed_ratio": 0.15,
-          "audience_watch_ratio": 0.7313,
-          "relative_retention": 0.19670000000000004
+          "audience_watch_ratio": 0.7317,
+          "relative_retention": 0.19695000000000001
         },
         {
           "elapsed_ratio": 0.16,
-          "audience_watch_ratio": 0.7164,
-          "relative_retention": 0.19205
+          "audience_watch_ratio": 0.7168000000000001,
+          "relative_retention": 0.19225000000000003
         },
         {
           "elapsed_ratio": 0.17,
-          "audience_watch_ratio": 0.711,
-          "relative_retention": 0.18675000000000003
+          "audience_watch_ratio": 0.7114,
+          "relative_retention": 0.18695
         },
         {
           "elapsed_ratio": 0.18,
-          "audience_watch_ratio": 0.7056,
-          "relative_retention": 0.18125000000000002
+          "audience_watch_ratio": 0.706,
+          "relative_retention": 0.1814
         },
         {
           "elapsed_ratio": 0.19,
-          "audience_watch_ratio": 0.6906,
-          "relative_retention": 0.17590000000000006
+          "audience_watch_ratio": 0.6911,
+          "relative_retention": 0.176
         },
         {
           "elapsed_ratio": 0.2,
-          "audience_watch_ratio": 0.6689,
-          "relative_retention": 0.17085
+          "audience_watch_ratio": 0.6694,
+          "relative_retention": 0.17090000000000005
         },
         {
           "elapsed_ratio": 0.21,
-          "audience_watch_ratio": 0.6567000000000001,
-          "relative_retention": 0.16575
+          "audience_watch_ratio": 0.6572,
+          "relative_retention": 0.1658
         },
         {
           "elapsed_ratio": 0.22,
-          "audience_watch_ratio": 0.6526000000000001,
-          "relative_retention": 0.16064999999999996
+          "audience_watch_ratio": 0.6531,
+          "relative_retention": 0.16060000000000002
         },
         {
           "elapsed_ratio": 0.23,
-          "audience_watch_ratio": 0.6364,
-          "relative_retention": 0.15590000000000004
+          "audience_watch_ratio": 0.6369,
+          "relative_retention": 0.15585
         },
         {
           "elapsed_ratio": 0.24,
-          "audience_watch_ratio": 0.6255,
-          "relative_retention": 0.15185000000000004
+          "audience_watch_ratio": 0.626,
+          "relative_retention": 0.15175
         },
         {
           "elapsed_ratio": 0.25,
-          "audience_watch_ratio": 0.6147,
-          "relative_retention": 0.14825000000000005
+          "audience_watch_ratio": 0.6152000000000001,
+          "relative_retention": 0.1482
         },
         {
           "elapsed_ratio": 0.26,
-          "audience_watch_ratio": 0.6038,
-          "relative_retention": 0.14479999999999998
+          "audience_watch_ratio": 0.6043,
+          "relative_retention": 0.14465000000000006
         },
         {
           "elapsed_ratio": 0.27,
-          "audience_watch_ratio": 0.5943,
-          "relative_retention": 0.1411
+          "audience_watch_ratio": 0.5949,
+          "relative_retention": 0.14094999999999996
         },
         {
           "elapsed_ratio": 0.28,
-          "audience_watch_ratio": 0.5794,
-          "relative_retention": 0.13729999999999998
+          "audience_watch_ratio": 0.5799,
+          "relative_retention": 0.13715000000000005
         },
         {
           "elapsed_ratio": 0.29,
-          "audience_watch_ratio": 0.5658,
-          "relative_retention": 0.13409999999999994
+          "audience_watch_ratio": 0.5664,
+          "relative_retention": 0.13405
         },
         {
           "elapsed_ratio": 0.3,
-          "audience_watch_ratio": 0.5482,
-          "relative_retention": 0.13229999999999997
+          "audience_watch_ratio": 0.5488000000000001,
+          "relative_retention": 0.13225000000000003
         },
         {
           "elapsed_ratio": 0.31,
-          "audience_watch_ratio": 0.517,
+          "audience_watch_ratio": 0.5176,
           "relative_retention": 0.13174999999999998
         },
         {
           "elapsed_ratio": 0.32,
-          "audience_watch_ratio": 0.502,
+          "audience_watch_ratio": 0.5027,
           "relative_retention": 0.13189999999999996
         },
         {
           "elapsed_ratio": 0.33,
-          "audience_watch_ratio": 0.4763,
+          "audience_watch_ratio": 0.47700000000000004,
           "relative_retention": 0.13234999999999997
         },
         {
           "elapsed_ratio": 0.34,
-          "audience_watch_ratio": 0.4261,
-          "relative_retention": 0.13315
+          "audience_watch_ratio": 0.4255,
+          "relative_retention": 0.1331
         },
         {
           "elapsed_ratio": 0.35,
-          "audience_watch_ratio": 0.40840000000000004,
-          "relative_retention": 0.1345
+          "audience_watch_ratio": 0.4079,
+          "relative_retention": 0.13445000000000001
         },
         {
           "elapsed_ratio": 0.36,
-          "audience_watch_ratio": 0.3962,
-          "relative_retention": 0.13685000000000003
+          "audience_watch_ratio": 0.3957,
+          "relative_retention": 0.13679999999999998
         },
         {
           "elapsed_ratio": 0.37,
-          "audience_watch_ratio": 0.3921,
-          "relative_retention": 0.14045000000000002
+          "audience_watch_ratio": 0.39159999999999995,
+          "relative_retention": 0.14039999999999997
         },
         {
           "elapsed_ratio": 0.38,
-          "audience_watch_ratio": 0.3881,
+          "audience_watch_ratio": 0.3875,
           "relative_retention": 0.14490000000000003
         },
         {
           "elapsed_ratio": 0.39,
-          "audience_watch_ratio": 0.3826,
-          "relative_retention": 0.14935000000000004
+          "audience_watch_ratio": 0.3821,
+          "relative_retention": 0.1493
         },
         {
           "elapsed_ratio": 0.4,
-          "audience_watch_ratio": 0.36090000000000005,
+          "audience_watch_ratio": 0.3604,
           "relative_retention": 0.15265
         },
         {
           "elapsed_ratio": 0.41,
-          "audience_watch_ratio": 0.34600000000000003,
+          "audience_watch_ratio": 0.3455,
           "relative_retention": 0.15450000000000003
         },
         {
           "elapsed_ratio": 0.42,
-          "audience_watch_ratio": 0.33509999999999995,
+          "audience_watch_ratio": 0.3347,
           "relative_retention": 0.1552
         },
         {
           "elapsed_ratio": 0.43,
-          "audience_watch_ratio": 0.33240000000000003,
-          "relative_retention": 0.15525
+          "audience_watch_ratio": 0.332,
+          "relative_retention": 0.1552
         },
         {
           "elapsed_ratio": 0.44,
-          "audience_watch_ratio": 0.3284,
+          "audience_watch_ratio": 0.32789999999999997,
           "relative_retention": 0.15494999999999998
         },
         {
           "elapsed_ratio": 0.45,
-          "audience_watch_ratio": 0.3189,
+          "audience_watch_ratio": 0.3184,
           "relative_retention": 0.15450000000000003
         },
         {
           "elapsed_ratio": 0.46,
-          "audience_watch_ratio": 0.3148,
+          "audience_watch_ratio": 0.3144,
           "relative_retention": 0.1542
         },
         {
           "elapsed_ratio": 0.47,
-          "audience_watch_ratio": 0.3121,
-          "relative_retention": 0.15435000000000004
+          "audience_watch_ratio": 0.31170000000000003,
+          "relative_retention": 0.1543
         },
         {
           "elapsed_ratio": 0.48,
-          "audience_watch_ratio": 0.3121,
-          "relative_retention": 0.15549999999999997
+          "audience_watch_ratio": 0.31170000000000003,
+          "relative_retention": 0.15545000000000003
         },
         {
           "elapsed_ratio": 0.49,
-          "audience_watch_ratio": 0.3094,
-          "relative_retention": 0.15835
+          "audience_watch_ratio": 0.3089,
+          "relative_retention": 0.15825
         },
         {
           "elapsed_ratio": 0.5,
-          "audience_watch_ratio": 0.308,
-          "relative_retention": 0.16304999999999997
+          "audience_watch_ratio": 0.30760000000000004,
+          "relative_retention": 0.1629
         },
         {
           "elapsed_ratio": 0.51,
-          "audience_watch_ratio": 0.3039,
-          "relative_retention": 0.16859999999999997
+          "audience_watch_ratio": 0.3035,
+          "relative_retention": 0.16850000000000004
         },
         {
           "elapsed_ratio": 0.52,
-          "audience_watch_ratio": 0.2985,
-          "relative_retention": 0.17409999999999998
+          "audience_watch_ratio": 0.2981,
+          "relative_retention": 0.174
         },
         {
           "elapsed_ratio": 0.53,
-          "audience_watch_ratio": 0.2904,
-          "relative_retention": 0.17930000000000001
+          "audience_watch_ratio": 0.29,
+          "relative_retention": 0.17920000000000003
         },
         {
           "elapsed_ratio": 0.54,
-          "audience_watch_ratio": 0.2863,
-          "relative_retention": 0.18425000000000002
+          "audience_watch_ratio": 0.2859,
+          "relative_retention": 0.18414999999999998
         },
         {
           "elapsed_ratio": 0.55,
-          "audience_watch_ratio": 0.2741,
-          "relative_retention": 0.189
+          "audience_watch_ratio": 0.2737,
+          "relative_retention": 0.18895
         },
         {
           "elapsed_ratio": 0.56,
-          "audience_watch_ratio": 0.25920000000000004,
-          "relative_retention": 0.19319999999999998
+          "audience_watch_ratio": 0.2588,
+          "relative_retention": 0.1931
         },
         {
           "elapsed_ratio": 0.57,
-          "audience_watch_ratio": 0.24420000000000003,
-          "relative_retention": 0.19645
+          "audience_watch_ratio": 0.2439,
+          "relative_retention": 0.19640000000000002
         },
         {
           "elapsed_ratio": 0.58,
-          "audience_watch_ratio": 0.23739999999999997,
-          "relative_retention": 0.19874999999999998
+          "audience_watch_ratio": 0.2371,
+          "relative_retention": 0.1987
         },
         {
           "elapsed_ratio": 0.59,
-          "audience_watch_ratio": 0.2334,
-          "relative_retention": 0.20005
+          "audience_watch_ratio": 0.23309999999999997,
+          "relative_retention": 0.2
         },
         {
           "elapsed_ratio": 0.6,
-          "audience_watch_ratio": 0.2334,
+          "audience_watch_ratio": 0.23309999999999997,
           "relative_retention": 0.20045000000000002
         },
         {
           "elapsed_ratio": 0.61,
-          "audience_watch_ratio": 0.2266,
+          "audience_watch_ratio": 0.2263,
           "relative_retention": 0.20015
         },
         {
           "elapsed_ratio": 0.62,
-          "audience_watch_ratio": 0.2212,
+          "audience_watch_ratio": 0.22089999999999999,
           "relative_retention": 0.19920000000000004
         },
         {
           "elapsed_ratio": 0.63,
-          "audience_watch_ratio": 0.2198,
-          "relative_retention": 0.19755
+          "audience_watch_ratio": 0.2195,
+          "relative_retention": 0.1975
         },
         {
           "elapsed_ratio": 0.64,
-          "audience_watch_ratio": 0.21850000000000003,
+          "audience_watch_ratio": 0.2182,
           "relative_retention": 0.1951
         },
         {
           "elapsed_ratio": 0.65,
-          "audience_watch_ratio": 0.2157,
+          "audience_watch_ratio": 0.21539999999999998,
           "relative_retention": 0.19205
         },
         {
           "elapsed_ratio": 0.66,
-          "audience_watch_ratio": 0.2144,
+          "audience_watch_ratio": 0.2141,
           "relative_retention": 0.18874999999999997
         },
         {
           "elapsed_ratio": 0.67,
-          "audience_watch_ratio": 0.213,
+          "audience_watch_ratio": 0.2127,
           "relative_retention": 0.1856
         },
         {
           "elapsed_ratio": 0.68,
-          "audience_watch_ratio": 0.20350000000000001,
+          "audience_watch_ratio": 0.20329999999999998,
           "relative_retention": 0.1829
         },
         {
           "elapsed_ratio": 0.69,
-          "audience_watch_ratio": 0.2022,
+          "audience_watch_ratio": 0.20190000000000002,
           "relative_retention": 0.18059999999999998
         },
         {
           "elapsed_ratio": 0.7,
-          "audience_watch_ratio": 0.19269999999999998,
+          "audience_watch_ratio": 0.1924,
           "relative_retention": 0.17859999999999998
         },
         {
           "elapsed_ratio": 0.71,
-          "audience_watch_ratio": 0.1859,
+          "audience_watch_ratio": 0.1856,
           "relative_retention": 0.17685
         },
         {
           "elapsed_ratio": 0.72,
-          "audience_watch_ratio": 0.1818,
+          "audience_watch_ratio": 0.1816,
           "relative_retention": 0.1755
         },
         {
           "elapsed_ratio": 0.73,
-          "audience_watch_ratio": 0.1764,
+          "audience_watch_ratio": 0.17620000000000002,
           "relative_retention": 0.17465000000000003
         },
         {
           "elapsed_ratio": 0.74,
-          "audience_watch_ratio": 0.1655,
+          "audience_watch_ratio": 0.1653,
           "relative_retention": 0.1744
         },
         {
           "elapsed_ratio": 0.75,
-          "audience_watch_ratio": 0.156,
+          "audience_watch_ratio": 0.1558,
           "relative_retention": 0.17479999999999996
         },
         {
           "elapsed_ratio": 0.76,
-          "audience_watch_ratio": 0.1533,
+          "audience_watch_ratio": 0.1531,
           "relative_retention": 0.17585
         },
         {
           "elapsed_ratio": 0.77,
-          "audience_watch_ratio": 0.1533,
+          "audience_watch_ratio": 0.1531,
           "relative_retention": 0.17745
         },
         {
           "elapsed_ratio": 0.78,
-          "audience_watch_ratio": 0.152,
+          "audience_watch_ratio": 0.1518,
           "relative_retention": 0.17924999999999996
         },
         {
           "elapsed_ratio": 0.79,
-          "audience_watch_ratio": 0.1493,
+          "audience_watch_ratio": 0.1491,
           "relative_retention": 0.18114999999999998
         },
         {
           "elapsed_ratio": 0.8,
-          "audience_watch_ratio": 0.1493,
+          "audience_watch_ratio": 0.1491,
           "relative_retention": 0.18315000000000003
         },
         {
           "elapsed_ratio": 0.81,
-          "audience_watch_ratio": 0.1493,
+          "audience_watch_ratio": 0.1491,
           "relative_retention": 0.1849
         },
         {
           "elapsed_ratio": 0.82,
-          "audience_watch_ratio": 0.1479,
+          "audience_watch_ratio": 0.1477,
           "relative_retention": 0.18625000000000003
         },
         {
           "elapsed_ratio": 0.83,
-          "audience_watch_ratio": 0.1452,
+          "audience_watch_ratio": 0.145,
           "relative_retention": 0.18705
         },
         {
           "elapsed_ratio": 0.84,
-          "audience_watch_ratio": 0.1438,
+          "audience_watch_ratio": 0.1436,
           "relative_retention": 0.18725000000000003
         },
         {
           "elapsed_ratio": 0.85,
-          "audience_watch_ratio": 0.1425,
+          "audience_watch_ratio": 0.1423,
           "relative_retention": 0.18680000000000002
         },
         {
           "elapsed_ratio": 0.86,
-          "audience_watch_ratio": 0.1411,
+          "audience_watch_ratio": 0.1409,
           "relative_retention": 0.1859
         },
         {
           "elapsed_ratio": 0.87,
-          "audience_watch_ratio": 0.1398,
+          "audience_watch_ratio": 0.1396,
           "relative_retention": 0.18480000000000002
         },
         {
           "elapsed_ratio": 0.88,
-          "audience_watch_ratio": 0.1384,
+          "audience_watch_ratio": 0.1382,
           "relative_retention": 0.18364999999999998
         },
         {
           "elapsed_ratio": 0.89,
-          "audience_watch_ratio": 0.13570000000000002,
+          "audience_watch_ratio": 0.1355,
           "relative_retention": 0.18274999999999997
         },
         {
           "elapsed_ratio": 0.9,
-          "audience_watch_ratio": 0.13570000000000002,
+          "audience_watch_ratio": 0.1355,
           "relative_retention": 0.18264999999999998
         },
         {
           "elapsed_ratio": 0.91,
-          "audience_watch_ratio": 0.13699999999999998,
+          "audience_watch_ratio": 0.1369,
           "relative_retention": 0.18379999999999996
         },
         {
           "elapsed_ratio": 0.92,
-          "audience_watch_ratio": 0.1343,
+          "audience_watch_ratio": 0.1341,
           "relative_retention": 0.18655
         },
         {
           "elapsed_ratio": 0.93,
-          "audience_watch_ratio": 0.1303,
+          "audience_watch_ratio": 0.1301,
           "relative_retention": 0.19074999999999998
         },
         {
           "elapsed_ratio": 0.94,
-          "audience_watch_ratio": 0.1167,
+          "audience_watch_ratio": 0.1165,
           "relative_retention": 0.19595
         },
         {
           "elapsed_ratio": 0.95,
-          "audience_watch_ratio": 0.09910000000000001,
+          "audience_watch_ratio": 0.0989,
           "relative_retention": 0.20165
         },
         {
           "elapsed_ratio": 0.96,
-          "audience_watch_ratio": 0.0814,
+          "audience_watch_ratio": 0.08130000000000001,
           "relative_retention": 0.20795000000000002
         },
         {
           "elapsed_ratio": 0.97,
-          "audience_watch_ratio": 0.076,
+          "audience_watch_ratio": 0.0759,
           "relative_retention": 0.21625
         },
         {
           "elapsed_ratio": 0.98,
-          "audience_watch_ratio": 0.0665,
+          "audience_watch_ratio": 0.0664,
           "relative_retention": 0.2283
         },
         {
@@ -3207,7 +3213,7 @@
         },
         {
           "elapsed_ratio": 1,
-          "audience_watch_ratio": 0.0258,
+          "audience_watch_ratio": 0.025699999999999997,
           "relative_retention": 0.25755
         }
       ],
@@ -3224,7 +3230,7 @@
         },
         {
           "source_type": "NO_LINK_OTHER",
-          "views": 4,
+          "views": 5,
           "estimated_minutes": 3
         },
         {
@@ -3241,7 +3247,7 @@
     },
     {
       "video_id": "EVLG9IEQfCs",
-      "title": "Deleted video",
+      "title": "Dharti Ruk Jaaye Toh? Aap 1600 km/h Se Udd Jaoge",
       "published_at": "2026-12-05T07:02:52Z",
       "duration_s": 57,
       "content_type": "SHORTS",
@@ -3784,7 +3790,7 @@
     },
     {
       "video_id": "jSNTvyukEBI",
-      "title": "Deleted video",
+      "title": "Usne apni mari hui patni ke liye Taj Mahal bana diya \u2014 aur aakhri saal kaid mein use dekhte guzaare",
       "published_at": "2026-12-05T04:44:21Z",
       "duration_s": 61,
       "content_type": "SHORTS",
@@ -3816,7 +3822,7 @@
     },
     {
       "video_id": "rJgcsRZacDc",
-      "title": "Deleted video",
+      "title": "Ravan mit gaya, aur poori Lanka mein maatam chha gaya | Ramayan Part 46",
       "published_at": "2026-12-05T03:30:30Z",
       "duration_s": 59,
       "content_type": "SHORTS",
@@ -3843,7 +3849,7 @@
     },
     {
       "video_id": "zMZznqBxUns",
-      "title": "Deleted video",
+      "title": "Ram ne Ravan ke sar kaate, par har sar phir se ug aaya | Ramayan Part 45",
       "published_at": "2026-12-04T11:30:13Z",
       "duration_s": 59,
       "content_type": "SHORTS",
@@ -3885,7 +3891,7 @@
     },
     {
       "video_id": "CD9jIizagDw",
-      "title": "Deleted video",
+      "title": "Bermuda Triangle: 5 Plane Gayab, Asli Wajah Kya?",
       "published_at": "2026-12-04T11:21:56Z",
       "duration_s": 49,
       "content_type": "SHORTS",
@@ -3917,7 +3923,7 @@
     },
     {
       "video_id": "rtu2IrPZ1_8",
-      "title": "Deleted video",
+      "title": "Vibhishan ne Indrajit ke gupt yagya ka raaz khol diya | Ramayan Part 44",
       "published_at": "2026-12-04T03:30:28Z",
       "duration_s": 58,
       "content_type": "SHORTS",
@@ -3949,7 +3955,7 @@
     },
     {
       "video_id": "RgDr1vjRdsI",
-      "title": "Deleted video",
+      "title": "Maayavi Indrajit ke astra ne Lakshman ko gira diya | Ramayan Part 43",
       "published_at": "2026-12-03T11:30:31Z",
       "duration_s": 60,
       "content_type": "SHORTS",
@@ -4167,7 +4173,7 @@
     },
     {
       "video_id": "fPzsJ7IT5Ik",
-      "title": "Deleted video",
+      "title": "Paanch din mein samundar par sau yojan lamba setu ban gaya | Ramayan Part 42",
       "published_at": "2026-12-03T03:30:05Z",
       "duration_s": 59,
       "content_type": "SHORTS",
@@ -4710,7 +4716,7 @@
     },
     {
       "video_id": "LxwHz1ttSaw",
-      "title": "Deleted video",
+      "title": "Jo ek baar meri sharan mein aa jaaye, use main nahi tyaagta | Ramayan Part 41",
       "published_at": "2026-12-02T11:30:11Z",
       "duration_s": 55,
       "content_type": "SHORTS",
@@ -4729,7 +4735,7 @@
     },
     {
       "video_id": "V9_oZYkYn5k",
-      "title": "Deleted video",
+      "title": "Ram ne pran liya \u2014 Ravan ka ghamand choor karunga | Ramayan Part 40",
       "published_at": "2026-12-02T03:30:00Z",
       "duration_s": 59,
       "content_type": "SHORTS",
@@ -4748,7 +4754,7 @@
     },
     {
       "video_id": "gY2VWOhgi-M",
-      "title": "Deleted video",
+      "title": "Hanuman laut aaye \u2014 maine Sita maata ko dekh liya hai | Ramayan Part 39",
       "published_at": "2026-12-01T11:30:38Z",
       "duration_s": 58,
       "content_type": "SHORTS",
@@ -4767,7 +4773,7 @@
     },
     {
       "video_id": "46FFZW5brBg",
-      "title": "Deleted video",
+      "title": "Ravan ne Hanuman ki poonch mein aag lagwa di | Ramayan Part 38",
       "published_at": "2026-12-01T03:30:16Z",
       "duration_s": 54,
       "content_type": "SHORTS",
@@ -4786,7 +4792,7 @@
     },
     {
       "video_id": "0ge71xB6yk4",
-      "title": "Deleted video",
+      "title": "Ashok Vatika mein Hanuman ne aakhir maata Sita ko dekh liya | Ramayan Part 35",
       "published_at": "2026-11-29T11:30:24Z",
       "duration_s": 57,
       "content_type": "SHORTS",
@@ -4805,7 +4811,7 @@
     },
     {
       "video_id": "ocExf9IX7X0",
-      "title": "Deleted video",
+      "title": "Dharti khul gayi aur Bhumi Devi ne Sita ko godd mein le liya | Ramayan Part 54",
       "published_at": "2026-11-24T11:30:02Z",
       "duration_s": 43,
       "content_type": "SHORTS",
@@ -4824,7 +4830,7 @@
     },
     {
       "video_id": "TTkJEUYmZzw",
-      "title": "Deleted video",
+      "title": "Un do bachchon mein Ram ko apna hi aks dikhai diya | Ramayan Part 53",
       "published_at": "2026-11-24T06:30:33Z",
       "duration_s": 52,
       "content_type": "SHORTS",
@@ -4843,7 +4849,7 @@
     },
     {
       "video_id": "tVy86wzfK-0",
-      "title": "Deleted video",
+      "title": "Do baalak poori Ramayan gaa kar sunaane lage | Ramayan Part 52",
       "published_at": "2026-11-24T02:30:39Z",
       "duration_s": 58,
       "content_type": "SHORTS",
@@ -4862,7 +4868,7 @@
     },
     {
       "video_id": "HNawqO15bJ8",
-      "title": "Deleted video",
+      "title": "Maharishi Valmiki ne Sita ko ek pita ki tarah sharan di | Ramayan Part 51",
       "published_at": "2026-11-23T16:30:11Z",
       "duration_s": 58,
       "content_type": "SHORTS",
@@ -4881,7 +4887,7 @@
     },
     {
       "video_id": "2RvaivxGy4c",
-      "title": "Deleted video",
+      "title": "Ram ne apne jeevan ka sabse mushkil faisla liya | Ramayan Part 50",
       "published_at": "2026-11-23T11:30:33Z",
       "duration_s": 58,
       "content_type": "SHORTS",
@@ -4900,7 +4906,7 @@
     },
     {
       "video_id": "q0mQEh5T420",
-      "title": "Deleted video",
+      "title": "Ayodhya ke ek dhobi ki baat Ram ko teer ki tarah chubh gayi | Ramayan Part 49",
       "published_at": "2026-11-23T06:30:05Z",
       "duration_s": 50,
       "content_type": "SHORTS",
@@ -4919,7 +4925,7 @@
     },
     {
       "video_id": "cnqaTmfhVsI",
-      "title": "Deleted video",
+      "title": "Barson baad Ram ka rajya-abhishek \u2014 woh Ayodhya ke raja bane | Ramayan Part 48",
       "published_at": "2026-11-23T02:30:05Z",
       "duration_s": 57,
       "content_type": "SHORTS",
@@ -4938,7 +4944,7 @@
     },
     {
       "video_id": "zmSy0JeLaiA",
-      "title": "Deleted video",
+      "title": "Neutron Star Ka 1 Chammach Kitna Bhaari Hai?",
       "published_at": "2026-11-20T14:30:36Z",
       "duration_s": 49,
       "content_type": "SHORTS",
@@ -4957,7 +4963,7 @@
     },
     {
       "video_id": "gyBN83NcVgM",
-      "title": "Deleted video",
+      "title": "Hanuman ne poori Ashok Vatika ukhaadni shuru kar di | Ramayan Part 37",
       "published_at": "2026-11-20T06:30:12Z",
       "duration_s": 60,
       "content_type": "SHORTS",
@@ -4976,7 +4982,7 @@
     },
     {
       "video_id": "GplBsuqIGV0",
-      "title": "Deleted video",
+      "title": "Tumhara Dil Ek Din Mein Kitna Khoon Pump Karta Hai? \u2764\ufe0f",
       "published_at": "2026-11-20T03:30:09Z",
       "duration_s": 45,
       "content_type": "SHORTS",
@@ -4995,7 +5001,7 @@
     },
     {
       "video_id": "tja5KnaTy9A",
-      "title": "Deleted video",
+      "title": "Hanuman ne Ram ki angoothi Sita ke saamne gira di | Ramayan Part 36",
       "published_at": "2026-11-20T02:30:33Z",
       "duration_s": 56,
       "content_type": "SHORTS",
@@ -5039,7 +5045,7 @@
       "content_type": "SHORTS",
       "metric_date": "2026-12-17",
       "metrics": {
-        "views": 54,
+        "views": 55,
         "estimatedMinutesWatched": 4,
         "averageViewDuration": 22,
         "averageViewPercentage": 38.82,
