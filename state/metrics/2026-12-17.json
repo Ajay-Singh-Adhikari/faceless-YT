@@ -1,6 +1,6 @@
 {
   "date": "2026-12-17",
-  "pulled_at": "2026-12-17T03:47:33",
+  "pulled_at": "2026-12-17T10:40:58",
   "window_days": 28,
   "window": {
     "start": "2026-11-19",
@@ -9,7 +9,7 @@
   "channel": {
     "title": "Addy_Creates",
     "subs": "27",
-    "total_videos": "116",
+    "total_videos": "117",
     "lifetime_views": "22475",
     "window": {
       "views": 3915,
@@ -32,6 +32,27 @@
     }
   },
   "videos": [
+    {
+      "video_id": "-snQokfnkwc",
+      "title": "Pyaaz kaatate hi aankhon se aasu kyun nikal aate hain #Shorts",
+      "published_at": "2026-12-17T10:13:00Z",
+      "duration_s": 42,
+      "content_type": "SHORTS",
+      "metric_date": "2026-12-17",
+      "metrics": {
+        "views": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      "error": null,
+      "retention": [],
+      "traffic": []
+    },
     {
       "video_id": "7dOHmuzdUeU",
       "title": "Kya aap jaante hain Bhagwan Krishna ne yudh bhoomi se bhagkar ek aisa raaz chhupaya\u2026",
@@ -362,7 +383,6 @@
         "views": 6,
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 0,
-        "averageViewPercentage": 0,
         "subscribersGained": 0,
         "subscribersLost": 0,
         "likes": 0,
