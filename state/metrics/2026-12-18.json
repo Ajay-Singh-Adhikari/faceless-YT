@@ -1,6 +1,6 @@
 {
   "date": "2026-12-18",
-  "pulled_at": "2026-12-18T10:09:53",
+  "pulled_at": "2026-12-18T17:02:19",
   "window_days": 28,
   "window": {
     "start": "2026-11-20",
@@ -9,7 +9,7 @@
   "channel": {
     "title": "Addy_Creates",
     "subs": "27",
-    "total_videos": "119",
+    "total_videos": "120",
     "lifetime_views": "22508",
     "window": {
       "views": 3816,
@@ -32,6 +32,27 @@
     }
   },
   "videos": [
+    {
+      "video_id": "0SHANPEgBNw",
+      "title": "Kya aap jante hain ki Mahabharat mein ek aisa yoddha tha jo poore yuddh ko ek minute\u2026",
+      "published_at": "2026-12-18T12:26:11Z",
+      "duration_s": 463,
+      "content_type": "VIDEO_ON_DEMAND",
+      "metric_date": "2026-12-18",
+      "metrics": {
+        "views": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      "error": null,
+      "retention": [],
+      "traffic": []
+    },
     {
       "video_id": "4VanYr10l0s",
       "title": "Aapka dimaag aapke jabde ki asli taqat ko lock karke rakhta hai #Shorts",

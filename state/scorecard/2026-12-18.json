@@ -1,10 +1,10 @@
 {
   "week": "2026-W51",
-  "generated_at": "2026-12-18T10:09:54",
+  "generated_at": "2026-12-18T17:02:19",
   "history": {
     "snapshots": 14,
     "span_weeks": 1,
-    "videos": 145,
+    "videos": 146,
     "enough_for_trends": true,
     "enough_for_experiment_verdicts": false
   },
@@ -85,7 +85,7 @@
   "tuning_deltas": [
     "lean length -> '31-60s' (n=94, 0.7 views/day, medium confidence) \u2014 directional, confirm prospectively.",
     "lean publish-day -> 'Sat' (n=14, 1.04 views/day, low confidence) \u2014 directional, confirm prospectively.",
-    "lean publish-time -> 'afternoon 12-17' (n=57, 0.72 views/day, medium confidence) \u2014 directional, confirm prospectively."
+    "lean publish-time -> 'afternoon 12-17' (n=58, 0.7 views/day, medium confidence) \u2014 directional, confirm prospectively."
   ],
   "honest_note": "Composite and most scores are intentionally sparse: the system has 14 metrics snapshot(s) over 1 week(s). Trends need >= 2 snapshots; experiment verdicts need >= 2 weeks of post-seed observations. Nothing here is fabricated to fill a gap."
 }
