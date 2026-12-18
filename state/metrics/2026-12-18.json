@@ -1,6 +1,6 @@
 {
   "date": "2026-12-18",
-  "pulled_at": "2026-12-18T03:00:43",
+  "pulled_at": "2026-12-18T10:09:53",
   "window_days": 28,
   "window": {
     "start": "2026-11-20",
@@ -9,8 +9,8 @@
   "channel": {
     "title": "Addy_Creates",
     "subs": "27",
-    "total_videos": "118",
-    "lifetime_views": "22475",
+    "total_videos": "119",
+    "lifetime_views": "22508",
     "window": {
       "views": 3816,
       "estimatedMinutesWatched": 704,
@@ -32,6 +32,27 @@
     }
   },
   "videos": [
+    {
+      "video_id": "4VanYr10l0s",
+      "title": "Aapka dimaag aapke jabde ki asli taqat ko lock karke rakhta hai #Shorts",
+      "published_at": "2026-12-18T09:54:13Z",
+      "duration_s": 46,
+      "content_type": "SHORTS",
+      "metric_date": "2026-12-18",
+      "metrics": {
+        "views": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      "error": null,
+      "retention": [],
+      "traffic": []
+    },
     {
       "video_id": "gelRGnDzR6I",
       "title": "Kya aapko pata hai Kurukshetra ka yuddh asal mein Mahabharat se laakhon saal pehle\u2026",
