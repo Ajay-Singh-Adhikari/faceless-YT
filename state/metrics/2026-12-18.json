@@ -1,6 +1,6 @@
 {
   "date": "2026-12-18",
-  "pulled_at": "2026-12-18T17:02:19",
+  "pulled_at": "2026-12-18T23:13:52",
   "window_days": 28,
   "window": {
     "start": "2026-11-20",
@@ -10,11 +10,11 @@
     "title": "Addy_Creates",
     "subs": "27",
     "total_videos": "120",
-    "lifetime_views": "22508",
+    "lifetime_views": "22510",
     "window": {
-      "views": 3816,
-      "estimatedMinutesWatched": 704,
-      "averageViewDuration": 26,
+      "views": 3823,
+      "estimatedMinutesWatched": 717,
+      "averageViewDuration": 27,
       "subscribersGained": 2,
       "subscribersLost": 2,
       "likes": 36,
@@ -22,12 +22,12 @@
     },
     "split": {
       "shorts": {
-        "views": 3801,
+        "views": 3804,
         "estimated_minutes": 692
       },
       "videoOnDemand": {
-        "views": 15,
-        "estimated_minutes": 11
+        "views": 19,
+        "estimated_minutes": 25
       }
     }
   },
@@ -124,10 +124,10 @@
       "content_type": "VIDEO_ON_DEMAND",
       "metric_date": "2026-12-18",
       "metrics": {
-        "views": 0,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
+        "views": 1,
+        "estimatedMinutesWatched": 11,
+        "averageViewDuration": 676,
+        "averageViewPercentage": 99.94,
         "subscribersGained": 0,
         "subscribersLost": 0,
         "likes": 0,
@@ -135,7 +135,13 @@
       },
       "error": null,
       "retention": [],
-      "traffic": []
+      "traffic": [
+        {
+          "source_type": "RELATED_VIDEO",
+          "views": 1,
+          "estimated_minutes": 11
+        }
+      ]
     },
     {
       "video_id": "2XQkB4A1QXg",
@@ -166,58 +172,10 @@
       "content_type": "VIDEO_ON_DEMAND",
       "metric_date": "2026-12-18",
       "metrics": {
-        "views": 0,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      "error": null,
-      "retention": [],
-      "traffic": []
-    },
-    {
-      "video_id": "HLSEm--HwV4",
-      "title": "Arjun ne apne sage bhai Yudhishthir par talwaar kheenchi thi #Shorts",
-      "published_at": "2026-12-15T08:51:13Z",
-      "duration_s": 60,
-      "content_type": "SHORTS",
-      "metric_date": "2026-12-18",
-      "metrics": {
-        "views": 2,
-        "estimatedMinutesWatched": 0,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
-        "subscribersGained": 0,
-        "subscribersLost": 0,
-        "likes": 0,
-        "comments": 0
-      },
-      "error": null,
-      "retention": [],
-      "traffic": [
-        {
-          "source_type": "YT_SEARCH",
-          "views": 2,
-          "estimated_minutes": 0
-        }
-      ]
-    },
-    {
-      "video_id": "VT1jIaD91d0",
-      "title": "Kya aap jaante hain ki ek baar swayam Mahadev bhi Sudarshan Chakra ko rokne mein\u2026",
-      "published_at": "2026-12-14T23:23:56Z",
-      "duration_s": 579,
-      "content_type": "VIDEO_ON_DEMAND",
-      "metric_date": "2026-12-18",
-      "metrics": {
         "views": 1,
         "estimatedMinutesWatched": 0,
-        "averageViewDuration": 18,
-        "averageViewPercentage": 3.18,
+        "averageViewDuration": 4,
+        "averageViewPercentage": 0.97,
         "subscribersGained": 0,
         "subscribersLost": 0,
         "likes": 0,
@@ -230,6 +188,60 @@
           "source_type": "RELATED_VIDEO",
           "views": 1,
           "estimated_minutes": 0
+        }
+      ]
+    },
+    {
+      "video_id": "HLSEm--HwV4",
+      "title": "Arjun ne apne sage bhai Yudhishthir par talwaar kheenchi thi #Shorts",
+      "published_at": "2026-12-15T08:51:13Z",
+      "duration_s": 60,
+      "content_type": "SHORTS",
+      "metric_date": "2026-12-18",
+      "metrics": {
+        "views": 4,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 7,
+        "averageViewPercentage": 12.83,
+        "subscribersGained": 0,
+        "subscribersLost": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      "error": null,
+      "retention": [],
+      "traffic": [
+        {
+          "source_type": "YT_SEARCH",
+          "views": 4,
+          "estimated_minutes": 0
+        }
+      ]
+    },
+    {
+      "video_id": "VT1jIaD91d0",
+      "title": "Kya aap jaante hain ki ek baar swayam Mahadev bhi Sudarshan Chakra ko rokne mein\u2026",
+      "published_at": "2026-12-14T23:23:56Z",
+      "duration_s": 579,
+      "content_type": "VIDEO_ON_DEMAND",
+      "metric_date": "2026-12-18",
+      "metrics": {
+        "views": 2,
+        "estimatedMinutesWatched": 1,
+        "averageViewDuration": 53,
+        "averageViewPercentage": 9.3,
+        "subscribersGained": 0,
+        "subscribersLost": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      "error": null,
+      "retention": [],
+      "traffic": [
+        {
+          "source_type": "RELATED_VIDEO",
+          "views": 2,
+          "estimated_minutes": 1
         }
       ]
     },
@@ -315,10 +327,10 @@
       "content_type": "VIDEO_ON_DEMAND",
       "metric_date": "2026-12-18",
       "metrics": {
-        "views": 4,
+        "views": 5,
         "estimatedMinutesWatched": 0,
-        "averageViewDuration": 5,
-        "averageViewPercentage": 0.8199999999999998,
+        "averageViewDuration": 10,
+        "averageViewPercentage": 1.6,
         "subscribersGained": 0,
         "subscribersLost": 0,
         "likes": 0,
@@ -329,7 +341,7 @@
       "traffic": [
         {
           "source_type": "RELATED_VIDEO",
-          "views": 3,
+          "views": 4,
           "estimated_minutes": 0
         },
         {
@@ -449,7 +461,7 @@
       "content_type": "SHORTS",
       "metric_date": "2026-12-18",
       "metrics": {
-        "views": 6,
+        "views": 7,
         "estimatedMinutesWatched": 0,
         "averageViewDuration": 0,
         "averageViewPercentage": 0,
@@ -464,6 +476,11 @@
         {
           "source_type": "SHORTS",
           "views": 6,
+          "estimated_minutes": 0
+        },
+        {
+          "source_type": "YT_SEARCH",
+          "views": 1,
           "estimated_minutes": 0
         }
       ]
