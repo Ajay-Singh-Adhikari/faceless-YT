@@ -1,6 +1,6 @@
 {
   "date": "2026-12-19",
-  "pulled_at": "2026-12-19T09:44:14",
+  "pulled_at": "2026-12-19T16:12:49",
   "window_days": 28,
   "window": {
     "start": "2026-11-21",
@@ -9,7 +9,7 @@
   "channel": {
     "title": "Addy_Creates",
     "subs": "27",
-    "total_videos": "121",
+    "total_videos": "122",
     "lifetime_views": "22518",
     "window": {
       "views": 3729,
@@ -32,6 +32,27 @@
     }
   },
   "videos": [
+    {
+      "video_id": "BVd5l_0XlzY",
+      "title": "Kya aap jaante hain ki Bhagwan Vishnu ko ek patthar banne ka shraap kisne diya tha",
+      "published_at": "2026-12-19T12:16:26Z",
+      "duration_s": 567,
+      "content_type": "VIDEO_ON_DEMAND",
+      "metric_date": "2026-12-19",
+      "metrics": {
+        "views": 0,
+        "estimatedMinutesWatched": 0,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "subscribersGained": 0,
+        "subscribersLost": 0,
+        "likes": 0,
+        "comments": 0
+      },
+      "error": null,
+      "retention": [],
+      "traffic": []
+    },
     {
       "video_id": "nSPJKXhYIWo",
       "title": "Samudra manthan ka sabse khatarnak zehar Shiv ji ne kabhi nahi nigla #Shorts",
